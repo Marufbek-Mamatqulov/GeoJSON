@@ -81,6 +81,20 @@ const MODE_STYLES: Record<GameMode, ModeStyle> = {
     iconGlow:  'shadow-[0_4px_18px_rgba(16,185,129,.6)]',
     textColor: 'text-emerald-300',
   },
+  powerplants: {
+    gradient:  'from-yellow-600/25 via-amber-600/10 to-yellow-600/5',
+    glow:      'border-yellow-500/60 shadow-[0_0_28px_rgba(234,179,8,.25)]',
+    iconBg:    'from-yellow-400 to-amber-500',
+    iconGlow:  'shadow-[0_4px_18px_rgba(234,179,8,.6)]',
+    textColor: 'text-yellow-300',
+  },
+  lakes: {
+    gradient:  'from-blue-600/25 via-sky-600/10 to-blue-600/5',
+    glow:      'border-blue-500/60 shadow-[0_0_28px_rgba(59,130,246,.25)]',
+    iconBg:    'from-blue-400 to-sky-500',
+    iconGlow:  'shadow-[0_4px_18px_rgba(59,130,246,.6)]',
+    textColor: 'text-blue-300',
+  },
 };
 
 interface Props {

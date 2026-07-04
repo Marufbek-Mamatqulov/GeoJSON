@@ -1,7 +1,7 @@
 import {
   Map, MapPin, Landmark, Building2,
   Mountain, Waves, Clock, Star, Droplets, Trees,
-  CheckCircle2, XCircle, X, Timer,
+  CheckCircle2, XCircle, X, Timer, Zap, Droplet, SkipForward,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useGameStore } from '../../store/gameStore';
@@ -23,6 +23,8 @@ const MODE_ICONS: Record<GameMode, LucideIcon> = {
   attractions: Star,
   reservoirs:  Droplets,
   forests:     Trees,
+  powerplants: Zap,
+  lakes:       Droplet,
 };
 
 const PROMPT_KEYS: Record<GameMode, Parameters<typeof t>[1]> = {
@@ -36,6 +38,8 @@ const PROMPT_KEYS: Record<GameMode, Parameters<typeof t>[1]> = {
   attractions: 'findAttraction',
   reservoirs:  'findReservoir',
   forests:     'findForest',
+  powerplants: 'findPowerplant',
+  lakes:       'findLake',
 };
 
 function LivesIndicator() {
@@ -49,12 +53,14 @@ function LivesIndicator() {
 export function GamePanel({ provinces }: Props) {
   const {
     mode, questions, currentIndex, score, timeLeft,
-    feedback, answers, goToMenu,
+    feedback, answers, goToMenu, skippedIds, skipQuestion,
   } = useGameStore();
   const { language } = useSettingsStore();
 
   const q = questions[currentIndex];
   if (!q) return null;
+
+  const canSkip = !feedback && !skippedIds.has(q.id) && currentIndex < questions.length - 1;
 
   const ModeIcon  = MODE_ICONS[mode];
   const totalQ    = questions.length;
@@ -154,6 +160,19 @@ export function GamePanel({ provinces }: Props) {
             <p className="text-[11px] text-slate-600 text-center">
               {t(language, 'clickMap')}
             </p>
+
+            {canSkip && (
+              <button
+                onClick={skipQuestion}
+                className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl
+                  text-xs font-bold text-slate-500 border border-slate-700/50
+                  hover:text-indigo-300 hover:border-indigo-500/40 hover:bg-indigo-500/8
+                  transition-all duration-200"
+              >
+                <SkipForward size={13} strokeWidth={2.5} />
+                {t(language, 'skip')}
+              </button>
+            )}
           </div>
         ) : (
           <div className={`rounded-2xl p-4 animate-bounce-in border ${

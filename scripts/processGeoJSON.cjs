@@ -175,7 +175,7 @@ const TRANSLATIONS = {
   'Dehkanabad':        { uz: 'Dehqonobod',          ru: 'Дехканабад' },
   'Guzar':             { uz: "G'uzor",              ru: 'Гузар' },
   'Kamashi':           { uz: 'Qamashi',             ru: 'Камаши' },
-  'Kasan':             { uz: 'Qasan',               ru: 'Касан' },
+  'Kasan':             { uz: 'Koson',               ru: 'Косон' },
   'Kasbi':             { uz: 'Kasbi',               ru: 'Касби' },
   'Karshi':            { uz: 'Qarshi',              ru: 'Карши' },
   'Karshi city':       { uz: 'Qarshi shahri',       ru: 'г. Карши' },

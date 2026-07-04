@@ -40,6 +40,8 @@ export default function App() {
   const [attractions,  setAttractions]  = useState<GeoFeature[]>([]);
   const [reservoirs,   setReservoirs]   = useState<GeoFeature[]>([]);
   const [forests,      setForests]      = useState<GeoFeature[]>([]);
+  const [powerplants,  setPowerplants]  = useState<GeoFeature[]>([]);
+  const [lakes,        setLakes]        = useState<GeoFeature[]>([]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -58,7 +60,9 @@ export default function App() {
       fetch('data/attractions.json').then(r => r.json()),
       fetch('data/reservoirs.json').then(r => r.json()),
       fetch('data/forests.json').then(r => r.json()),
-    ]).then(([prov, geo, provGeo, city, mtn, riv, hist, attr, res, for_]) => {
+      fetch('data/powerplants.json').then(r => r.json()),
+      fetch('data/lakes.json').then(r => r.json()),
+    ]).then(([prov, geo, provGeo, city, mtn, riv, hist, attr, res, for_, pwr, lks]) => {
       setProvinces(prov);
       setGeoData(geo);
       setProvinceGeoData(provGeo);
@@ -78,6 +82,8 @@ export default function App() {
       setAttractions(attr);
       setReservoirs(res);
       setForests(for_);
+      setPowerplants(pwr);
+      setLakes(lks);
       setLoading(false);
     }).catch(() => setLoading(false));
   }, []);
@@ -93,8 +99,10 @@ export default function App() {
     if (m === 'attractions') return buildGeoFeatureQuestions(attractions, m);
     if (m === 'reservoirs')  return buildGeoFeatureQuestions(reservoirs, m);
     if (m === 'forests')     return buildGeoFeatureQuestions(forests, m);
+    if (m === 'powerplants') return buildGeoFeatureQuestions(powerplants, m);
+    if (m === 'lakes')       return buildGeoFeatureQuestions(lakes, m);
     return buildProvinceQuestions(provinces);
-  }, [provinces, districts, cities, mountains, rivers, historical, attractions, reservoirs, forests]);
+  }, [provinces, districts, cities, mountains, rivers, historical, attractions, reservoirs, forests, powerplants, lakes]);
 
   const handlePlayAgain = useCallback(() => {
     if (!provinces.length) return;

@@ -4,7 +4,8 @@ export type Difficulty = 'easy' | 'medium' | 'hard';
 export type GameStrategy = 'seterra' | 'worldgeo';
 export type GameMode =
   | 'provinces' | 'districts' | 'capitals' | 'cities'
-  | 'mountains' | 'rivers' | 'historical' | 'attractions' | 'reservoirs' | 'forests';
+  | 'mountains' | 'rivers' | 'historical' | 'attractions' | 'reservoirs' | 'forests'
+  | 'powerplants' | 'lakes';
 export type GameStatus = 'menu' | 'playing' | 'results';
 export type AnswerFeedback = 'correct' | 'wrong' | null;
 
@@ -73,6 +74,8 @@ export interface GeoFeature {
   lat: number;
   lng: number;
   descUz?: string;
+  lengthKm?: number;
+  wikiUrl?: string;
 }
 
 export interface Question {

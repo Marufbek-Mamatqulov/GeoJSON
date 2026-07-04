@@ -1,0 +1,8 @@
+[
+  { "id":"aydarkul",   "nameUz":"Aydarko'l",       "nameRu":"Айдаркуль",        "nameEn":"Aydar Lake",       "provinceId":"jizzakh",       "lat":40.900,"lng":66.900, "descUz":"1969-yilda tasodifan hosil bo'lgan katta sun'iy ko'l. Qizilqum cho'lida joylashgan, maydoni ~3500 km²." },
+  { "id":"sarikamish", "nameUz":"Sariqamish ko'li","nameRu":"Сарыкамышское озеро","nameEn":"Sarygamysh Lake",  "provinceId":"karakalpakstan","lat":42.100,"lng":58.200, "descUz":"O'zbekiston-Turkmaniston chegarasidagi sho'r ko'l. Amudaryo delta suvlaridan to'yinadi." },
+  { "id":"dengizkul",  "nameUz":"Dengizko'l",      "nameRu":"Денгизкуль",       "nameEn":"Dengizkul Lake",   "provinceId":"bukhara",       "lat":39.650,"lng":63.850, "descUz":"Buxoro viloyati Qorako'l tumanidagi sho'r ko'l, Qorako'l vohasi drenaj suvlaridan hosil bo'lgan." },
+  { "id":"tuzkon",     "nameUz":"Tuzkon ko'li",    "nameRu":"Озеро Тузкан",     "nameEn":"Tuzkan Lake",      "provinceId":"jizzakh",       "lat":40.600,"lng":67.700, "descUz":"Arnasoy botig'idagi ko'llar tizimining bir qismi, Mirzacho'l drenaj suvlaridan to'yinadi." },
+  { "id":"sudochye",   "nameUz":"Sudochye ko'li",  "nameRu":"Озеро Судочье",    "nameEn":"Sudochye Lake",    "provinceId":"karakalpakstan","lat":43.100,"lng":58.700, "descUz":"Amudaryo deltasidagi ko'llar tizimi, noyob suv qushlari maskani." },
+  { "id":"qorasuv-kol", "nameUz":"Qorasuv ko'li",  "nameRu":"Озеро Карасув",    "nameEn":"Korasuv Lake",     "provinceId":"andijan",       "lat":40.733,"lng":72.883, "descUz":"Farg'ona vodiysidagi Qorasuv daryosi bo'yidagi ko'l." }
+]

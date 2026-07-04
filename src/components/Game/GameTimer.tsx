@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { Timer } from 'lucide-react';
 import { useSettingsStore } from '../../store/settingsStore';
 import { TOTAL_TIME } from '../../utils/gameLogic';
+import { playTickSound } from '../../utils/sound';
 
 interface Props { timeLeft: number }
 
@@ -11,6 +13,12 @@ export function GameTimer({ timeLeft }: Props) {
 
   const urgent  = pct <= 25;
   const warning = pct > 25 && pct <= 50;
+
+  // Ticks once per second while time is running out, so the player hears the
+  // countdown without needing to watch the screen.
+  useEffect(() => {
+    if (urgent && timeLeft > 0) playTickSound();
+  }, [urgent, timeLeft]);
 
   const barColor  = urgent  ? 'from-rose-500 to-red-500'
                   : warning ? 'from-amber-500 to-orange-400'

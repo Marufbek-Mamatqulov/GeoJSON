@@ -3,6 +3,7 @@ import { useGameStore } from '../../store/gameStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { LanguageSelector } from '../UI/LanguageSelector';
 import { ThemeToggle } from '../UI/ThemeToggle';
+import { SoundToggle } from '../UI/SoundToggle';
 import { t } from '../../i18n';
 import type { AppView } from '../../App';
 
@@ -102,6 +103,7 @@ export function Header({ view, onViewChange }: Props) {
       {/* Right controls */}
       <div className="flex items-center gap-2">
         <LanguageSelector />
+        <SoundToggle />
         <ThemeToggle />
       </div>
     </header>

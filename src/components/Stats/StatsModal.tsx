@@ -3,7 +3,7 @@ import {
   BarChart3, X, Gamepad2, Target, Flame,
   CheckCircle2, XCircle, Clock, Trash2,
   Map, MapPin, Landmark, Building2,
-  Mountain, Waves, Star, Droplets, Trees,
+  Mountain, Waves, Star, Droplets, Trees, Zap, Droplet,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { loadStats, clearStats } from '../../utils/storage';
@@ -16,6 +16,7 @@ interface Props { onClose: () => void }
 const MODES: GameMode[] = [
   'provinces', 'districts', 'capitals', 'cities',
   'mountains', 'rivers', 'historical', 'attractions', 'reservoirs', 'forests',
+  'powerplants', 'lakes',
 ];
 const DIFFS: Difficulty[] = ['easy', 'medium', 'hard'];
 
@@ -30,6 +31,8 @@ const MODE_ICONS: Record<GameMode, LucideIcon> = {
   attractions: Star,
   reservoirs:  Droplets,
   forests:     Trees,
+  powerplants: Zap,
+  lakes:       Droplet,
 };
 
 const DIFF_LABELS: Record<Difficulty, { label: string; cls: string }> = {

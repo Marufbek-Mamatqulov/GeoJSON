@@ -24,8 +24,12 @@ interface GameState {
   questionAttempts: number;
   revealedMap: Record<string, 'found_1' | 'found_2' | 'found_3' | 'missed'>;
 
+  // Skip: question ids that have already used their one skip-and-requeue
+  skippedIds: Set<string>;
+
   startGame: (mode: GameMode, difficulty: Difficulty, questions: Question[], scopeProvinceId?: string | null) => void;
   nextQuestion: () => void;
+  skipQuestion: () => void;
   addAnswer: (result: AnswerResult) => void;
   setFeedback: (feedback: AnswerFeedback, correctId?: string, wrongId?: string) => void;
   clearFeedback: () => void;
@@ -59,6 +63,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   currentStreak: 0,
   questionAttempts: 0,
   revealedMap: {},
+  skippedIds: new Set(),
 
   startGame: (mode, difficulty, questions, scopeProvinceId = null) => set({
     status: 'playing',
@@ -77,6 +82,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     currentStreak: 0,
     questionAttempts: 0,
     revealedMap: {},
+    skippedIds: new Set(),
   }),
 
   nextQuestion: () => {
@@ -93,6 +99,28 @@ export const useGameStore = create<GameState>((set, get) => ({
         questionAttempts: 0,
       });
     }
+  },
+
+  // Moves the current question to the end of the queue instead of scoring
+  // it, so the player sees it again after everything else. Each question can
+  // only be skipped once, and the last remaining question can't be skipped
+  // (there is nothing left to bring forward).
+  skipQuestion: () => {
+    const { questions, currentIndex, skippedIds, difficulty } = get();
+    const current = questions[currentIndex];
+    if (!current || skippedIds.has(current.id) || currentIndex >= questions.length - 1) return;
+    const reordered = [...questions];
+    const [moved] = reordered.splice(currentIndex, 1);
+    reordered.push(moved);
+    set({
+      questions: reordered,
+      skippedIds: new Set(skippedIds).add(current.id),
+      timeLeft: TIME[difficulty],
+      feedback: null,
+      highlightCorrectId: null,
+      highlightWrongId: null,
+      questionAttempts: 0,
+    });
   },
 
   addAnswer: (result) => set((s) => ({
@@ -131,6 +159,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     highlightWrongId: null,
     questionAttempts: 0,
     revealedMap: {},
+    skippedIds: new Set(),
   }),
   setShowStats: (showStats) => set({ showStats }),
 

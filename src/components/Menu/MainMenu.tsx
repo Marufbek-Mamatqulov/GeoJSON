@@ -3,7 +3,7 @@ import {
   Globe, Map, MapPin, Building2,
   Mountain, Waves, Clock, Star, Droplets, Trees,
   Leaf, Zap, Flame, Play, BarChart3, ChevronLeft,
-  Target, Layers, Tag, Crosshair,
+  Target, Layers, Tag, Crosshair, Droplet,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useGameStore } from '../../store/gameStore';
@@ -43,10 +43,12 @@ const CATEGORIES: { labelKey: Parameters<typeof t>[1]; color: string; modes: Mod
     labelKey: 'cat_nature',
     color: 'text-emerald-400',
     modes: [
-      { id: 'mountains',  Icon: Mountain  },
-      { id: 'rivers',     Icon: Waves     },
-      { id: 'reservoirs', Icon: Droplets  },
-      { id: 'forests',    Icon: Trees     },
+      { id: 'mountains',   Icon: Mountain  },
+      { id: 'rivers',      Icon: Waves     },
+      { id: 'reservoirs',  Icon: Droplets  },
+      { id: 'forests',     Icon: Trees     },
+      { id: 'powerplants', Icon: Zap       },
+      { id: 'lakes',       Icon: Droplet   },
     ],
   },
   {

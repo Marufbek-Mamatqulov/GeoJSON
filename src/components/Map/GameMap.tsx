@@ -35,12 +35,16 @@ const TARGET_ICON = L.divIcon({
 const PROVINCE_CLICK_MODES: GameMode[] = [
   'provinces', 'capitals',
   'mountains', 'rivers', 'historical', 'attractions', 'reservoirs', 'forests',
+  'powerplants', 'lakes',
 ];
 
 function isCityDistrictFeature(feature: GeoDistrictFeature): boolean {
   const { nameEn, nameUz, nameRu } = feature.properties;
-  return nameEn.toLowerCase().includes(' city') || nameEn.toLowerCase().endsWith(' city')
-    || nameUz.toLowerCase().includes('shahri') || nameRu.toLowerCase().includes('г.');
+  // Word-boundary check, not a bare substring match: "Shahrisabz" and
+  // "Shahrixon" both legitimately contain "shahri" without being a
+  // "<City> shahri" city-district entry, and were wrongly hidden by this.
+  return nameEn.toLowerCase().endsWith(' city')
+    || nameUz.toLowerCase().endsWith(' shahri') || nameRu.toLowerCase().startsWith('г.');
 }
 
 interface Props {
@@ -303,7 +307,7 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities }: Props) 
     feedback, status, revealedMap, questionAttempts,
   } = useGameStore();
   const { theme, gameStrategy, showHint } = useSettingsStore();
-  const { handleProvinceClick, handleDistrictClick, handleLocationClick } = useGame();
+  const { handleProvinceClick, handleDistrictClick, handleLocationClick } = useGame(cities, provinces);
 
   const provColors = useMemo(
     () => Object.fromEntries(provinces.map(p => [p.id, p.color])),

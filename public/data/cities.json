@@ -1,1542 +1,2186 @@
 ﻿[
-    {
-        "id":  "tashkent",
-        "pop":  2800000,
-        "isCapital":  true,
-        "nameRu":  "Ташкент",
-        "nameEn":  "Tashkent",
-        "nameUz":  "Toshkent",
-        "province":  "tashkent-city",
-        "coords":  [
-                       69.25,
-                       41.3
-                   ],
-        "isCountryCapital":  true
-    },
-    {
-        "id":  "samarkand",
-        "pop":  540000,
-        "isCapital":  true,
-        "nameRu":  "Самарканд",
-        "nameEn":  "Samarkand",
-        "nameUz":  "Samarqand",
-        "province":  "samarkand",
-        "coords":  [
-                       66.97,
-                       39.65
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "namangan",
-        "pop":  600000,
-        "isCapital":  true,
-        "nameRu":  "Наманган",
-        "nameEn":  "Namangan",
-        "nameUz":  "Namangan",
-        "province":  "namangan",
-        "coords":  [
-                       71.67,
-                       41
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "andijan",
-        "pop":  450000,
-        "isCapital":  true,
-        "nameRu":  "Андижан",
-        "nameEn":  "Andijan",
-        "nameUz":  "Andijon",
-        "province":  "andijan",
-        "coords":  [
-                       72.35,
-                       40.78
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "nukus",
-        "pop":  270000,
-        "isCapital":  true,
-        "nameRu":  "Нукус",
-        "nameEn":  "Nukus",
-        "nameUz":  "Nukus",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       59.61,
-                       42.46
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "fergana",
-        "pop":  350000,
-        "isCapital":  true,
-        "nameRu":  "Фергана",
-        "nameEn":  "Fergana",
-        "nameUz":  "Farg\u0027ona",
-        "province":  "fergana",
-        "coords":  [
-                       71.78,
-                       40.38
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "bukhara",
-        "pop":  280000,
-        "isCapital":  true,
-        "nameRu":  "Бухара",
-        "nameEn":  "Bukhara",
-        "nameUz":  "Buxoro",
-        "province":  "bukhara",
-        "coords":  [
-                       64.42,
-                       39.77
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "urgench",
-        "pop":  190000,
-        "isCapital":  true,
-        "nameRu":  "Ургенч",
-        "nameEn":  "Urgench",
-        "nameUz":  "Urganch",
-        "province":  "khorezm",
-        "coords":  [
-                       60.63,
-                       41.55
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "karshi",
-        "pop":  250000,
-        "isCapital":  true,
-        "nameRu":  "Карши",
-        "nameEn":  "Karshi",
-        "nameUz":  "Qarshi",
-        "province":  "kashkadarya",
-        "coords":  [
-                       65.8,
-                       38.86
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "termez",
-        "pop":  140000,
-        "isCapital":  true,
-        "nameRu":  "Термез",
-        "nameEn":  "Termez",
-        "nameUz":  "Termiz",
-        "province":  "surkhandarya",
-        "coords":  [
-                       67.28,
-                       37.23
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "jizzakh",
-        "pop":  150000,
-        "isCapital":  true,
-        "nameRu":  "Джизак",
-        "nameEn":  "Jizzakh",
-        "nameUz":  "Jizzax",
-        "province":  "jizzakh",
-        "coords":  [
-                       67.84,
-                       40.12
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "gulistan",
-        "pop":  65000,
-        "isCapital":  true,
-        "nameRu":  "Гулистан",
-        "nameEn":  "Gulistan",
-        "nameUz":  "Guliston",
-        "province":  "syrdarya",
-        "coords":  [
-                       68.78,
-                       40.49
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "navoi",
-        "pop":  120000,
-        "isCapital":  true,
-        "nameRu":  "Навои",
-        "nameEn":  "Navoi",
-        "nameUz":  "Navoiy",
-        "province":  "navoi",
-        "coords":  [
-                       65.38,
-                       40.08
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "margilan",
-        "pop":  200000,
-        "isCapital":  false,
-        "nameRu":  "Маргилан",
-        "nameEn":  "Margilan",
-        "nameUz":  "Marg\u0027ilon",
-        "province":  "fergana",
-        "coords":  [
-                       71.72,
-                       40.47
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "kokand",
-        "pop":  230000,
-        "isCapital":  false,
-        "nameRu":  "Коканд",
-        "nameEn":  "Kokand",
-        "nameUz":  "Qo\u0027qon",
-        "province":  "fergana",
-        "coords":  [
-                       70.94,
-                       40.53
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "chirchiq",
-        "pop":  160000,
-        "isCapital":  false,
-        "nameRu":  "Чирчик",
-        "nameEn":  "Chirchiq",
-        "nameUz":  "Chirchiq",
-        "province":  "tashkent",
-        "coords":  [
-                       69.58,
-                       41.47
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "olmaliq",
-        "pop":  120000,
-        "isCapital":  false,
-        "nameRu":  "Алмалык",
-        "nameEn":  "Olmaliq",
-        "nameUz":  "Olmaliq",
-        "province":  "tashkent",
-        "coords":  [
-                       69.6,
-                       40.85
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "angren",
-        "pop":  130000,
-        "isCapital":  false,
-        "nameRu":  "Ангрен",
-        "nameEn":  "Angren",
-        "nameUz":  "Angren",
-        "province":  "tashkent",
-        "coords":  [
-                       70.14,
-                       41.02
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "bekobod",
-        "pop":  70000,
-        "isCapital":  false,
-        "nameRu":  "Бекабад",
-        "nameEn":  "Bekobod",
-        "nameUz":  "Bekobod",
-        "province":  "tashkent",
-        "coords":  [
-                       69.2,
-                       40.22
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "nurafshon",
-        "pop":  80000,
-        "isCapital":  false,
-        "nameRu":  "Нурафшан",
-        "nameEn":  "Nurafshon",
-        "nameUz":  "Nurafshon",
-        "province":  "tashkent",
-        "coords":  [
-                       69.35,
-                       41.07
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "kattakurgan",
-        "pop":  80000,
-        "isCapital":  false,
-        "nameRu":  "Каттакурган",
-        "nameEn":  "Kattakurgan",
-        "nameUz":  "Kattaqo\u0027rg\u0027on",
-        "province":  "samarkand",
-        "coords":  [
-                       66.26,
-                       39.9
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "shahrisabz",
-        "pop":  100000,
-        "isCapital":  false,
-        "nameRu":  "Шахрисабз",
-        "nameEn":  "Shahrisabz",
-        "nameUz":  "Shahrisabz",
-        "province":  "kashkadarya",
-        "coords":  [
-                       66.83,
-                       39.05
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "khiva",
-        "pop":  90000,
-        "isCapital":  false,
-        "nameRu":  "Хива",
-        "nameEn":  "Khiva",
-        "nameUz":  "Xiva",
-        "province":  "khorezm",
-        "coords":  [
-                       60.36,
-                       41.38
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "zarafshan",
-        "pop":  70000,
-        "isCapital":  false,
-        "nameRu":  "Зарафшан",
-        "nameEn":  "Zarafshan",
-        "nameUz":  "Zarafshon",
-        "province":  "navoi",
-        "coords":  [
-                       64.2,
-                       41.56
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "denov",
-        "pop":  50000,
-        "isCapital":  false,
-        "nameRu":  "Денау",
-        "nameEn":  "Denov",
-        "nameUz":  "Denov",
-        "province":  "surkhandarya",
-        "coords":  [
-                       67.87,
-                       38.26
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "muborak",
-        "pop":  40000,
-        "isCapital":  false,
-        "nameRu":  "Мубарек",
-        "nameEn":  "Muborak",
-        "nameUz":  "Muborak",
-        "province":  "kashkadarya",
-        "coords":  [
-                       65.16,
-                       39.27
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "ohangaron",
-        "pop":  55000,
-        "isCapital":  false,
-        "nameRu":  "Ахангаран",
-        "nameEn":  "Ohangaron",
-        "nameUz":  "Ohangaron",
-        "province":  "tashkent",
-        "coords":  [
-                       69.8,
-                       40.9
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "yangiyol",
-        "pop":  70000,
-        "isCapital":  false,
-        "nameRu":  "Янгиюль",
-        "nameEn":  "Yangiyol",
-        "nameUz":  "Yangiyo\u0027l",
-        "province":  "tashkent",
-        "coords":  [
-                       69.05,
-                       41.11
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "boka",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Бука",
-        "nameEn":  "Boka",
-        "nameUz":  "Bo\u0027ka",
-        "province":  "tashkent",
-        "coords":  [
-                       69.23,
-                       41.07
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "iskandar",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Искандер",
-        "nameEn":  "Iskandar",
-        "nameUz":  "Iskandar",
-        "province":  "tashkent",
-        "coords":  [
-                       69.72,
-                       41.55
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "qibray",
-        "pop":  35000,
-        "isCapital":  false,
-        "nameRu":  "Кибрай",
-        "nameEn":  "Qibray",
-        "nameUz":  "Qibray",
-        "province":  "tashkent",
-        "coords":  [
-                       69.47,
-                       41.38
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "urgut",
-        "pop":  70000,
-        "isCapital":  false,
-        "nameRu":  "Ургут",
-        "nameEn":  "Urgut",
-        "nameUz":  "Urgut",
-        "province":  "samarkand",
-        "coords":  [
-                       67.25,
-                       39.4
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "ishtixon",
-        "pop":  50000,
-        "isCapital":  false,
-        "nameRu":  "Иштихан",
-        "nameEn":  "Ishtixon",
-        "nameUz":  "Ishtixon",
-        "province":  "samarkand",
-        "coords":  [
-                       66.52,
-                       39.97
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "payariq",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Пайарык",
-        "nameEn":  "Payariq",
-        "nameUz":  "Payariq",
-        "province":  "samarkand",
-        "coords":  [
-                       67.06,
-                       39.72
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "bulungur",
-        "pop":  35000,
-        "isCapital":  false,
-        "nameRu":  "Булунгур",
-        "nameEn":  "Bulungur",
-        "nameUz":  "Bulung\u0027ur",
-        "province":  "samarkand",
-        "coords":  [
-                       67.2,
-                       39.77
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "pastdargom",
-        "pop":  40000,
-        "isCapital":  false,
-        "nameRu":  "Пастдаргом",
-        "nameEn":  "Pastdargom",
-        "nameUz":  "Pastdarg\u0027om",
-        "province":  "samarkand",
-        "coords":  [
-                       66.88,
-                       39.8
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "chust",
-        "pop":  80000,
-        "isCapital":  false,
-        "nameRu":  "Чуст",
-        "nameEn":  "Chust",
-        "nameUz":  "Chust",
-        "province":  "namangan",
-        "coords":  [
-                       71.24,
-                       40.99
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "pop",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Поп",
-        "nameEn":  "Pop",
-        "nameUz":  "Pop",
-        "province":  "namangan",
-        "coords":  [
-                       71.1,
-                       40.84
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "torakorgon",
-        "pop":  35000,
-        "isCapital":  false,
-        "nameRu":  "Туракурган",
-        "nameEn":  "Torakurgon",
-        "nameUz":  "To\u0027raqo\u0027rg\u0027on",
-        "province":  "namangan",
-        "coords":  [
-                       72.01,
-                       40.98
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "kosonsoy",
-        "pop":  20000,
-        "isCapital":  false,
-        "nameRu":  "Касансай",
-        "nameEn":  "Kosonsoy",
-        "nameUz":  "Kosonsoy",
-        "province":  "namangan",
-        "coords":  [
-                       71.52,
-                       41.24
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "uychi",
-        "pop":  18000,
-        "isCapital":  false,
-        "nameRu":  "Уйчи",
-        "nameEn":  "Uychi",
-        "nameUz":  "Uychi",
-        "province":  "namangan",
-        "coords":  [
-                       71.36,
-                       40.85
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "norin",
-        "pop":  18000,
-        "isCapital":  false,
-        "nameRu":  "Нарын",
-        "nameEn":  "Norin",
-        "nameUz":  "Norin",
-        "province":  "namangan",
-        "coords":  [
-                       72.69,
-                       41.17
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "asaka",
-        "pop":  80000,
-        "isCapital":  false,
-        "nameRu":  "Асака",
-        "nameEn":  "Asaka",
-        "nameUz":  "Asaka",
-        "province":  "andijan",
-        "coords":  [
-                       72.23,
-                       40.64
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "shahrixon",
-        "pop":  60000,
-        "isCapital":  false,
-        "nameRu":  "Шахрихан",
-        "nameEn":  "Shahrixon",
-        "nameUz":  "Shahrixon",
-        "province":  "andijan",
-        "coords":  [
-                       72.05,
-                       40.71
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "xojaobod",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Ходжаабад",
-        "nameEn":  "Xojaobod",
-        "nameUz":  "Xo\u0027jaobod",
-        "province":  "andijan",
-        "coords":  [
-                       72.57,
-                       40.58
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "marhamat",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Мархамат",
-        "nameEn":  "Marhamat",
-        "nameUz":  "Marhamat",
-        "province":  "andijan",
-        "coords":  [
-                       72.32,
-                       40.51
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "xonobod",
-        "pop":  70000,
-        "isCapital":  false,
-        "nameRu":  "Хонобод",
-        "nameEn":  "Xonobod",
-        "nameUz":  "Xonobod",
-        "province":  "andijan",
-        "coords":  [
-                       72.32,
-                       40.78
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "oltinkol",
-        "pop":  22000,
-        "isCapital":  false,
-        "nameRu":  "Олтинкол",
-        "nameEn":  "Oltinkol",
-        "nameUz":  "Oltinkol",
-        "province":  "andijan",
-        "coords":  [
-                       72.44,
-                       40.6
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "baliqchi",
-        "pop":  15000,
-        "isCapital":  false,
-        "nameRu":  "Балыкчи",
-        "nameEn":  "Baliqchi",
-        "nameUz":  "Baliqchi",
-        "province":  "andijan",
-        "coords":  [
-                       72.18,
-                       40.43
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "gijduvon",
-        "pop":  45000,
-        "isCapital":  false,
-        "nameRu":  "Гиждуван",
-        "nameEn":  "Gijduvon",
-        "nameUz":  "G\u0027ijduvon",
-        "province":  "bukhara",
-        "coords":  [
-                       64.69,
-                       40.1
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "kogon",
-        "pop":  40000,
-        "isCapital":  false,
-        "nameRu":  "Каган",
-        "nameEn":  "Kogon",
-        "nameUz":  "Kogon",
-        "province":  "bukhara",
-        "coords":  [
-                       64.55,
-                       39.72
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "vobkent",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Вабкент",
-        "nameEn":  "Vobkent",
-        "nameUz":  "Vobkent",
-        "province":  "bukhara",
-        "coords":  [
-                       64.5,
-                       40.02
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "romitan",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Ромитан",
-        "nameEn":  "Romitan",
-        "nameUz":  "Romitan",
-        "province":  "bukhara",
-        "coords":  [
-                       64.37,
-                       40.05
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "shofirkon",
-        "pop":  28000,
-        "isCapital":  false,
-        "nameRu":  "Шафиркан",
-        "nameEn":  "Shofirkon",
-        "nameUz":  "Shofirkon",
-        "province":  "bukhara",
-        "coords":  [
-                       64.5,
-                       40.17
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "karmana",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Кармана",
-        "nameEn":  "Karmana",
-        "nameUz":  "Karmana",
-        "province":  "navoi",
-        "coords":  [
-                       65.37,
-                       40.14
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "konimex",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Конимех",
-        "nameEn":  "Konimex",
-        "nameUz":  "Konimex",
-        "province":  "navoi",
-        "coords":  [
-                       65.68,
-                       40.25
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "nurata",
-        "pop":  28000,
-        "isCapital":  false,
-        "nameRu":  "Нурата",
-        "nameEn":  "Nurata",
-        "nameUz":  "Nurata",
-        "province":  "navoi",
-        "coords":  [
-                       65.69,
-                       40.56
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "uchquduq",
-        "pop":  20000,
-        "isCapital":  false,
-        "nameRu":  "Учкудук",
-        "nameEn":  "Uchkuduk",
-        "nameUz":  "Uchquduq",
-        "province":  "navoi",
-        "coords":  [
-                       63.58,
-                       42.16
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "qiziltepa",
-        "pop":  35000,
-        "isCapital":  false,
-        "nameRu":  "Кизилтепа",
-        "nameEn":  "Qiziltepa",
-        "nameUz":  "Qiziltepa",
-        "province":  "navoi",
-        "coords":  [
-                       65.08,
-                       40.47
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "xatirchi",
-        "pop":  18000,
-        "isCapital":  false,
-        "nameRu":  "Хатырчи",
-        "nameEn":  "Xatirchi",
-        "nameUz":  "Xatirchi",
-        "province":  "navoi",
-        "coords":  [
-                       66.57,
-                       40.34
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "zomin",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Зомин",
-        "nameEn":  "Zomin",
-        "nameUz":  "Zomin",
-        "province":  "jizzakh",
-        "coords":  [
-                       68.41,
-                       39.97
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "gallaorol",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Галляарал",
-        "nameEn":  "Gallaorol",
-        "nameUz":  "G\u0027allaorol",
-        "province":  "jizzakh",
-        "coords":  [
-                       67.59,
-                       40.72
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "arnasoy",
-        "pop":  20000,
-        "isCapital":  false,
-        "nameRu":  "Арнасай",
-        "nameEn":  "Arnasoy",
-        "nameUz":  "Arnasoy",
-        "province":  "jizzakh",
-        "coords":  [
-                       67.7,
-                       40.48
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "dostlik",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Дустлик",
-        "nameEn":  "Dostlik",
-        "nameUz":  "Do\u0027stlik",
-        "province":  "jizzakh",
-        "coords":  [
-                       67.95,
-                       40.56
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "paxtakor",
-        "pop":  18000,
-        "isCapital":  false,
-        "nameRu":  "Пахтакор",
-        "nameEn":  "Paxtakor",
-        "nameUz":  "Paxtakor",
-        "province":  "jizzakh",
-        "coords":  [
-                       68.14,
-                       40.31
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "zafarobod",
-        "pop":  22000,
-        "isCapital":  false,
-        "nameRu":  "Зафаробод",
-        "nameEn":  "Zafarobod",
-        "nameUz":  "Zafarobod",
-        "province":  "jizzakh",
-        "coords":  [
-                       67.8,
-                       40.51
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "shirin",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Ширин",
-        "nameEn":  "Shirin",
-        "nameUz":  "Shirin",
-        "province":  "syrdarya",
-        "coords":  [
-                       68.94,
-                       40.57
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "yangiyer",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Янгиер",
-        "nameEn":  "Yangiyer",
-        "nameUz":  "Yangiyer",
-        "province":  "syrdarya",
-        "coords":  [
-                       68.82,
-                       40.27
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "boyovut",
-        "pop":  20000,
-        "isCapital":  false,
-        "nameRu":  "Баяут",
-        "nameEn":  "Boyovut",
-        "nameUz":  "Boyovut",
-        "province":  "syrdarya",
-        "coords":  [
-                       68.22,
-                       40.2
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "xovos",
-        "pop":  18000,
-        "isCapital":  false,
-        "nameRu":  "Хавас",
-        "nameEn":  "Xovos",
-        "nameUz":  "Xovos",
-        "province":  "syrdarya",
-        "coords":  [
-                       68.82,
-                       40.56
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "sardoba",
-        "pop":  15000,
-        "isCapital":  false,
-        "nameRu":  "Сардоба",
-        "nameEn":  "Sardoba",
-        "nameUz":  "Sardoba",
-        "province":  "syrdarya",
-        "coords":  [
-                       68.41,
-                       40.53
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "guzor",
-        "pop":  35000,
-        "isCapital":  false,
-        "nameRu":  "Гузар",
-        "nameEn":  "Guzor",
-        "nameUz":  "G\u0027uzor",
-        "province":  "kashkadarya",
-        "coords":  [
-                       66.27,
-                       38.62
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "kitob",
-        "pop":  40000,
-        "isCapital":  false,
-        "nameRu":  "Китаб",
-        "nameEn":  "Kitob",
-        "nameUz":  "Kitob",
-        "province":  "kashkadarya",
-        "coords":  [
-                       66.88,
-                       39.12
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "yakkabog",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Яккабаг",
-        "nameEn":  "Yakkabog",
-        "nameUz":  "Yakkabog\u0027",
-        "province":  "kashkadarya",
-        "coords":  [
-                       66.73,
-                       38.84
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "chiroqchi",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Чиракчи",
-        "nameEn":  "Chiroqchi",
-        "nameUz":  "Chiroqchi",
-        "province":  "kashkadarya",
-        "coords":  [
-                       66.56,
-                       38.72
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "koson",
-        "pop":  28000,
-        "isCapital":  false,
-        "nameRu":  "Касан",
-        "nameEn":  "Koson",
-        "nameUz":  "Koson",
-        "province":  "kashkadarya",
-        "coords":  [
-                       65.59,
-                       38.57
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "kamashi",
-        "pop":  20000,
-        "isCapital":  false,
-        "nameRu":  "Камаши",
-        "nameEn":  "Kamashi",
-        "nameUz":  "Kamashi",
-        "province":  "kashkadarya",
-        "coords":  [
-                       66.71,
-                       38.87
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "shorchi",
-        "pop":  18000,
-        "isCapital":  false,
-        "nameRu":  "Шурчи",
-        "nameEn":  "Shorchi",
-        "nameUz":  "Sho\u0027rchi",
-        "province":  "surkhandarya",
-        "coords":  [
-                       67.73,
-                       38.04
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "boysun",
-        "pop":  20000,
-        "isCapital":  false,
-        "nameRu":  "Байсун",
-        "nameEn":  "Boysun",
-        "nameUz":  "Boysun",
-        "province":  "surkhandarya",
-        "coords":  [
-                       67.18,
-                       38.2
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "jarqorgon",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Джаркурган",
-        "nameEn":  "Jarkurgan",
-        "nameUz":  "Jarqo\u0027rg\u0027on",
-        "province":  "surkhandarya",
-        "coords":  [
-                       67.45,
-                       37.52
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "sherobod",
-        "pop":  18000,
-        "isCapital":  false,
-        "nameRu":  "Шерабад",
-        "nameEn":  "Sherobod",
-        "nameUz":  "Sherobod",
-        "province":  "surkhandarya",
-        "coords":  [
-                       67.02,
-                       37.67
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "sariosiyo",
-        "pop":  15000,
-        "isCapital":  false,
-        "nameRu":  "Сариосиё",
-        "nameEn":  "Sariosiyo",
-        "nameUz":  "Sariosiyo",
-        "province":  "surkhandarya",
-        "coords":  [
-                       67.75,
-                       38.43
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "uzun",
-        "pop":  12000,
-        "isCapital":  false,
-        "nameRu":  "Узун",
-        "nameEn":  "Uzun",
-        "nameUz":  "Uzun",
-        "province":  "surkhandarya",
-        "coords":  [
-                       67.46,
-                       37.68
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "muzrabot",
-        "pop":  15000,
-        "isCapital":  false,
-        "nameRu":  "Музрабад",
-        "nameEn":  "Muzrabot",
-        "nameUz":  "Muzrabot",
-        "province":  "surkhandarya",
-        "coords":  [
-                       67.54,
-                       37.42
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "bogot",
-        "pop":  20000,
-        "isCapital":  false,
-        "nameRu":  "Богот",
-        "nameEn":  "Bogot",
-        "nameUz":  "Bog\u0027ot",
-        "province":  "khorezm",
-        "coords":  [
-                       60.18,
-                       41.48
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "gurlan",
-        "pop":  18000,
-        "isCapital":  false,
-        "nameRu":  "Гурлен",
-        "nameEn":  "Gurlan",
-        "nameUz":  "Gurlan",
-        "province":  "khorezm",
-        "coords":  [
-                       61.34,
-                       41.5
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "hazorasp",
-        "pop":  20000,
-        "isCapital":  false,
-        "nameRu":  "Хазарасп",
-        "nameEn":  "Hazorasp",
-        "nameUz":  "Hazorasp",
-        "province":  "khorezm",
-        "coords":  [
-                       61.07,
-                       41.31
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "pitnak",
-        "pop":  15000,
-        "isCapital":  false,
-        "nameRu":  "Питнак",
-        "nameEn":  "Pitnak",
-        "nameUz":  "Pitnak",
-        "province":  "khorezm",
-        "coords":  [
-                       60.93,
-                       41.47
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "shovot",
-        "pop":  15000,
-        "isCapital":  false,
-        "nameRu":  "Шават",
-        "nameEn":  "Shovot",
-        "nameUz":  "Shovot",
-        "province":  "khorezm",
-        "coords":  [
-                       60.7,
-                       41.33
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "xonqa",
-        "pop":  20000,
-        "isCapital":  false,
-        "nameRu":  "Хонка",
-        "nameEn":  "Xonqa",
-        "nameUz":  "Xonqa",
-        "province":  "khorezm",
-        "coords":  [
-                       60.82,
-                       41.28
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "yangiariq",
-        "pop":  18000,
-        "isCapital":  false,
-        "nameRu":  "Янгиарык",
-        "nameEn":  "Yangiariq",
-        "nameUz":  "Yangiariq",
-        "province":  "khorezm",
-        "coords":  [
-                       60.5,
-                       41.65
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "yangibozor",
-        "pop":  12000,
-        "isCapital":  false,
-        "nameRu":  "Янгибазар",
-        "nameEn":  "Yangibozor",
-        "nameUz":  "Yangibozor",
-        "province":  "khorezm",
-        "coords":  [
-                       60.67,
-                       41.73
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "beruniy",
-        "pop":  15000,
-        "isCapital":  false,
-        "nameRu":  "Беруний",
-        "nameEn":  "Beruniy",
-        "nameUz":  "Beruniy",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       60.75,
-                       41.68
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "chimbay",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Чимбай",
-        "nameEn":  "Chimbay",
-        "nameUz":  "Chimbay",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       60.05,
-                       42.93
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "kegeyli",
-        "pop":  20000,
-        "isCapital":  false,
-        "nameRu":  "Кегейли",
-        "nameEn":  "Kegeyli",
-        "nameUz":  "Kegeyli",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       59.57,
-                       42.78
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "moynoq",
-        "pop":  10000,
-        "isCapital":  false,
-        "nameRu":  "Муйнак",
-        "nameEn":  "Moynaq",
-        "nameUz":  "Mo\u0027ynoq",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       59.02,
-                       43.77
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "qongirot",
-        "pop":  35000,
-        "isCapital":  false,
-        "nameRu":  "Кунград",
-        "nameEn":  "Kungrad",
-        "nameUz":  "Qo\u0027ng\u0027irot",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       58.9,
-                       43.08
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "turtkul",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Турткуль",
-        "nameEn":  "Turtkul",
-        "nameUz":  "To\u0027rtko\u0027l",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       61,
-                       41.48
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "xojayli",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Ходжейли",
-        "nameEn":  "Xojayli",
-        "nameUz":  "Xo\u0027jayli",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       60.38,
-                       41.97
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "taxtakopir",
-        "pop":  15000,
-        "isCapital":  false,
-        "nameRu":  "Тахтакупыр",
-        "nameEn":  "Taxtakopir",
-        "nameUz":  "Taxtako\u0027pir",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       59.97,
-                       43.47
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "qoraozak",
-        "pop":  10000,
-        "isCapital":  false,
-        "nameRu":  "Каруазяк",
-        "nameEn":  "Qaraozak",
-        "nameUz":  "Qorao\u0027zak",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       60.07,
-                       43.12
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "shumanay",
-        "pop":  10000,
-        "isCapital":  false,
-        "nameRu":  "Шуманай",
-        "nameEn":  "Shumanay",
-        "nameUz":  "Shumanay",
-        "province":  "karakalpakstan",
-        "coords":  [
-                       59,
-                       42.58
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "rishton",
-        "pop":  60000,
-        "isCapital":  false,
-        "nameRu":  "Риштан",
-        "nameEn":  "Rishton",
-        "nameUz":  "Rishton",
-        "province":  "fergana",
-        "coords":  [
-                       71.28,
-                       40.36
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "quva",
-        "pop":  40000,
-        "isCapital":  false,
-        "nameRu":  "Кува",
-        "nameEn":  "Quva",
-        "nameUz":  "Quva",
-        "province":  "fergana",
-        "coords":  [
-                       71.96,
-                       40.52
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "beshariq",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Бешарик",
-        "nameEn":  "Beshariq",
-        "nameUz":  "Beshariq",
-        "province":  "fergana",
-        "coords":  [
-                       71.2,
-                       40.28
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "toshloq",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Тошлок",
-        "nameEn":  "Toshloq",
-        "nameUz":  "Toshloq",
-        "province":  "fergana",
-        "coords":  [
-                       71.6,
-                       40.55
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "uchkoprik",
-        "pop":  25000,
-        "isCapital":  false,
-        "nameRu":  "Учкупрюк",
-        "nameEn":  "Uchkoprik",
-        "nameUz":  "Uchko\u0027prik",
-        "province":  "fergana",
-        "coords":  [
-                       71.12,
-                       40.55
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "dangara",
-        "pop":  30000,
-        "isCapital":  false,
-        "nameRu":  "Дангара",
-        "nameEn":  "Dangara",
-        "nameUz":  "Dang\u0027ara",
-        "province":  "fergana",
-        "coords":  [
-                       71.53,
-                       40.26
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "oltiariq",
-        "pop":  35000,
-        "isCapital":  false,
-        "nameRu":  "Алтыарык",
-        "nameEn":  "Oltiariq",
-        "nameUz":  "Oltiariq",
-        "province":  "fergana",
-        "coords":  [
-                       71.61,
-                       40.4
-                   ],
-        "isCountryCapital":  false
-    },
-    {
-        "id":  "quvasoy",
-        "pop":  40000,
-        "isCapital":  false,
-        "nameRu":  "Кувасай",
-        "nameEn":  "Quvasoy",
-        "nameUz":  "Quvasoy",
-        "province":  "fergana",
-        "coords":  [
-                       71.98,
-                       40.29
-                   ],
-        "isCountryCapital":  false
-    }
+  {
+    "id": "beruniy",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Беруний",
+    "nameEn": "Beruniy",
+    "nameUz": "Beruniy",
+    "province": "karakalpakstan",
+    "coords": [
+      60.7522,
+      41.6925
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "boston",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Бустан",
+    "nameEn": "Boston",
+    "nameUz": "Boʻston",
+    "province": "karakalpakstan",
+    "coords": [
+      60.9453,
+      41.8378
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "qongirot",
+    "pop": 35000,
+    "isCapital": false,
+    "nameRu": "Кунград",
+    "nameEn": "Kungrad",
+    "nameUz": "Qoʻngʻirot",
+    "province": "karakalpakstan",
+    "coords": [
+      58.8403,
+      43.0478
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "mangit",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Мангит",
+    "nameEn": "Mangit",
+    "nameUz": "Mangʻit",
+    "province": "karakalpakstan",
+    "coords": [
+      60.0614,
+      42.1156
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "moynoq",
+    "pop": 10000,
+    "isCapital": false,
+    "nameRu": "Муйнак",
+    "nameEn": "Moynaq",
+    "nameUz": "Moʻynoq",
+    "province": "karakalpakstan",
+    "coords": [
+      59.0308,
+      43.7619
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "nukus",
+    "pop": 270000,
+    "isCapital": true,
+    "nameRu": "Нукус",
+    "nameEn": "Nukus",
+    "nameUz": "Nukus",
+    "province": "karakalpakstan",
+    "coords": [
+      59.6028,
+      42.4647
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "taxiatosh",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Тахиаташ",
+    "nameEn": "Taxiatosh",
+    "nameUz": "Taxiatosh",
+    "province": "karakalpakstan",
+    "coords": [
+      59.5561,
+      42.3278
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "turtkul",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Турткуль",
+    "nameEn": "Turtkul",
+    "nameUz": "Toʻrtkoʻl",
+    "province": "karakalpakstan",
+    "coords": [
+      61.0056,
+      41.5558
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "xalqobod",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Халкабад",
+    "nameEn": "Xalqobod",
+    "nameUz": "Xalqobod",
+    "province": "karakalpakstan",
+    "coords": [
+      59.7164,
+      42.9131
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "xojayli",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Ходжейли",
+    "nameEn": "Xojayli",
+    "nameUz": "Xoʻjayli",
+    "province": "karakalpakstan",
+    "coords": [
+      59.4525,
+      42.4039
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "chimboy",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Чимбай",
+    "nameEn": "Chimboy",
+    "nameUz": "Chimboy",
+    "province": "karakalpakstan",
+    "coords": [
+      59.7781,
+      42.9383
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "shumanay",
+    "pop": 10000,
+    "isCapital": false,
+    "nameRu": "Шуманай",
+    "nameEn": "Shumanay",
+    "nameUz": "Shumanay",
+    "province": "karakalpakstan",
+    "coords": [
+      59.1344,
+      42.6075
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "andijan",
+    "pop": 450000,
+    "isCapital": true,
+    "nameRu": "Андижан",
+    "nameEn": "Andijan",
+    "nameUz": "Andijon",
+    "province": "andijan",
+    "coords": [
+      72.3333,
+      40.7833
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "asaka",
+    "pop": 80000,
+    "isCapital": false,
+    "nameRu": "Асака",
+    "nameEn": "Asaka",
+    "nameUz": "Asaka",
+    "province": "andijan",
+    "coords": [
+      72.2394,
+      40.6383
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "jalaquduq",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Джалакудук",
+    "nameEn": "Jalaquduq",
+    "nameUz": "Jalaquduq",
+    "province": "andijan",
+    "coords": [
+      72.6592,
+      40.7197
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "qorasuv",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Карасу",
+    "nameEn": "Qorasuv",
+    "nameUz": "Qorasuv",
+    "province": "andijan",
+    "coords": [
+      72.8833,
+      40.7333
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "qorgontepa",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Кургантепа",
+    "nameEn": "Qorgontepa",
+    "nameUz": "Qoʻrgʻontepa",
+    "province": "andijan",
+    "coords": [
+      72.7622,
+      40.7289
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "marhamat",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Мархамат",
+    "nameEn": "Marhamat",
+    "nameUz": "Marhamat",
+    "province": "andijan",
+    "coords": [
+      72.33,
+      40.5044
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "poytug",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Пайтуг",
+    "nameEn": "Poytug",
+    "nameUz": "Poytugʻ",
+    "province": "andijan",
+    "coords": [
+      72.2508,
+      40.9036
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "paxtaobod",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Пахтаабад",
+    "nameEn": "Paxtaobod",
+    "nameUz": "Paxtaobod",
+    "province": "andijan",
+    "coords": [
+      72.4964,
+      40.9358
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "xonobod",
+    "pop": 70000,
+    "isCapital": false,
+    "nameRu": "Хонобод",
+    "nameEn": "Xonobod",
+    "nameUz": "Xonobod",
+    "province": "andijan",
+    "coords": [
+      73.0067,
+      40.8067
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "xojaobod",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Ходжаабад",
+    "nameEn": "Xojaobod",
+    "nameUz": "Xoʻjaobod",
+    "province": "andijan",
+    "coords": [
+      72.5708,
+      40.6686
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "shahrixon",
+    "pop": 60000,
+    "isCapital": false,
+    "nameRu": "Шахрихан",
+    "nameEn": "Shahrixon",
+    "nameUz": "Shahrixon",
+    "province": "andijan",
+    "coords": [
+      72.0586,
+      40.7111
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "olot",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Алат",
+    "nameEn": "Olot",
+    "nameUz": "Olot",
+    "province": "bukhara",
+    "coords": [
+      63.8031,
+      39.415
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "bukhara",
+    "pop": 280000,
+    "isCapital": true,
+    "nameRu": "Бухара",
+    "nameEn": "Bukhara",
+    "nameUz": "Buxoro",
+    "province": "bukhara",
+    "coords": [
+      64.4286,
+      39.7747
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "vobkent",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Вабкент",
+    "nameEn": "Vobkent",
+    "nameUz": "Vobkent",
+    "province": "bukhara",
+    "coords": [
+      64.5203,
+      40.0264
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "gazli",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Газли",
+    "nameEn": "Gazli",
+    "nameUz": "Gazli",
+    "province": "bukhara",
+    "coords": [
+      63.4575,
+      40.1297
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "galaosiyo",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Галаасия",
+    "nameEn": "Galaosiyo",
+    "nameUz": "Galaosiyo",
+    "province": "bukhara",
+    "coords": [
+      64.4453,
+      39.8431
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "gijduvon",
+    "pop": 45000,
+    "isCapital": false,
+    "nameRu": "Гиждуван",
+    "nameEn": "Gijduvon",
+    "nameUz": "Gʻijduvon",
+    "province": "bukhara",
+    "coords": [
+      64.6769,
+      40.0994
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "kogon",
+    "pop": 40000,
+    "isCapital": false,
+    "nameRu": "Каган",
+    "nameEn": "Kogon",
+    "nameUz": "Kogon",
+    "province": "bukhara",
+    "coords": [
+      64.5431,
+      39.7189
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "qorakol",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Каракуль",
+    "nameEn": "Qorakol",
+    "nameUz": "Qorakoʻl",
+    "province": "bukhara",
+    "coords": [
+      63.8539,
+      39.5031
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "qorovulbozor",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Караулбазар",
+    "nameEn": "Qorovulbozor",
+    "nameUz": "Qorovulbozor",
+    "province": "bukhara",
+    "coords": [
+      64.7944,
+      39.4964
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "romitan",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Ромитан",
+    "nameEn": "Romitan",
+    "nameUz": "Romitan",
+    "province": "bukhara",
+    "coords": [
+      64.3786,
+      39.9281
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "shofirkon",
+    "pop": 28000,
+    "isCapital": false,
+    "nameRu": "Шафиркан",
+    "nameEn": "Shofirkon",
+    "nameUz": "Shofirkon",
+    "province": "bukhara",
+    "coords": [
+      64.5014,
+      40.1233
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "gagarin",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Гагарин",
+    "nameEn": "Gagarin",
+    "nameUz": "Gagarin",
+    "province": "jizzakh",
+    "coords": [
+      68.1756,
+      40.6586
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "gallaorol",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Галляарал",
+    "nameEn": "Gallaorol",
+    "nameUz": "Gʻallaorol",
+    "province": "jizzakh",
+    "coords": [
+      67.5861,
+      40.0206
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "dashtobod",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Даштабад",
+    "nameEn": "Dashtobod",
+    "nameUz": "Dashtobod",
+    "province": "jizzakh",
+    "coords": [
+      68.1522,
+      39.9881
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "jizzakh",
+    "pop": 150000,
+    "isCapital": true,
+    "nameRu": "Джизак",
+    "nameEn": "Jizzakh",
+    "nameUz": "Jizzax",
+    "province": "jizzakh",
+    "coords": [
+      67.8419,
+      40.1236
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "dostlik",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Дустлик",
+    "nameEn": "Dostlik",
+    "nameUz": "Doʻstlik",
+    "province": "jizzakh",
+    "coords": [
+      68.0367,
+      40.525
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "paxtakor",
+    "pop": 18000,
+    "isCapital": false,
+    "nameRu": "Пахтакор",
+    "nameEn": "Paxtakor",
+    "nameUz": "Paxtakor",
+    "province": "jizzakh",
+    "coords": [
+      67.9517,
+      40.3103
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "beshkent",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Бешкент",
+    "nameEn": "Beshkent",
+    "nameUz": "Beshkent",
+    "province": "kashkadarya",
+    "coords": [
+      65.65,
+      38.8167
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "guzor",
+    "pop": 35000,
+    "isCapital": false,
+    "nameRu": "Гузар",
+    "nameEn": "Guzor",
+    "nameUz": "Gʻuzor",
+    "province": "kashkadarya",
+    "coords": [
+      66.2481,
+      38.6208
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "qamashi",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Камаши",
+    "nameEn": "Qamashi",
+    "nameUz": "Qamashi",
+    "province": "kashkadarya",
+    "coords": [
+      66.4619,
+      38.8286
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "karshi",
+    "pop": 250000,
+    "isCapital": true,
+    "nameRu": "Карши",
+    "nameEn": "Karshi",
+    "nameUz": "Qarshi",
+    "province": "kashkadarya",
+    "coords": [
+      65.7964,
+      38.865
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "koson",
+    "pop": 28000,
+    "isCapital": false,
+    "nameRu": "Касан",
+    "nameEn": "Koson",
+    "nameUz": "Koson",
+    "province": "kashkadarya",
+    "coords": [
+      65.5842,
+      39.0378
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "kitob",
+    "pop": 40000,
+    "isCapital": false,
+    "nameRu": "Китаб",
+    "nameEn": "Kitob",
+    "nameUz": "Kitob",
+    "province": "kashkadarya",
+    "coords": [
+      66.8831,
+      39.1344
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "muborak",
+    "pop": 40000,
+    "isCapital": false,
+    "nameRu": "Мубарек",
+    "nameEn": "Muborak",
+    "nameUz": "Muborak",
+    "province": "kashkadarya",
+    "coords": [
+      65.1517,
+      39.2589
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "talimarjon",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Талимарджан",
+    "nameEn": "Talimarjon",
+    "nameUz": "Talimarjon",
+    "province": "kashkadarya",
+    "coords": [
+      65.6319,
+      38.4817
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "chiroqchi",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Чиракчи",
+    "nameEn": "Chiroqchi",
+    "nameUz": "Chiroqchi",
+    "province": "kashkadarya",
+    "coords": [
+      66.5708,
+      39.0319
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "shahrisabz",
+    "pop": 100000,
+    "isCapital": false,
+    "nameRu": "Шахрисабз",
+    "nameEn": "Shahrisabz",
+    "nameUz": "Shahrisabz",
+    "province": "kashkadarya",
+    "coords": [
+      66.8333,
+      39.05
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "yakkabog",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Яккабаг",
+    "nameEn": "Yakkabog",
+    "nameUz": "Yakkabogʻ",
+    "province": "kashkadarya",
+    "coords": [
+      66.6864,
+      38.98
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "yanginishon",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Янги-Нишан",
+    "nameEn": "Yangi Nishon",
+    "nameUz": "Yangi Nishon",
+    "province": "kashkadarya",
+    "coords": [
+      65.6994,
+      38.6558
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "gozgon",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Газган",
+    "nameEn": "Gozgon",
+    "nameUz": "Gʻozgʻon",
+    "province": "navoi",
+    "coords": [
+      65.7825,
+      40.5492
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "zarafshan",
+    "pop": 70000,
+    "isCapital": false,
+    "nameRu": "Зарафшан",
+    "nameEn": "Zarafshan",
+    "nameUz": "Zarafshon",
+    "province": "navoi",
+    "coords": [
+      64.2111,
+      41.5739
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "qiziltepa",
+    "pop": 35000,
+    "isCapital": false,
+    "nameRu": "Кизилтепа",
+    "nameEn": "Qiziltepa",
+    "nameUz": "Qiziltepa",
+    "province": "navoi",
+    "coords": [
+      64.8422,
+      40.0278
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "navoi",
+    "pop": 120000,
+    "isCapital": true,
+    "nameRu": "Навои",
+    "nameEn": "Navoi",
+    "nameUz": "Navoiy",
+    "province": "navoi",
+    "coords": [
+      65.3789,
+      40.0844
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "nurota",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Нурата",
+    "nameEn": "Nurota",
+    "nameUz": "Nurota",
+    "province": "navoi",
+    "coords": [
+      65.685,
+      40.565
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "uchquduq",
+    "pop": 20000,
+    "isCapital": false,
+    "nameRu": "Учкудук",
+    "nameEn": "Uchkuduk",
+    "nameUz": "Uchquduq",
+    "province": "navoi",
+    "coords": [
+      63.5556,
+      42.1567
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "yangirabod",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Янгирабад",
+    "nameEn": "Yangirabod",
+    "nameUz": "Yangirabod",
+    "province": "navoi",
+    "coords": [
+      65.9517,
+      40.0319
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "kosonsoy",
+    "pop": 20000,
+    "isCapital": false,
+    "nameRu": "Касансай",
+    "nameEn": "Kosonsoy",
+    "nameUz": "Kosonsoy",
+    "province": "namangan",
+    "coords": [
+      71.5506,
+      41.2556
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "namangan",
+    "pop": 600000,
+    "isCapital": true,
+    "nameRu": "Наманган",
+    "nameEn": "Namangan",
+    "nameUz": "Namangan",
+    "province": "namangan",
+    "coords": [
+      71.6728,
+      40.9981
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "pop",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Поп",
+    "nameEn": "Pop",
+    "nameUz": "Pop",
+    "province": "namangan",
+    "coords": [
+      71.1086,
+      40.8736
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "torakorgon",
+    "pop": 35000,
+    "isCapital": false,
+    "nameRu": "Туракурган",
+    "nameEn": "Torakurgon",
+    "nameUz": "Toʻraqoʻrgʻon",
+    "province": "namangan",
+    "coords": [
+      71.5128,
+      41.0014
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "uchqorgon",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Учкурган",
+    "nameEn": "Uchqorgon",
+    "nameUz": "Uchqoʻrgʻon",
+    "province": "namangan",
+    "coords": [
+      72.0786,
+      41.1117
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "haqqulobod",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Haqqulobod",
+    "nameEn": "Haqqulobod",
+    "nameUz": "Haqqulobod",
+    "province": "namangan",
+    "coords": [
+      72.1169,
+      40.9175
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "chortoq",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Чартак",
+    "nameEn": "Chortoq",
+    "nameUz": "Chortoq",
+    "province": "namangan",
+    "coords": [
+      71.8114,
+      41.0622
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "chust",
+    "pop": 80000,
+    "isCapital": false,
+    "nameRu": "Чуст",
+    "nameEn": "Chust",
+    "nameUz": "Chust",
+    "province": "namangan",
+    "coords": [
+      71.2297,
+      41.0111
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "oqtosh",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Акташ",
+    "nameEn": "Oqtosh",
+    "nameUz": "Oqtosh",
+    "province": "samarkand",
+    "coords": [
+      65.9244,
+      39.9261
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "bulungur",
+    "pop": 35000,
+    "isCapital": false,
+    "nameRu": "Булунгур",
+    "nameEn": "Bulungur",
+    "nameUz": "Bulungʻur",
+    "province": "samarkand",
+    "coords": [
+      67.2742,
+      39.7617
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "jomboy",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Джамбай",
+    "nameEn": "Jomboy",
+    "nameUz": "Jomboy",
+    "province": "samarkand",
+    "coords": [
+      67.0897,
+      39.6986
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "juma",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Джума",
+    "nameEn": "Juma",
+    "nameUz": "Juma",
+    "province": "samarkand",
+    "coords": [
+      66.655,
+      39.7172
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "ishtixon",
+    "pop": 50000,
+    "isCapital": false,
+    "nameRu": "Иштихан",
+    "nameEn": "Ishtixon",
+    "nameUz": "Ishtixon",
+    "province": "samarkand",
+    "coords": [
+      66.4867,
+      39.9647
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "kattakurgan",
+    "pop": 80000,
+    "isCapital": false,
+    "nameRu": "Каттакурган",
+    "nameEn": "Kattakurgan",
+    "nameUz": "Kattaqoʻrgʻon",
+    "province": "samarkand",
+    "coords": [
+      66.2656,
+      39.8956
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "nurobod",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Нурабад",
+    "nameEn": "Nurobod",
+    "nameUz": "Nurobod",
+    "province": "samarkand",
+    "coords": [
+      66.2836,
+      39.6064
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "payariq",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Пайарык",
+    "nameEn": "Payariq",
+    "nameUz": "Payariq",
+    "province": "samarkand",
+    "coords": [
+      66.8461,
+      39.9944
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "samarkand",
+    "pop": 540000,
+    "isCapital": true,
+    "nameRu": "Самарканд",
+    "nameEn": "Samarkand",
+    "nameUz": "Samarqand",
+    "province": "samarkand",
+    "coords": [
+      66.9597,
+      39.6542
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "urgut",
+    "pop": 70000,
+    "isCapital": false,
+    "nameRu": "Ургут",
+    "nameEn": "Urgut",
+    "nameUz": "Urgut",
+    "province": "samarkand",
+    "coords": [
+      67.2542,
+      39.4053
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "chelak",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Челек",
+    "nameEn": "Chelak",
+    "nameUz": "Chelak",
+    "province": "samarkand",
+    "coords": [
+      66.8622,
+      40.0303
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "boysun",
+    "pop": 20000,
+    "isCapital": false,
+    "nameRu": "Байсун",
+    "nameEn": "Boysun",
+    "nameUz": "Boysun",
+    "province": "surkhandarya",
+    "coords": [
+      67.1992,
+      38.2036
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "denov",
+    "pop": 50000,
+    "isCapital": false,
+    "nameRu": "Денау",
+    "nameEn": "Denov",
+    "nameUz": "Denov",
+    "province": "surkhandarya",
+    "coords": [
+      67.8956,
+      38.2711
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "jarqorgon",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Джаркурган",
+    "nameEn": "Jarkurgan",
+    "nameUz": "Jarqoʻrgʻon",
+    "province": "surkhandarya",
+    "coords": [
+      67.4122,
+      37.5089
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "qumqorgon",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Кумкурган",
+    "nameEn": "Qumqorgon",
+    "nameUz": "Qumqoʻrgʻon",
+    "province": "surkhandarya",
+    "coords": [
+      67.5978,
+      37.7822
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "termez",
+    "pop": 140000,
+    "isCapital": true,
+    "nameRu": "Термез",
+    "nameEn": "Termez",
+    "nameUz": "Termiz",
+    "province": "surkhandarya",
+    "coords": [
+      67.2783,
+      37.2242
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "shargun",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Шаргунь",
+    "nameEn": "Shargun",
+    "nameUz": "Shargʻun",
+    "province": "surkhandarya",
+    "coords": [
+      67.9683,
+      38.4728
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "sherobod",
+    "pop": 18000,
+    "isCapital": false,
+    "nameRu": "Шерабад",
+    "nameEn": "Sherobod",
+    "nameUz": "Sherobod",
+    "province": "surkhandarya",
+    "coords": [
+      67.0122,
+      37.6711
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "shorchi",
+    "pop": 18000,
+    "isCapital": false,
+    "nameRu": "Шурчи",
+    "nameEn": "Shorchi",
+    "nameUz": "Shoʻrchi",
+    "province": "surkhandarya",
+    "coords": [
+      67.7875,
+      38.0069
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "baxt",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Бахт",
+    "nameEn": "Baxt",
+    "nameUz": "Baxt",
+    "province": "syrdarya",
+    "coords": [
+      68.6869,
+      40.7172
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "gulistan",
+    "pop": 65000,
+    "isCapital": true,
+    "nameRu": "Гулистан",
+    "nameEn": "Gulistan",
+    "nameUz": "Guliston",
+    "province": "syrdarya",
+    "coords": [
+      68.7844,
+      40.4889
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "sirdaryo",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Сырдарья",
+    "nameEn": "Sirdaryo",
+    "nameUz": "Sirdaryo",
+    "province": "syrdarya",
+    "coords": [
+      68.6642,
+      40.8431
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "shirin",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Ширин",
+    "nameEn": "Shirin",
+    "nameUz": "Shirin",
+    "province": "syrdarya",
+    "coords": [
+      69.1131,
+      40.2264
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "yangiyer",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Янгиер",
+    "nameEn": "Yangiyer",
+    "nameUz": "Yangiyer",
+    "province": "syrdarya",
+    "coords": [
+      68.8136,
+      40.2617
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "oqqorgon",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Аккурган",
+    "nameEn": "Oqqorgon",
+    "nameUz": "Oqqoʻrgʻon",
+    "province": "tashkent",
+    "coords": [
+      69.0289,
+      40.8539
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "olmaliq",
+    "pop": 120000,
+    "isCapital": false,
+    "nameRu": "Алмалык",
+    "nameEn": "Olmaliq",
+    "nameUz": "Olmaliq",
+    "province": "tashkent",
+    "coords": [
+      69.6008,
+      40.8456
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "angren",
+    "pop": 130000,
+    "isCapital": false,
+    "nameRu": "Ангрен",
+    "nameEn": "Angren",
+    "nameUz": "Angren",
+    "province": "tashkent",
+    "coords": [
+      70.1436,
+      41.0164
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "ohangaron",
+    "pop": 55000,
+    "isCapital": false,
+    "nameRu": "Ахангаран",
+    "nameEn": "Ohangaron",
+    "nameUz": "Ohangaron",
+    "province": "tashkent",
+    "coords": [
+      69.6364,
+      40.9067
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "bekobod",
+    "pop": 70000,
+    "isCapital": false,
+    "nameRu": "Бекабад",
+    "nameEn": "Bekobod",
+    "nameUz": "Bekobod",
+    "province": "tashkent",
+    "coords": [
+      69.2656,
+      40.2208
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "boka",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Бука",
+    "nameEn": "Boka",
+    "nameUz": "Boʻka",
+    "province": "tashkent",
+    "coords": [
+      69.1986,
+      40.8108
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "gazalkent",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Газалкент",
+    "nameEn": "Gazalkent",
+    "nameUz": "Gʻazalkent",
+    "province": "tashkent",
+    "coords": [
+      69.7717,
+      41.5564
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "dostobod",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Дустабад",
+    "nameEn": "Dostobod",
+    "nameUz": "Doʻstobod",
+    "province": "tashkent",
+    "coords": [
+      68.7411,
+      40.9503
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "keles",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Келес",
+    "nameEn": "Keles",
+    "nameUz": "Keles",
+    "province": "tashkent",
+    "coords": [
+      69.2039,
+      41.4036
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "nurafshon",
+    "pop": 80000,
+    "isCapital": false,
+    "nameRu": "Нурафшан",
+    "nameEn": "Nurafshon",
+    "nameUz": "Nurafshon",
+    "province": "tashkent",
+    "coords": [
+      69.3553,
+      41.0425
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "parkent",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Паркент",
+    "nameEn": "Parkent",
+    "nameUz": "Parkent",
+    "province": "tashkent",
+    "coords": [
+      69.6789,
+      41.2942
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "piskent",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Пскент",
+    "nameEn": "Piskent",
+    "nameUz": "Piskent",
+    "province": "tashkent",
+    "coords": [
+      69.3442,
+      40.8969
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "chinoz",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Чиназ",
+    "nameEn": "Chinoz",
+    "nameUz": "Chinoz",
+    "province": "tashkent",
+    "coords": [
+      68.7564,
+      40.9392
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "chirchiq",
+    "pop": 160000,
+    "isCapital": false,
+    "nameRu": "Чирчик",
+    "nameEn": "Chirchiq",
+    "nameUz": "Chirchiq",
+    "province": "tashkent",
+    "coords": [
+      69.5822,
+      41.4689
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "yangiobod",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Янгиабад",
+    "nameEn": "Yangiobod",
+    "nameUz": "Yangiobod",
+    "province": "tashkent",
+    "coords": [
+      70.1044,
+      41.1197
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "yangiyol",
+    "pop": 70000,
+    "isCapital": false,
+    "nameRu": "Янгиюль",
+    "nameEn": "Yangiyol",
+    "nameUz": "Yangiyoʻl",
+    "province": "tashkent",
+    "coords": [
+      69.0453,
+      41.1142
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "beshariq",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Бешарик",
+    "nameEn": "Beshariq",
+    "nameUz": "Beshariq",
+    "province": "fergana",
+    "coords": [
+      70.6106,
+      40.4356
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "kokand",
+    "pop": 230000,
+    "isCapital": false,
+    "nameRu": "Коканд",
+    "nameEn": "Kokand",
+    "nameUz": "Qoʻqon",
+    "province": "fergana",
+    "coords": [
+      70.9425,
+      40.5286
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "quva",
+    "pop": 40000,
+    "isCapital": false,
+    "nameRu": "Кува",
+    "nameEn": "Quva",
+    "nameUz": "Quva",
+    "province": "fergana",
+    "coords": [
+      72.0728,
+      40.525
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "quvasoy",
+    "pop": 40000,
+    "isCapital": false,
+    "nameRu": "Кувасай",
+    "nameEn": "Quvasoy",
+    "nameUz": "Quvasoy",
+    "province": "fergana",
+    "coords": [
+      71.9667,
+      40.3
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "margilan",
+    "pop": 200000,
+    "isCapital": false,
+    "nameRu": "Маргилан",
+    "nameEn": "Margilan",
+    "nameUz": "Margʻilon",
+    "province": "fergana",
+    "coords": [
+      71.7319,
+      40.4725
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "rishton",
+    "pop": 60000,
+    "isCapital": false,
+    "nameRu": "Риштан",
+    "nameEn": "Rishton",
+    "nameUz": "Rishton",
+    "province": "fergana",
+    "coords": [
+      71.2808,
+      40.3569
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "tinchlik",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Тинчлик",
+    "nameEn": "Tinchlik",
+    "nameUz": "Tinchlik",
+    "province": "fergana",
+    "coords": [
+      71.4781,
+      40.4617
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "fergana",
+    "pop": 350000,
+    "isCapital": true,
+    "nameRu": "Фергана",
+    "nameEn": "Fergana",
+    "nameUz": "Fargʻona",
+    "province": "fergana",
+    "coords": [
+      71.7864,
+      40.3864
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "yaypan",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Яйпан",
+    "nameEn": "Yaypan",
+    "nameUz": "Yaypan",
+    "province": "fergana",
+    "coords": [
+      70.9792,
+      40.3764
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "pitnak",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Питнак",
+    "nameEn": "Pitnak",
+    "nameUz": "Pitnak",
+    "province": "khorezm",
+    "coords": [
+      61.3117,
+      41.2167
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "urgench",
+    "pop": 190000,
+    "isCapital": true,
+    "nameRu": "Ургенч",
+    "nameEn": "Urgench",
+    "nameUz": "Urganch",
+    "province": "khorezm",
+    "coords": [
+      60.6314,
+      41.5506
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "khiva",
+    "pop": 90000,
+    "isCapital": false,
+    "nameRu": "Хива",
+    "nameEn": "Khiva",
+    "nameUz": "Xiva",
+    "province": "khorezm",
+    "coords": [
+      60.3639,
+      41.3781
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "tashkent",
+    "pop": 2800000,
+    "isCapital": true,
+    "nameRu": "Ташкент",
+    "nameEn": "Tashkent",
+    "nameUz": "Toshkent",
+    "province": "tashkent-city",
+    "coords": [
+      69.2797,
+      41.3111
+    ],
+    "isCountryCapital": true
+  },
+  {
+    "id": "iskandar",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Искандер",
+    "nameEn": "Iskandar",
+    "nameUz": "Iskandar",
+    "province": "tashkent",
+    "coords": [
+      69.72,
+      41.55
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "qibray",
+    "pop": 35000,
+    "isCapital": false,
+    "nameRu": "Кибрай",
+    "nameEn": "Qibray",
+    "nameUz": "Qibray",
+    "province": "tashkent",
+    "coords": [
+      69.47,
+      41.38
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "pastdargom",
+    "pop": 40000,
+    "isCapital": false,
+    "nameRu": "Пастдаргом",
+    "nameEn": "Pastdargom",
+    "nameUz": "Pastdarg'om",
+    "province": "samarkand",
+    "coords": [
+      66.88,
+      39.8
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "uychi",
+    "pop": 18000,
+    "isCapital": false,
+    "nameRu": "Уйчи",
+    "nameEn": "Uychi",
+    "nameUz": "Uychi",
+    "province": "namangan",
+    "coords": [
+      71.36,
+      40.85
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "norin",
+    "pop": 18000,
+    "isCapital": false,
+    "nameRu": "Нарын",
+    "nameEn": "Norin",
+    "nameUz": "Norin",
+    "province": "namangan",
+    "coords": [
+      72.69,
+      41.17
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "oltinkol",
+    "pop": 22000,
+    "isCapital": false,
+    "nameRu": "Олтинкол",
+    "nameEn": "Oltinkol",
+    "nameUz": "Oltinkol",
+    "province": "andijan",
+    "coords": [
+      72.44,
+      40.6
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "baliqchi",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Балыкчи",
+    "nameEn": "Baliqchi",
+    "nameUz": "Baliqchi",
+    "province": "andijan",
+    "coords": [
+      72.18,
+      40.43
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "karmana",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Кармана",
+    "nameEn": "Karmana",
+    "nameUz": "Karmana",
+    "province": "navoi",
+    "coords": [
+      65.37,
+      40.14
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "konimex",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Конимех",
+    "nameEn": "Konimex",
+    "nameUz": "Konimex",
+    "province": "navoi",
+    "coords": [
+      65.68,
+      40.25
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "nurata",
+    "pop": 28000,
+    "isCapital": false,
+    "nameRu": "Нурата",
+    "nameEn": "Nurata",
+    "nameUz": "Nurata",
+    "province": "navoi",
+    "coords": [
+      65.69,
+      40.56
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "xatirchi",
+    "pop": 18000,
+    "isCapital": false,
+    "nameRu": "Хатырчи",
+    "nameEn": "Xatirchi",
+    "nameUz": "Xatirchi",
+    "province": "navoi",
+    "coords": [
+      66.57,
+      40.34
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "zomin",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Зомин",
+    "nameEn": "Zomin",
+    "nameUz": "Zomin",
+    "province": "jizzakh",
+    "coords": [
+      68.41,
+      39.97
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "arnasoy",
+    "pop": 20000,
+    "isCapital": false,
+    "nameRu": "Арнасай",
+    "nameEn": "Arnasoy",
+    "nameUz": "Arnasoy",
+    "province": "jizzakh",
+    "coords": [
+      67.7,
+      40.48
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "zafarobod",
+    "pop": 22000,
+    "isCapital": false,
+    "nameRu": "Зафаробод",
+    "nameEn": "Zafarobod",
+    "nameUz": "Zafarobod",
+    "province": "jizzakh",
+    "coords": [
+      67.8,
+      40.51
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "boyovut",
+    "pop": 20000,
+    "isCapital": false,
+    "nameRu": "Баяут",
+    "nameEn": "Boyovut",
+    "nameUz": "Boyovut",
+    "province": "syrdarya",
+    "coords": [
+      68.22,
+      40.2
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "xovos",
+    "pop": 18000,
+    "isCapital": false,
+    "nameRu": "Хавас",
+    "nameEn": "Xovos",
+    "nameUz": "Xovos",
+    "province": "syrdarya",
+    "coords": [
+      68.82,
+      40.56
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "sardoba",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Сардоба",
+    "nameEn": "Sardoba",
+    "nameUz": "Sardoba",
+    "province": "syrdarya",
+    "coords": [
+      68.41,
+      40.53
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "kamashi",
+    "pop": 20000,
+    "isCapital": false,
+    "nameRu": "Камаши",
+    "nameEn": "Kamashi",
+    "nameUz": "Kamashi",
+    "province": "kashkadarya",
+    "coords": [
+      66.71,
+      38.87
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "sariosiyo",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Сариосиё",
+    "nameEn": "Sariosiyo",
+    "nameUz": "Sariosiyo",
+    "province": "surkhandarya",
+    "coords": [
+      67.75,
+      38.43
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "uzun",
+    "pop": 12000,
+    "isCapital": false,
+    "nameRu": "Узун",
+    "nameEn": "Uzun",
+    "nameUz": "Uzun",
+    "province": "surkhandarya",
+    "coords": [
+      67.46,
+      37.68
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "muzrabot",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Музрабад",
+    "nameEn": "Muzrabot",
+    "nameUz": "Muzrabot",
+    "province": "surkhandarya",
+    "coords": [
+      67.54,
+      37.42
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "bogot",
+    "pop": 20000,
+    "isCapital": false,
+    "nameRu": "Богот",
+    "nameEn": "Bogot",
+    "nameUz": "Bog'ot",
+    "province": "khorezm",
+    "coords": [
+      60.18,
+      41.48
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "gurlan",
+    "pop": 18000,
+    "isCapital": false,
+    "nameRu": "Гурлен",
+    "nameEn": "Gurlan",
+    "nameUz": "Gurlan",
+    "province": "khorezm",
+    "coords": [
+      61.34,
+      41.5
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "hazorasp",
+    "pop": 20000,
+    "isCapital": false,
+    "nameRu": "Хазарасп",
+    "nameEn": "Hazorasp",
+    "nameUz": "Hazorasp",
+    "province": "khorezm",
+    "coords": [
+      61.07,
+      41.31
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "shovot",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Шават",
+    "nameEn": "Shovot",
+    "nameUz": "Shovot",
+    "province": "khorezm",
+    "coords": [
+      60.7,
+      41.33
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "xonqa",
+    "pop": 20000,
+    "isCapital": false,
+    "nameRu": "Хонка",
+    "nameEn": "Xonqa",
+    "nameUz": "Xonqa",
+    "province": "khorezm",
+    "coords": [
+      60.82,
+      41.28
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "yangiariq",
+    "pop": 18000,
+    "isCapital": false,
+    "nameRu": "Янгиарык",
+    "nameEn": "Yangiariq",
+    "nameUz": "Yangiariq",
+    "province": "khorezm",
+    "coords": [
+      60.5,
+      41.65
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "yangibozor",
+    "pop": 12000,
+    "isCapital": false,
+    "nameRu": "Янгибазар",
+    "nameEn": "Yangibozor",
+    "nameUz": "Yangibozor",
+    "province": "khorezm",
+    "coords": [
+      60.67,
+      41.73
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "chimbay",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Чимбай",
+    "nameEn": "Chimbay",
+    "nameUz": "Chimbay",
+    "province": "karakalpakstan",
+    "coords": [
+      60.05,
+      42.93
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "kegeyli",
+    "pop": 20000,
+    "isCapital": false,
+    "nameRu": "Кегейли",
+    "nameEn": "Kegeyli",
+    "nameUz": "Kegeyli",
+    "province": "karakalpakstan",
+    "coords": [
+      59.57,
+      42.78
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "taxtakopir",
+    "pop": 15000,
+    "isCapital": false,
+    "nameRu": "Тахтакупыр",
+    "nameEn": "Taxtakopir",
+    "nameUz": "Taxtako'pir",
+    "province": "karakalpakstan",
+    "coords": [
+      59.97,
+      43.47
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "qoraozak",
+    "pop": 10000,
+    "isCapital": false,
+    "nameRu": "Каруазяк",
+    "nameEn": "Qaraozak",
+    "nameUz": "Qorao'zak",
+    "province": "karakalpakstan",
+    "coords": [
+      60.07,
+      43.12
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "toshloq",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Тошлок",
+    "nameEn": "Toshloq",
+    "nameUz": "Toshloq",
+    "province": "fergana",
+    "coords": [
+      71.6,
+      40.55
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "uchkoprik",
+    "pop": 25000,
+    "isCapital": false,
+    "nameRu": "Учкупрюк",
+    "nameEn": "Uchkoprik",
+    "nameUz": "Uchko'prik",
+    "province": "fergana",
+    "coords": [
+      71.12,
+      40.55
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "dangara",
+    "pop": 30000,
+    "isCapital": false,
+    "nameRu": "Дангара",
+    "nameEn": "Dangara",
+    "nameUz": "Dang'ara",
+    "province": "fergana",
+    "coords": [
+      71.53,
+      40.26
+    ],
+    "isCountryCapital": false
+  },
+  {
+    "id": "oltiariq",
+    "pop": 35000,
+    "isCapital": false,
+    "nameRu": "Алтыарык",
+    "nameEn": "Oltiariq",
+    "nameUz": "Oltiariq",
+    "province": "fergana",
+    "coords": [
+      71.61,
+      40.4
+    ],
+    "isCountryCapital": false
+  }
 ]

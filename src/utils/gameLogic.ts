@@ -51,6 +51,22 @@ export function isProximityCorrect(distanceKm: number, difficulty: Difficulty): 
   return distanceKm < thresholds[difficulty];
 }
 
+// Finds which candidate (city or capital) a click actually lands closest to.
+// Used so a click near a real but WRONG city isn't accepted just because it
+// also happens to fall within the target's proximity radius.
+export function findNearestCandidate(
+  lat: number, lng: number,
+  candidates: { id: string; lat: number; lng: number }[],
+): { id: string | undefined; dist: number } {
+  let nearestId: string | undefined;
+  let nearestDist = Infinity;
+  for (const c of candidates) {
+    const d = haversineKm(lat, lng, c.lat, c.lng);
+    if (d < nearestDist) { nearestDist = d; nearestId = c.id; }
+  }
+  return { id: nearestId, dist: nearestDist };
+}
+
 // ── Question generation ───────────────────────────────────────────────────
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -67,7 +83,10 @@ function isCityDistrict(district: District): boolean {
   const nameEn = district.nameEn.toLowerCase();
   const nameUz = district.nameUz.toLowerCase();
   const nameRu = district.nameRu.toLowerCase();
-  return nameEn.includes(' city') || nameEn.endsWith(' city') || nameUz.includes('shahri') || nameRu.includes('г.');
+  // Word-boundary check, not a bare substring match: "Shahrisabz" and
+  // "Shahrixon" both legitimately contain "shahri" without being a
+  // "<City> shahri" city-district entry, and were wrongly hidden by this.
+  return nameEn.endsWith(' city') || nameUz.endsWith(' shahri') || nameRu.startsWith('г.');
 }
 
 function pickCount(total: number, scopeProvinceId?: string | null, countLimit?: number | null): number {

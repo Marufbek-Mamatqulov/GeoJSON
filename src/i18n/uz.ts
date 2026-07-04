@@ -38,6 +38,10 @@ const uz = {
   mode_reservoirs_desc: "Ko'rsatilgan suv ombori qaysi viloyatda ekanini toping",
   mode_forests: "O'rmonlar va bog'lar",
   mode_forests_desc: "Milliy bog' yoki zaxira qaysi viloyatda joylashganini toping",
+  mode_powerplants: 'IES/GES stansiyalar',
+  mode_powerplants_desc: "Elektr stansiyasi qaysi viloyatda joylashganini toping",
+  mode_lakes: "Ko'llarni topish",
+  mode_lakes_desc: "Ko'rsatilgan ko'l qaysi viloyatda joylashganini toping",
 
   // Difficulty
   easy: 'Oson',
@@ -63,8 +67,11 @@ const uz = {
   findAttraction: 'Bu mashhur joy qaysi viloyatda?',
   findReservoir: 'Bu suv ombori qaysi viloyatda?',
   findForest: "Bu milliy bog'/zaxira qaysi viloyatda?",
+  findPowerplant: "Bu elektr stansiyasi qaysi viloyatda?",
+  findLake: "Bu ko'l qaysi viloyatda?",
   inProvince: 'Viloyat:',
   clickMap: 'Xaritada bosing',
+  skip: "O'tkazib yuborish",
   correct: "To'g'ri!",
   wrong: "Xato!",
   correctAnswer: "To'g'ri javob:",

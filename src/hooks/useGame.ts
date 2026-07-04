@@ -3,14 +3,21 @@ import { useGameStore } from '../store/gameStore';
 import { useSettingsStore } from '../store/settingsStore';
 import {
   haversineKm, calcPolygonScore, calcProximityScore,
-  isProximityCorrect, TOTAL_TIME,
+  isProximityCorrect, findNearestCandidate, TOTAL_TIME,
 } from '../utils/gameLogic';
 import { updateStats } from '../utils/storage';
-import type { GeoDistrictFeature } from '../types';
+import { playCorrectSound, playWrongSound, playTimeoutSound } from '../utils/sound';
+import type { GeoDistrictFeature, City, Province } from '../types';
 
 const MAX_ATTEMPTS = 3; // Seterra provinces mode: auto-reveal after this many wrong tries
 
-export function useGame() {
+// Kept short so the game feels continuous — just enough to register the
+// correct/wrong flash and sound before the next question appears.
+const CORRECT_ADVANCE_DELAY = 450;
+const REVEAL_ADVANCE_DELAY = 900;   // timeout / final wrong attempt (shows the correct answer first)
+const WRONG_FLASH_DELAY = 350;      // brief flash while attempts remain, timer keeps running
+
+export function useGame(cities: City[], provinces: Province[]) {
   const game = useGameStore();
   const { difficulty } = useSettingsStore();
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -81,7 +88,8 @@ export function useGame() {
     });
     if (correctId) game.revealRegion(correctId, 'missed');
     game.setFeedback('wrong', correctId, undefined);
-    setTimeout(() => { game.clearFeedback(); advance(); }, 2000);
+    playTimeoutSound();
+    setTimeout(() => { game.clearFeedback(); advance(); }, REVEAL_ADVANCE_DELAY);
   }, [difficulty, advance]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Province click (provinces, mountains, rivers, etc.)
@@ -107,11 +115,13 @@ export function useGame() {
         : 'found_1' as const;
       game.revealRegion(q.correctProvinceId!, foundType);
       game.setFeedback('correct', q.correctProvinceId ?? undefined, undefined);
-      setTimeout(() => { game.clearFeedback(); advance(); }, 1200);
+      playCorrectSound();
+      setTimeout(() => { game.clearFeedback(); advance(); }, CORRECT_ADVANCE_DELAY);
       return;
     }
 
     // Wrong click
+    playWrongSound();
     if (gameStrategy === 'seterra' && mode === 'provinces') {
       // Seterra provinces only: auto-reveal after MAX_ATTEMPTS wrong tries
       const newAttempts = questionAttempts + 1;
@@ -123,13 +133,13 @@ export function useGame() {
         game.addAnswer({ questionId: q.id, correct: false, timeUsed, pointsEarned: 0, attempts: newAttempts });
         game.revealRegion(q.correctProvinceId!, 'missed');
         game.setFeedback('wrong', q.correctProvinceId ?? undefined, feature.properties.id);
-        setTimeout(() => { game.clearFeedback(); advance(); }, 2500);
+        setTimeout(() => { game.clearFeedback(); advance(); }, REVEAL_ADVANCE_DELAY);
       } else {
         feedbackRef.current = true;
         game.setFeedback('wrong', undefined, feature.properties.id);
         setTimeout(() => {
           if (!waitingRef.current) { game.clearFeedback(); feedbackRef.current = false; }
-        }, 900);
+        }, WRONG_FLASH_DELAY);
       }
     } else {
       // All other modes (WorldGeo provinces + all non-province modes): unlimited, no reveal
@@ -138,7 +148,7 @@ export function useGame() {
       game.setFeedback('wrong', undefined, feature.properties.id);
       setTimeout(() => {
         if (!waitingRef.current) { game.clearFeedback(); feedbackRef.current = false; }
-      }, 700);
+      }, WRONG_FLASH_DELAY);
     }
   }, [game, difficulty, advance]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -159,7 +169,8 @@ export function useGame() {
       game.addAnswer({ questionId: q.id, correct: true, timeUsed, pointsEarned: points, attempts: questionAttempts + 1 });
       game.revealRegion(q.correctDistrictId!, 'found_1'); // Always green for districts
       game.setFeedback('correct', q.correctDistrictId ?? undefined, undefined);
-      setTimeout(() => { game.clearFeedback(); advance(); }, 1200);
+      playCorrectSound();
+      setTimeout(() => { game.clearFeedback(); advance(); }, CORRECT_ADVANCE_DELAY);
       return;
     }
 
@@ -167,22 +178,33 @@ export function useGame() {
     game.addAttempt();
     feedbackRef.current = true;
     game.setFeedback('wrong', undefined, feature.properties.id);
+    playWrongSound();
     setTimeout(() => {
       if (!waitingRef.current) { game.clearFeedback(); feedbackRef.current = false; }
-    }, 700);
+    }, WRONG_FLASH_DELAY);
   }, [game, difficulty, advance]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Location click (capitals / cities) — always unlimited, no reveal
   const handleLocationClick = useCallback((lat: number, lng: number) => {
     if (waitingRef.current || feedbackRef.current || game.status !== 'playing') return;
 
-    const { questions, currentIndex, timeLeft } = useGameStore.getState();
+    const { questions, currentIndex, timeLeft, mode } = useGameStore.getState();
     const q = questions[currentIndex];
     if (!q.coords) { advance(); return; }
 
     const [tLng, tLat] = q.coords;
     const dist = haversineKm(lat, lng, tLat, tLng);
-    const correct = isProximityCorrect(dist, difficulty);
+
+    // The click must land nearer to the target than to any OTHER real city/
+    // capital on the map — a plain distance-to-target radius let clicks on a
+    // neighboring (wrong) city register as "correct" whenever that city
+    // happened to also fall within the threshold radius of the target.
+    const candidates = mode === 'cities'
+      ? cities.map(c => ({ id: c.id, lat: c.coords[1], lng: c.coords[0] }))
+      : provinces.map(p => ({ id: p.id, lat: p.capitalCoords[1], lng: p.capitalCoords[0] }));
+    const targetKey = mode === 'cities' ? q.targetId : q.correctProvinceId;
+    const nearest = findNearestCandidate(lat, lng, candidates);
+    const correct = nearest.id === targetKey && isProximityCorrect(dist, difficulty);
     const timeUsed = TOTAL_TIME[difficulty] - timeLeft;
     const points = calcProximityScore(dist, timeLeft, TOTAL_TIME[difficulty], difficulty);
 
@@ -193,7 +215,8 @@ export function useGame() {
       game.addAnswer({ questionId: q.id, correct: true, timeUsed, pointsEarned: points, distanceKm: Math.round(dist) });
       if (q.correctProvinceId) game.revealRegion(q.correctProvinceId, 'found_1');
       game.setFeedback('correct', q.correctProvinceId || q.targetId, undefined);
-      setTimeout(() => { game.clearFeedback(); advance(); }, 1500);
+      playCorrectSound();
+      setTimeout(() => { game.clearFeedback(); advance(); }, CORRECT_ADVANCE_DELAY);
       return;
     }
 
@@ -201,10 +224,11 @@ export function useGame() {
     game.addAttempt();
     feedbackRef.current = true;
     game.setFeedback('wrong', undefined, undefined);
+    playWrongSound();
     setTimeout(() => {
       if (!waitingRef.current) { game.clearFeedback(); feedbackRef.current = false; }
-    }, 700);
-  }, [game, difficulty, advance]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, WRONG_FLASH_DELAY);
+  }, [game, difficulty, advance, cities, provinces]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return { handleProvinceClick, handleDistrictClick, handleLocationClick };
 }
