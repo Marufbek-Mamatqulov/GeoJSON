@@ -1,18 +1,17 @@
 import { create } from 'zustand';
 import type {
-  GameMode, GameStatus, Difficulty, Question, AnswerResult, AnswerFeedback,
+  GameMode, GameStatus, Question, AnswerResult, AnswerFeedback,
 } from '../types';
 
 interface GameState {
   status: GameStatus;
   mode: GameMode;
-  difficulty: Difficulty;
   scopeProvinceId: string | null;
   questions: Question[];
   currentIndex: number;
   score: number;
   lives: number;
-  timeLeft: number;
+  elapsedSeconds: number;
   answers: AnswerResult[];
   feedback: AnswerFeedback;
   highlightCorrectId: string | null;
@@ -27,14 +26,13 @@ interface GameState {
   // Skip: question ids that have already used their one skip-and-requeue
   skippedIds: Set<string>;
 
-  startGame: (mode: GameMode, difficulty: Difficulty, questions: Question[], scopeProvinceId?: string | null) => void;
+  startGame: (mode: GameMode, questions: Question[], scopeProvinceId?: string | null) => void;
   nextQuestion: () => void;
   skipQuestion: () => void;
   addAnswer: (result: AnswerResult) => void;
   setFeedback: (feedback: AnswerFeedback, correctId?: string, wrongId?: string) => void;
   clearFeedback: () => void;
-  setTimeLeft: (t: number) => void;
-  tickTimer: () => void;
+  tickElapsed: () => void;
   loseLife: () => void;
   endGame: () => void;
   goToMenu: () => void;
@@ -43,18 +41,15 @@ interface GameState {
   revealRegion: (id: string, type: 'found_1' | 'found_2' | 'found_3' | 'missed') => void;
 }
 
-const TIME: Record<Difficulty, number> = { easy: 45, medium: 30, hard: 15 };
-
 export const useGameStore = create<GameState>((set, get) => ({
   status: 'menu',
   mode: 'provinces',
-  difficulty: 'medium',
   scopeProvinceId: null,
   questions: [],
   currentIndex: 0,
   score: 0,
   lives: Number.POSITIVE_INFINITY,
-  timeLeft: 30,
+  elapsedSeconds: 0,
   answers: [],
   feedback: null,
   highlightCorrectId: null,
@@ -65,16 +60,15 @@ export const useGameStore = create<GameState>((set, get) => ({
   revealedMap: {},
   skippedIds: new Set(),
 
-  startGame: (mode, difficulty, questions, scopeProvinceId = null) => set({
+  startGame: (mode, questions, scopeProvinceId = null) => set({
     status: 'playing',
     mode,
-    difficulty,
     scopeProvinceId,
     questions,
     currentIndex: 0,
     score: 0,
     lives: Number.POSITIVE_INFINITY,
-    timeLeft: TIME[difficulty],
+    elapsedSeconds: 0,
     answers: [],
     feedback: null,
     highlightCorrectId: null,
@@ -86,13 +80,12 @@ export const useGameStore = create<GameState>((set, get) => ({
   }),
 
   nextQuestion: () => {
-    const { currentIndex, questions, difficulty } = get();
+    const { currentIndex, questions } = get();
     if (currentIndex + 1 >= questions.length) {
       set({ status: 'results' });
     } else {
       set({
         currentIndex: currentIndex + 1,
-        timeLeft: TIME[difficulty],
         feedback: null,
         highlightCorrectId: null,
         highlightWrongId: null,
@@ -106,7 +99,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   // only be skipped once, and the last remaining question can't be skipped
   // (there is nothing left to bring forward).
   skipQuestion: () => {
-    const { questions, currentIndex, skippedIds, difficulty } = get();
+    const { questions, currentIndex, skippedIds } = get();
     const current = questions[currentIndex];
     if (!current || skippedIds.has(current.id) || currentIndex >= questions.length - 1) return;
     const reordered = [...questions];
@@ -115,7 +108,6 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({
       questions: reordered,
       skippedIds: new Set(skippedIds).add(current.id),
-      timeLeft: TIME[difficulty],
       feedback: null,
       highlightCorrectId: null,
       highlightWrongId: null,
@@ -141,12 +133,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     highlightWrongId: null,
   }),
 
-  setTimeLeft: (timeLeft) => set({ timeLeft }),
-
-  tickTimer: () => {
-    const { timeLeft } = get();
-    if (timeLeft > 0) set({ timeLeft: timeLeft - 1 });
-  },
+  tickElapsed: () => set((s) => ({ elapsedSeconds: s.elapsedSeconds + 1 })),
 
   loseLife: () => {},
 

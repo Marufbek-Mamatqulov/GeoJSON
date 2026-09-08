@@ -75,10 +75,3 @@ export function playTimeoutSound() {
     { freq: 349, start: 0.24, duration: 0.20, type: 'square', gain: 0.10 },
   ]);
 }
-
-export function playTickSound() {
-  if (!isSoundEnabled()) return;
-  // Single short tick, used once when the timer enters the urgent zone
-  // and then on every subsequent second while it stays urgent.
-  playTones([{ freq: 740, start: 0, duration: 0.06, type: 'square', gain: 0.09 }]);
-}

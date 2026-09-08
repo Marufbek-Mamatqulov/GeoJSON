@@ -1,4 +1,5 @@
-import type { Difficulty, Province, District, City, Question, GameMode, GeoFeature } from '../types';
+import type { Province, District, City, Question, GameMode, GeoFeature } from '../types';
+import { isCityDistrictName } from './geo';
 
 // ── Distance ──────────────────────────────────────────────────────────────
 export function haversineKm(
@@ -16,39 +17,44 @@ export function haversineKm(
 }
 
 // ── Scoring ───────────────────────────────────────────────────────────────
-const BASE: Record<Difficulty, number> = { easy: 100, medium: 150, hard: 200 };
+// No difficulty/time-limit axis anymore — play is untimed. Points instead
+// reward being fast (relative to how long the question has been on screen)
+// and getting it in as few attempts as possible, so the same formula works
+// as both the running score and the qualifying "final score" for both the
+// Seterra and WorldGeo strategies.
+const BASE_POINTS = 100;
 
 export function calcPolygonScore(
   correct: boolean,
-  timeLeft: number,
-  totalTime: number,
-  difficulty: Difficulty,
+  timeUsedSec: number,
+  attempts: number,
 ): number {
   if (!correct) return 0;
-  const base = BASE[difficulty];
-  const timeBonus = Math.round((timeLeft / totalTime) * 50);
-  return base + timeBonus;
+  const speedBonus = Math.max(0, 20 - Math.floor(timeUsedSec));
+  const attemptPenalty = (attempts - 1) * 15;
+  return Math.max(10, BASE_POINTS + speedBonus - attemptPenalty);
 }
 
 export function calcProximityScore(
   distanceKm: number,
-  timeLeft: number,
-  totalTime: number,
-  difficulty: Difficulty,
+  timeUsedSec: number,
+  attempts: number,
 ): number {
-  const base = BASE[difficulty];
-  const timeBonus = Math.round((timeLeft / totalTime) * 50);
+  const speedBonus = Math.max(0, 20 - Math.floor(timeUsedSec));
+  const attemptPenalty = (attempts - 1) * 15;
   let factor = 0;
   if (distanceKm < 15)  factor = 1.0;
   else if (distanceKm < 40)  factor = 0.8;
   else if (distanceKm < 80)  factor = 0.5;
   else if (distanceKm < 150) factor = 0.25;
-  return Math.round((base + timeBonus) * factor);
+  if (factor === 0) return 0;
+  return Math.max(10, Math.round((BASE_POINTS + speedBonus - attemptPenalty) * factor));
 }
 
-export function isProximityCorrect(distanceKm: number, difficulty: Difficulty): boolean {
-  const thresholds: Record<Difficulty, number> = { easy: 80, medium: 50, hard: 30 };
-  return distanceKm < thresholds[difficulty];
+const PROXIMITY_THRESHOLD_KM = 50;
+
+export function isProximityCorrect(distanceKm: number): boolean {
+  return distanceKm < PROXIMITY_THRESHOLD_KM;
 }
 
 // Finds which candidate (city or capital) a click actually lands closest to.
@@ -80,13 +86,7 @@ function shuffle<T>(arr: T[]): T[] {
 const DEFAULT_COUNT = 15;
 
 function isCityDistrict(district: District): boolean {
-  const nameEn = district.nameEn.toLowerCase();
-  const nameUz = district.nameUz.toLowerCase();
-  const nameRu = district.nameRu.toLowerCase();
-  // Word-boundary check, not a bare substring match: "Shahrisabz" and
-  // "Shahrixon" both legitimately contain "shahri" without being a
-  // "<City> shahri" city-district entry, and were wrongly hidden by this.
-  return nameEn.endsWith(' city') || nameUz.endsWith(' shahri') || nameRu.startsWith('г.');
+  return isCityDistrictName(district.nameEn, district.nameUz, district.nameRu);
 }
 
 function pickCount(total: number, scopeProvinceId?: string | null, countLimit?: number | null): number {
@@ -181,5 +181,3 @@ export function formatTime(seconds: number, lang: string): string {
   const s = seconds % 60;
   return `${m}:${String(s).padStart(2, '0')}`;
 }
-
-export const TOTAL_TIME: Record<Difficulty, number> = { easy: 45, medium: 30, hard: 15 };

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import {
   Globe, Map, MapPin, Building2,
   Mountain, Waves, Clock, Star, Droplets, Trees,
-  Leaf, Zap, Flame, Play, BarChart3, ChevronLeft,
-  Target, Layers, Tag, Crosshair, Droplet,
+  Zap, Play, BarChart3, ChevronLeft,
+  Target, Layers, Tag, Eye, Droplet,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useGameStore } from '../../store/gameStore';
@@ -11,7 +11,7 @@ import { useSettingsStore } from '../../store/settingsStore';
 import { ModeCard } from './ModeCard';
 import { StatsModal } from '../Stats/StatsModal';
 import { t } from '../../i18n';
-import type { GameMode, Difficulty, Province, District, City, GeoFeature, Question, GameStrategy } from '../../types';
+import type { GameMode, Province, District, City, GeoFeature, Question, GameStrategy } from '../../types';
 
 interface Props {
   provinces: Province[];
@@ -61,20 +61,6 @@ const CATEGORIES: { labelKey: Parameters<typeof t>[1]; color: string; modes: Mod
   },
 ];
 
-const DIFFS: Difficulty[] = ['easy', 'medium', 'hard'];
-
-const DIFF_CONFIG: Record<Difficulty, {
-  Icon: LucideIcon;
-  color: string;
-  ring: string;
-  bg: string;
-  iconColor: string;
-}> = {
-  easy:   { Icon: Leaf,  color: 'text-emerald-400', iconColor: 'text-emerald-400', ring: 'border-emerald-500/50 shadow-[0_0_14px_rgba(16,185,129,.25)]', bg: 'from-emerald-600/20 to-teal-600/10' },
-  medium: { Icon: Zap,   color: 'text-amber-400',   iconColor: 'text-amber-400',   ring: 'border-amber-500/50  shadow-[0_0_14px_rgba(245,158,11,.25)]',  bg: 'from-amber-600/20  to-orange-600/10' },
-  hard:   { Icon: Flame, color: 'text-rose-400',    iconColor: 'text-rose-400',    ring: 'border-rose-500/50   shadow-[0_0_14px_rgba(244,63,94,.25)]',   bg: 'from-rose-600/20   to-red-600/10' },
-};
-
 const STRATEGIES: { id: GameStrategy; Icon: LucideIcon; color: string; ring: string; bg: string }[] = [
   { id: 'seterra',  Icon: Target, color: 'text-indigo-400', ring: 'border-indigo-500/50 shadow-[0_0_14px_rgba(99,102,241,.25)]', bg: 'from-indigo-600/20 to-violet-600/10' },
   { id: 'worldgeo', Icon: Layers, color: 'text-cyan-400',   ring: 'border-cyan-500/50   shadow-[0_0_14px_rgba(6,182,212,.25)]',   bg: 'from-cyan-600/20   to-teal-600/10' },
@@ -85,7 +71,7 @@ type CountOption = 10 | 15 | 20 | null;
 
 export function MainMenu({ provinces, buildQuestions, onBackToLanding }: Props) {
   const { startGame, setShowStats, showStats } = useGameStore();
-  const { language, difficulty, setDifficulty, gameStrategy, setGameStrategy, showLabels, setShowLabels, showHint, setShowHint } = useSettingsStore();
+  const { language, gameStrategy, setGameStrategy, showLabels, setShowLabels, showFoundNames, setShowFoundNames } = useSettingsStore();
   const [selectedMode, setSelectedMode] = useState<GameMode>('provinces');
   const [districtScope, setDistrictScope] = useState<string>('');
   const [cityScope, setCityScope] = useState<string>('');
@@ -104,7 +90,7 @@ export function MainMenu({ provinces, buildQuestions, onBackToLanding }: Props) 
   const handleStart = () => {
     const scopeProvinceId = needsScope ? (scope || null) : null;
     const limit = isScoped ? null : countLimit; // Province-scoped = show all
-    startGame(selectedMode, difficulty, buildQuestions(selectedMode, scopeProvinceId, limit), scopeProvinceId);
+    startGame(selectedMode, buildQuestions(selectedMode, scopeProvinceId, limit), scopeProvinceId);
   };
 
   return (
@@ -269,69 +255,33 @@ export function MainMenu({ provinces, buildQuestions, onBackToLanding }: Props) 
           </button>
 
           <button
-            onClick={() => setShowHint(!showHint)}
+            onClick={() => setShowFoundNames(!showFoundNames)}
             className={`w-full flex items-center justify-between px-4 py-3 md:py-4 rounded-2xl border-2
               transition-all duration-200 ${
-                showHint
+                showFoundNames
                   ? 'border-cyan-500/50 bg-cyan-500/10 text-cyan-300'
                   : 'border-slate-700/40 bg-slate-800/40 text-slate-500'
               }`}
           >
             <div className="flex items-center gap-2.5">
-              <Crosshair className="w-4 h-4 md:w-5 md:h-5" strokeWidth={2} />
+              <Eye className="w-4 h-4 md:w-5 md:h-5" strokeWidth={2} />
               <div className="text-left">
                 <span className="text-sm md:text-base font-bold block">
-                  {language === 'ru' ? 'Подсказка при ошибке' : language === 'en' ? 'Show hint on wrong answer' : "Xato bosishda maslahat"}
+                  {language === 'ru' ? 'Показывать название после ответа' : language === 'en' ? 'Show name after found' : "Topilgandan keyin nomini ko'rsatish"}
                 </span>
                 <span className="text-[10px] md:text-xs text-slate-600 leading-tight">
-                  {language === 'ru' ? 'Показывать правильное место (только пойманные/города)' : language === 'en' ? 'Show correct location pin (capitals & cities only)' : "To'g'ri joylashuvni ko'rsatish (poytaxtlar va shaharlar)"}
+                  {language === 'ru' ? 'Название останется на карте после правильного ответа' : language === 'en' ? "The place's name stays visible on the map once found" : "To'g'ri topilgan hudud nomi xaritada ko'rinib turadi"}
                 </span>
               </div>
             </div>
             <div className={`shrink-0 w-10 h-5 md:w-12 md:h-6 rounded-full relative transition-colors duration-200 ${
-              showHint ? 'bg-cyan-500' : 'bg-slate-700'
+              showFoundNames ? 'bg-cyan-500' : 'bg-slate-700'
             }`}>
               <div className={`absolute top-0.5 w-4 h-4 md:w-5 md:h-5 rounded-full bg-white shadow transition-transform duration-200 ${
-                showHint ? 'translate-x-5 md:translate-x-6' : 'translate-x-0.5'
+                showFoundNames ? 'translate-x-5 md:translate-x-6' : 'translate-x-0.5'
               }`} />
             </div>
           </button>
-        </section>
-
-        {/* Difficulty */}
-        <section>
-          <p className="section-label md:text-sm">{t(language, 'chooseDifficulty')}</p>
-          <div className="grid grid-cols-3 gap-2 md:gap-3">
-            {DIFFS.map((d) => {
-              const cfg = DIFF_CONFIG[d];
-              const active = difficulty === d;
-              return (
-                <button
-                  key={d}
-                  onClick={() => setDifficulty(d)}
-                  className={`relative p-3.5 md:p-5 rounded-2xl border-2 text-center transition-all duration-300 overflow-hidden group ${
-                    active
-                      ? `bg-gradient-to-br ${cfg.bg} ${cfg.ring}`
-                      : 'border-slate-700/40 bg-slate-800/40 hover:border-slate-600/60 hover:bg-slate-800/60'
-                  }`}
-                >
-                  {active && <div className="absolute inset-0 shimmer pointer-events-none" />}
-                  <div className={`flex justify-center mb-1.5 md:mb-2 transition-transform duration-300 ${active ? 'scale-110' : 'group-hover:scale-105'}`}>
-                    <cfg.Icon
-                      className={`w-5 h-5 md:w-6 md:h-6 ${active ? cfg.iconColor : 'text-slate-500 group-hover:text-slate-300'}`}
-                      strokeWidth={2}
-                    />
-                  </div>
-                  <div className={`font-black text-sm md:text-base ${active ? cfg.color : 'text-slate-400 group-hover:text-slate-200'}`}>
-                    {t(language, d as Parameters<typeof t>[1])}
-                  </div>
-                  <div className="text-[10px] md:text-xs text-slate-600 mt-0.5 leading-tight">
-                    {t(language, `${d}_desc` as Parameters<typeof t>[1])}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
         </section>
 
         {/* CTA */}

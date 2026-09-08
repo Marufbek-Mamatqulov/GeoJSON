@@ -3,7 +3,6 @@ const en = {
   tagline: 'Learn the map of Uzbekistan',
 
   chooseMode: 'Choose game mode',
-  chooseDifficulty: 'Choose difficulty',
   start: 'Start',
   stats: 'Statistics',
   settings: 'Settings',
@@ -38,13 +37,6 @@ const en = {
   mode_powerplants_desc: 'Which province is this power plant located in?',
   mode_lakes: 'Find Lakes',
   mode_lakes_desc: 'Which province is this lake located in?',
-
-  easy: 'Easy',
-  easy_desc: '45 sec, more time',
-  medium: 'Medium',
-  medium_desc: '30 sec, moderate time',
-  hard: 'Hard',
-  hard_desc: '15 sec, less time',
 
   score: 'Score',
   lives: 'Lives',

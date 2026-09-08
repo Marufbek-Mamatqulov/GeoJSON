@@ -9,7 +9,7 @@ import type { LucideIcon } from 'lucide-react';
 import { loadStats, clearStats } from '../../utils/storage';
 import { useSettingsStore } from '../../store/settingsStore';
 import { t } from '../../i18n';
-import type { GameMode, Difficulty } from '../../types';
+import type { GameMode } from '../../types';
 
 interface Props { onClose: () => void }
 
@@ -18,7 +18,6 @@ const MODES: GameMode[] = [
   'mountains', 'rivers', 'historical', 'attractions', 'reservoirs', 'forests',
   'powerplants', 'lakes',
 ];
-const DIFFS: Difficulty[] = ['easy', 'medium', 'hard'];
 
 const MODE_ICONS: Record<GameMode, LucideIcon> = {
   provinces:   Map,
@@ -33,12 +32,6 @@ const MODE_ICONS: Record<GameMode, LucideIcon> = {
   forests:     Trees,
   powerplants: Zap,
   lakes:       Droplet,
-};
-
-const DIFF_LABELS: Record<Difficulty, { label: string; cls: string }> = {
-  easy:   { label: 'O',  cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25' },
-  medium: { label: "O'", cls: 'bg-amber-500/15   text-amber-300   border-amber-500/25'  },
-  hard:   { label: 'Q',  cls: 'bg-rose-500/15    text-rose-300    border-rose-500/25'   },
 };
 
 function fmtTime(secs: number, lang: string) {
@@ -132,18 +125,13 @@ export function StatsModal({ onClose }: Props) {
               </div>
 
               {/* High Scores */}
-              {MODES.some(m => {
-                const ms = stats.highScores[m];
-                return ms && Math.max(...DIFFS.map(d => ms[d] ?? 0)) > 0;
-              }) && (
+              {MODES.some(m => (stats.highScores[m] ?? 0) > 0) && (
                 <div>
                   <p className="section-label">{t(language, 'bestScore')}</p>
                   <div className="space-y-2">
                     {MODES.map(mode => {
-                      const ms = stats.highScores[mode];
-                      if (!ms) return null;
-                      const best = Math.max(...DIFFS.map(d => ms[d] ?? 0));
-                      if (best === 0) return null;
+                      const best = stats.highScores[mode];
+                      if (!best) return null;
                       const ModeIcon = MODE_ICONS[mode];
 
                       return (
@@ -154,14 +142,10 @@ export function StatsModal({ onClose }: Props) {
                             <ModeIcon size={14} strokeWidth={2} className="text-indigo-400" />
                             {t(language, `mode_${mode}` as Parameters<typeof t>[1])}
                           </span>
-                          <div className="flex gap-1.5">
-                            {DIFFS.map(d => ms[d] ? (
-                              <span key={d}
-                                className={`text-xs px-2 py-0.5 rounded-full border font-bold ${DIFF_LABELS[d].cls}`}>
-                                {ms[d]}
-                              </span>
-                            ) : null)}
-                          </div>
+                          <span className="text-xs px-2 py-0.5 rounded-full border font-bold
+                            bg-indigo-500/15 text-indigo-300 border-indigo-500/25">
+                            {best}
+                          </span>
                         </div>
                       );
                     })}

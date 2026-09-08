@@ -52,7 +52,7 @@ function LivesIndicator() {
 
 export function GamePanel({ provinces }: Props) {
   const {
-    mode, questions, currentIndex, score, timeLeft,
+    mode, questions, currentIndex, score, elapsedSeconds,
     feedback, answers, goToMenu, skippedIds, skipQuestion,
   } = useGameStore();
   const { language } = useSettingsStore();
@@ -132,7 +132,7 @@ export function GamePanel({ provinces }: Props) {
         </div>
 
         {/* Timer */}
-        <GameTimer timeLeft={timeLeft} />
+        <GameTimer elapsedSeconds={elapsedSeconds} />
       </div>
 
       {/* Question / Feedback */}

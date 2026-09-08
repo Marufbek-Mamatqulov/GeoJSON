@@ -1,10 +1,11 @@
-import { Trophy, Award, Star, ThumbsUp, TrendingUp, RefreshCw, Home, CheckCircle2, XCircle, Sparkles, AlertTriangle, Lightbulb, RotateCcw, MousePointerClick } from 'lucide-react';
+import { Trophy, Award, Star, ThumbsUp, TrendingUp, RefreshCw, Home, CheckCircle2, XCircle, Sparkles, AlertTriangle, Lightbulb, RotateCcw, MousePointerClick, Clock } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useGameStore } from '../../store/gameStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { loadStats } from '../../utils/storage';
+import { formatTime } from '../../utils/gameLogic';
 import { t } from '../../i18n';
-import type { GameMode, Difficulty, Province } from '../../types';
+import type { GameMode, Province } from '../../types';
 
 interface Props {
   onPlayAgain: () => void;
@@ -41,10 +42,11 @@ function getGrade(pct: number): Grade {
 }
 
 export function ResultModal({ onPlayAgain, onGoToMenu, onRetryWrong, provinces }: Props) {
-  const { score, answers, questions, mode, difficulty, goToMenu } = useGameStore();
+  const { score, answers, questions, mode, elapsedSeconds, goToMenu } = useGameStore();
   const handleMenu = () => { if (onGoToMenu) onGoToMenu(); else goToMenu(); };
-  const { language } = useSettingsStore();
+  const { language, gameStrategy } = useSettingsStore();
   const stats = loadStats();
+  const isSeterra = gameStrategy === 'seterra';
 
   const correct        = answers.filter(a => a.correct).length;
   const wrong          = answers.filter(a => !a.correct).length;
@@ -54,15 +56,16 @@ export function ResultModal({ onPlayAgain, onGoToMenu, onRetryWrong, provinces }
   const grade    = getGrade(pct);
   const cfg      = GRADE_CONFIG[grade];
   const { Icon } = cfg;
+  const timeLabel = formatTime(elapsedSeconds, language);
 
-  const prevBest    = stats.highScores[mode as GameMode]?.[difficulty as Difficulty] ?? 0;
+  const prevBest    = stats.highScores[mode as GameMode] ?? 0;
   const isHighScore = score > 0 && score >= prevBest;
 
-  // ── Wrong-region analysis ──
+  // ── Wrong-region analysis (Seterra only — WorldGeo has no wrong answers) ──
   const cap = language.charAt(0).toUpperCase() + language.slice(1);
   const provMap = new Map<string, Province>(provinces.map(p => [p.id, p]));
   const qMap = new Map(questions.map(q => [q.id, q]));
-  const mistakes = answers
+  const mistakes = isSeterra ? answers
     .filter(a => !a.correct)
     .map(a => qMap.get(a.questionId))
     .filter((q): q is NonNullable<typeof q> => !!q)
@@ -71,7 +74,7 @@ export function ResultModal({ onPlayAgain, onGoToMenu, onRetryWrong, provinces }
       const prov = q.correctProvinceId ? provMap.get(q.correctProvinceId) : undefined;
       const fact = prov ? ((prov[`funFact${cap}` as 'funFactUz'] ?? prov.funFactUz) as string | undefined) : undefined;
       return { id: q.id, name, fact };
-    });
+    }) : [];
 
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center px-4 py-12 overflow-hidden bg-[#050814]">
@@ -83,17 +86,19 @@ export function ResultModal({ onPlayAgain, onGoToMenu, onRetryWrong, provinces }
 
       <div className="relative w-full max-w-md animate-bounce-in">
 
-        {/* Grade display */}
+        {/* Grade display (Seterra: accuracy-based grade. WorldGeo: simple "finished" badge — unlimited attempts mean accuracy is meaningless) */}
         <div className="text-center mb-6">
           <div className={`inline-flex items-center justify-center w-24 h-24 rounded-3xl
-            bg-gradient-to-br ${cfg.bg} border ${cfg.border}
+            bg-gradient-to-br ${isSeterra ? cfg.bg : 'from-indigo-500/25 to-violet-500/10'} border ${isSeterra ? cfg.border : 'border-indigo-500/40'}
             shadow-2xl mb-4 animate-float`}>
-            <Icon size={42} className={cfg.iconColor} strokeWidth={1.5} />
+            {isSeterra
+              ? <Icon size={42} className={cfg.iconColor} strokeWidth={1.5} />
+              : <Trophy size={42} className="text-indigo-300" strokeWidth={1.5} />}
           </div>
 
           <div className={`text-3xl font-black tracking-tight mb-2
-            bg-gradient-to-r ${cfg.textGradient} bg-clip-text text-transparent`}>
-            {cfg.label}
+            bg-gradient-to-r ${isSeterra ? cfg.textGradient : 'from-indigo-300 via-violet-400 to-purple-400'} bg-clip-text text-transparent`}>
+            {isSeterra ? cfg.label : t(language, 'gameOver')}
           </div>
 
           {isHighScore && (
@@ -116,39 +121,65 @@ export function ResultModal({ onPlayAgain, onGoToMenu, onRetryWrong, provinces }
           <p className="text-xs text-slate-600 mt-2 font-medium">pts</p>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 gap-2 mb-6">
-          <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center">
-            <CheckCircle2 size={18} className="text-emerald-400 mx-auto mb-1" strokeWidth={2} />
-            <p className="text-xl font-black text-emerald-400">{correct}</p>
-            <p className="text-[9px] text-slate-600 mt-0.5 uppercase tracking-wide font-bold">
-              {t(language, 'correctAnswers')}
-            </p>
+        {/* Stats — Seterra: correct/wrong/accuracy/attempts/time. WorldGeo: only time + attempts (faster & fewer attempts = higher score already, no need to restate accuracy which is always ~100%). */}
+        {isSeterra ? (
+          <div className="grid grid-cols-2 gap-2 mb-6">
+            <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center">
+              <CheckCircle2 size={18} className="text-emerald-400 mx-auto mb-1" strokeWidth={2} />
+              <p className="text-xl font-black text-emerald-400">{correct}</p>
+              <p className="text-[9px] text-slate-600 mt-0.5 uppercase tracking-wide font-bold">
+                {t(language, 'correctAnswers')}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center">
+              <XCircle size={18} className="text-rose-400 mx-auto mb-1" strokeWidth={2} />
+              <p className="text-xl font-black text-rose-400">{wrong}</p>
+              <p className="text-[9px] text-slate-600 mt-0.5 uppercase tracking-wide font-bold">
+                {t(language, 'wrongAnswers')}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center">
+              <p className="text-lg font-black text-indigo-400 mb-1">{pct}%</p>
+              <p className="text-[9px] text-slate-600 uppercase tracking-wide font-bold">
+                {t(language, 'accuracy')}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center">
+              <MousePointerClick size={18} className="text-amber-400 mx-auto mb-1" strokeWidth={2} />
+              <p className="text-xl font-black text-amber-400">{totalAttempts}</p>
+              <p className="text-[9px] text-slate-600 mt-0.5 uppercase tracking-wide font-bold">
+                {t(language, 'totalAttempts')}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center col-span-2">
+              <Clock size={18} className="text-cyan-400 mx-auto mb-1" strokeWidth={2} />
+              <p className="text-xl font-black text-cyan-400 tabular-nums">{timeLabel}</p>
+              <p className="text-[9px] text-slate-600 mt-0.5 uppercase tracking-wide font-bold">
+                {t(language, 'totalTime')}
+              </p>
+            </div>
           </div>
-          <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center">
-            <XCircle size={18} className="text-rose-400 mx-auto mb-1" strokeWidth={2} />
-            <p className="text-xl font-black text-rose-400">{wrong}</p>
-            <p className="text-[9px] text-slate-600 mt-0.5 uppercase tracking-wide font-bold">
-              {t(language, 'wrongAnswers')}
-            </p>
+        ) : (
+          <div className="grid grid-cols-2 gap-2 mb-6">
+            <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center">
+              <Clock size={18} className="text-cyan-400 mx-auto mb-1" strokeWidth={2} />
+              <p className="text-xl font-black text-cyan-400 tabular-nums">{timeLabel}</p>
+              <p className="text-[9px] text-slate-600 mt-0.5 uppercase tracking-wide font-bold">
+                {t(language, 'totalTime')}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center">
+              <MousePointerClick size={18} className="text-amber-400 mx-auto mb-1" strokeWidth={2} />
+              <p className="text-xl font-black text-amber-400">{totalAttempts}</p>
+              <p className="text-[9px] text-slate-600 mt-0.5 uppercase tracking-wide font-bold">
+                {t(language, 'totalAttempts')}
+              </p>
+            </div>
           </div>
-          <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center">
-            <p className="text-lg font-black text-indigo-400 mb-1">{pct}%</p>
-            <p className="text-[9px] text-slate-600 uppercase tracking-wide font-bold">
-              {t(language, 'accuracy')}
-            </p>
-          </div>
-          <div className="rounded-2xl bg-slate-800/50 border border-slate-700/40 p-3 text-center">
-            <MousePointerClick size={18} className="text-amber-400 mx-auto mb-1" strokeWidth={2} />
-            <p className="text-xl font-black text-amber-400">{totalAttempts}</p>
-            <p className="text-[9px] text-slate-600 mt-0.5 uppercase tracking-wide font-bold">
-              {t(language, 'totalAttempts')}
-            </p>
-          </div>
-        </div>
+        )}
 
-        {/* Wrong-region analysis */}
-        {mistakes.length > 0 && (
+        {/* Wrong-region analysis (Seterra only) */}
+        {isSeterra && mistakes.length > 0 && (
           <div className="mb-5">
             <p className="text-[10px] uppercase tracking-widest font-bold text-rose-400/80 flex items-center gap-1.5 mb-2.5">
               <AlertTriangle size={12} strokeWidth={2.5} />
@@ -190,7 +221,7 @@ export function ResultModal({ onPlayAgain, onGoToMenu, onRetryWrong, provinces }
             <div className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-full transition-transform duration-700 skew-x-12" />
           </button>
 
-          {wrong > 0 && onRetryWrong && (
+          {isSeterra && wrong > 0 && onRetryWrong && (
             <button
               onClick={onRetryWrong}
               className="w-full py-3.5 rounded-2xl font-bold text-sm text-rose-300 relative overflow-hidden group

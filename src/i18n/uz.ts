@@ -4,7 +4,6 @@ const uz = {
 
   // Menu
   chooseMode: "O'yin turini tanlang",
-  chooseDifficulty: "Darajani tanlang",
   start: 'Boshlash',
   stats: 'Statistika',
   settings: 'Sozlamalar',
@@ -42,14 +41,6 @@ const uz = {
   mode_powerplants_desc: "Elektr stansiyasi qaysi viloyatda joylashganini toping",
   mode_lakes: "Ko'llarni topish",
   mode_lakes_desc: "Ko'rsatilgan ko'l qaysi viloyatda joylashganini toping",
-
-  // Difficulty
-  easy: 'Oson',
-  easy_desc: "45 son, ko'proq vaqt",
-  medium: "O'rta",
-  medium_desc: "30 son, o'rta vaqt",
-  hard: 'Qiyin',
-  hard_desc: '15 son, kam vaqt',
 
   // Game
   score: 'Ball',

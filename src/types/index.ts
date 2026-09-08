@@ -1,6 +1,5 @@
 export type Language = 'uz' | 'ru' | 'en';
 export type Theme = 'light' | 'dark';
-export type Difficulty = 'easy' | 'medium' | 'hard';
 export type GameStrategy = 'seterra' | 'worldgeo';
 export type GameMode =
   | 'provinces' | 'districts' | 'capitals' | 'cities'
@@ -104,7 +103,7 @@ export interface GameStats {
   gamesPlayed: number;
   totalCorrect: number;
   totalWrong: number;
-  highScores: Partial<Record<GameMode, Partial<Record<Difficulty, number>>>>;
+  highScores: Partial<Record<GameMode, number>>;
   totalTimePlayed: number;
   lastPlayed: string;
   streak: number;

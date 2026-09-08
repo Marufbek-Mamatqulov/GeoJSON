@@ -23,7 +23,7 @@ import type { Province, District, City, GeoDistrictCollection, GeoProvinceCollec
 export type AppView = 'landing' | 'game' | 'demographics' | 'encyclopedia' | 'tour360';
 
 export default function App() {
-  const { status, startGame, mode, difficulty, goToMenu } = useGameStore();
+  const { status, startGame, mode, goToMenu } = useGameStore();
   const { theme } = useSettingsStore();
 
   const [view, setView] = useState<AppView>('landing');
@@ -108,26 +108,26 @@ export default function App() {
   const handlePlayAgain = useCallback(() => {
     if (!provinces.length) return;
     const { scopeProvinceId } = useGameStore.getState();
-    startGame(mode, difficulty, buildQuestions(mode, scopeProvinceId), scopeProvinceId);
-  }, [mode, difficulty, buildQuestions, provinces, startGame]);
+    startGame(mode, buildQuestions(mode, scopeProvinceId), scopeProvinceId);
+  }, [mode, buildQuestions, provinces, startGame]);
 
   const handleGoToMenu = () => { goToMenu(); setView('game'); };
 
   const handleRetryWrong = useCallback(() => {
-    const { answers, questions, mode: m, difficulty: diff, scopeProvinceId } = useGameStore.getState();
+    const { answers, questions, mode: m, scopeProvinceId } = useGameStore.getState();
     const wrongIds = new Set(answers.filter(a => !a.correct).map(a => a.questionId));
     const wrongQuestions = questions
       .filter(q => wrongIds.has(q.id))
       .map((q, i) => ({ ...q, id: `retry-${i}` }));
     if (wrongQuestions.length === 0) return;
-    startGame(m, diff, wrongQuestions, scopeProvinceId);
+    startGame(m, wrongQuestions, scopeProvinceId);
   }, [startGame]);
 
   const handlePlayProvinceFromEncyclopedia = useCallback(() => {
     if (!provinces.length) return;
-    startGame('provinces', difficulty, buildQuestions('provinces'));
+    startGame('provinces', buildQuestions('provinces'));
     setView('game');
-  }, [provinces, difficulty, buildQuestions, startGame]);
+  }, [provinces, buildQuestions, startGame]);
 
   if (loading) {
     return (

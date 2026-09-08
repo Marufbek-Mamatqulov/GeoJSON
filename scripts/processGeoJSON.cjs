@@ -142,10 +142,13 @@ const TRANSLATIONS = {
   'Karakul':           { uz: 'Qorakul',             ru: 'Каракуль' },
   'Karaulbazar':       { uz: 'Qorovulbozor',        ru: 'Каравулбазар' },
   'Peshku':            { uz: 'Peshku',              ru: 'Пешку' },
-  'Rаmitan':           { uz: 'Romitan',             ru: 'Ромитан' },
+  // Source shapeName itself has a Cyrillic 'а' baked in upstream (geoBoundaries
+  // data quality issue) — the dictionary key above must match it exactly to be
+  // found, but we override `en` here so our own output isn't corrupted too.
+  'Rаmitan':           { en: 'Ramitan', uz: 'Romitan',             ru: 'Ромитан' },
   'Shafirkan':         { uz: 'Shofirkon',           ru: 'Шафиркан' },
   'Vabkent':           { uz: 'Vobkent',             ru: 'Вабкент' },
-  'Kanimekh':          { uz: 'Qonimex',             ru: 'Канимех' },
+  'Kanimekh':          { uz: 'Konimex',             ru: 'Канимех' },
   'Karmana':           { uz: 'Karmana',             ru: 'Кармана' },
   'Khatirchi':         { uz: 'Xatirchi',            ru: 'Хатырчи' },
   'Kiziltepa':         { uz: 'Qiziltepa',           ru: 'Кызылтепа' },
@@ -163,7 +166,7 @@ const TRANSLATIONS = {
   'Kattakurgan city':  { uz: "Kattaqo'rg'on shahri",ru: 'г. Каттакурган' },
   'Koshrabad':         { uz: "Qo'shrabot",          ru: 'Кушрабад' },
   'Narpay':            { uz: 'Narpay',              ru: 'Нарпай' },
-  'Nurabad':           { uz: 'Nurобод',             ru: 'Нурабад' },
+  'Nurabad':           { uz: 'Nurobod',             ru: 'Нурабад' },
   'Pakhtachi':         { uz: 'Paxtachi',            ru: 'Пахтачи' },
   'Pastdargom':        { uz: "Pastdarg'om",         ru: 'Пастдаргом' },
   'Payarik':           { uz: 'Payariq',             ru: 'Пайарык' },
@@ -210,7 +213,8 @@ const TRANSLATIONS = {
   'Paxtakor':          { uz: 'Paxtakor',            ru: 'Пахтакор' },
   'Sharof Rashidov':   { uz: 'Sharof Rashidov',     ru: 'Шарофрашидов' },
   'Yangiabad':         { uz: 'Yangiobod',           ru: 'Янгиабад' },
-  'Zaаmin':            { uz: 'Zomin',               ru: 'Зааминский' },
+  // Same upstream issue as 'Rаmitan' above.
+  'Zaаmin':            { en: 'Zaamin', uz: 'Zomin',               ru: 'Зааминский' },
   'Zafarabad':         { uz: 'Zafarobod',           ru: 'Зафарабад' },
   'Zarbdar':           { uz: 'Zarbdor',             ru: 'Зарбдар' },
   'Akaltin':           { uz: 'Oqoltin',             ru: 'Акалтын' },
@@ -280,7 +284,7 @@ const TRANSLATIONS = {
   'Kokand city':       { uz: "Qo'qon shahri",       ru: 'г. Коканд' },
   'Kuva':              { uz: 'Quva',                ru: 'Кува' },
   'Kuvasay city':      { uz: 'Quvasoy shahri',      ru: 'г. Кувасай' },
-  'Kushtepa':          { uz: "Qushtepа",            ru: 'Куштепа' },
+  'Kushtepa':          { uz: 'Qushtepa',            ru: 'Куштепа' },
   'Margilan city':     { uz: "Marg'ilon shahri",    ru: 'г. Маргилан' },
   'Rishtan':           { uz: 'Rishton',             ru: 'Риштан' },
   'Sokh':              { uz: "So'x",                ru: 'Сох' },
@@ -317,6 +321,16 @@ function centroid(geometry) {
 }
 
 // ── Process districts ──────────────────────────────────────────────────────
+// NOTE: the source geoBoundaries file only has 199 districts and does not
+// reflect Uzbekistan's newer administrative units. public/data/districts.geojson
+// has three extra hand-appended features this script does NOT reproduce:
+//   d-199 Bandixon tumani (Surxondaryo) — sourced from OSM relation 11183885
+//   d-200 Yangihayot tumani (Tashkent city) — newly established, pre-existing manual addition
+//   d-201 Ko'kdala tumani (Qashqadaryo) — carved out of Chirakchi/Chiroqchi in 2022,
+//     sourced from OSM relation 15603118; Chirakchi's own geometry (d-32) was
+//     also replaced with its current post-split OSM boundary (relation 13342290)
+// Running this script regenerates districts.geojson from the raw source alone
+// and would silently drop all three — re-append them by hand afterward if you do.
 const raw = JSON.parse(fs.readFileSync(SRC, 'utf8'));
 
 const enriched = {
@@ -331,7 +345,7 @@ const enriched = {
       id: `d-${idx}`,
       properties: {
         id: `d-${idx}`,
-        nameEn: en,
+        nameEn: t.en || en,
         nameUz: t.uz || en,
         nameRu: t.ru || en,
         provinceId: prov,

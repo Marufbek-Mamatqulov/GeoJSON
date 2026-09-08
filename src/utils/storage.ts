@@ -1,4 +1,4 @@
-import type { GameStats, GameMode, Difficulty } from '../types';
+import type { GameStats, GameMode } from '../types';
 
 const KEY = 'geo-stats';
 
@@ -37,7 +37,6 @@ export function updateStats(
   wrong: number,
   timeSec: number,
   mode: GameMode,
-  difficulty: Difficulty,
   streak: number,
 ): GameStats {
   const stats = loadStats();
@@ -47,10 +46,8 @@ export function updateStats(
   stats.totalTimePlayed += timeSec;
   stats.lastPlayed = new Date().toISOString();
 
-  if (!stats.highScores[mode]) stats.highScores[mode] = {};
-  const modeScores = stats.highScores[mode]!;
-  if ((modeScores[difficulty] ?? 0) < score) {
-    modeScores[difficulty] = score;
+  if ((stats.highScores[mode] ?? 0) < score) {
+    stats.highScores[mode] = score;
   }
 
   if (streak > (stats.bestStreak ?? 0)) {
