@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-06-20",
+    "lastUpdated": "2026-09-11",
     "years": [
       2010,
       2011,
@@ -1309,7 +1309,7 @@
     }
   },
   "districts": {
-    "d-160": {
+    "c-andijan-city": {
       "2010": {
         "population": 373.8,
         "births": 8369,
@@ -1394,7 +1394,7 @@
         "population": 503.5
       }
     },
-    "d-178": {
+    "d-bulakbashi": {
       "2010": {
         "population": 115.1,
         "births": 2520,
@@ -1479,7 +1479,7 @@
         "population": 158.6
       }
     },
-    "d-179": {
+    "d-kurgantepa": {
       "2010": {
         "population": 173,
         "births": 4229,
@@ -1564,7 +1564,7 @@
         "population": 238.1
       }
     },
-    "d-174": {
+    "d-asaka": {
       "2010": {
         "population": 259.1,
         "births": 6093,
@@ -1649,7 +1649,7 @@
         "population": 368.2
       }
     },
-    "d-173": {
+    "d-markhamat": {
       "2010": {
         "population": 139.2,
         "births": 3172,
@@ -1734,7 +1734,7 @@
         "population": 193.3
       }
     },
-    "d-5": {
+    "d-alat": {
       "2010": {
         "population": 81.3,
         "births": 1779,
@@ -1819,7 +1819,7 @@
         "population": 107.3
       }
     },
-    "d-4": {
+    "d-bukhara": {
       "2010": {
         "population": 267.2,
         "births": 4397,
@@ -1904,7 +1904,7 @@
         "population": 304.7
       }
     },
-    "d-22": {
+    "d-vabkent": {
       "2010": {
         "population": 114.5,
         "births": 2336,
@@ -1989,7 +1989,7 @@
         "population": 154
       }
     },
-    "d-21": {
+    "d-gijduvan": {
       "2010": {
         "population": 256.5,
         "births": 6000,
@@ -2074,7 +2074,7 @@
         "population": 331.9
       }
     },
-    "d-16": {
+    "d-kagan": {
       "2010": {
         "population": 55.3,
         "births": 1044,
@@ -2159,7 +2159,7 @@
         "population": 66.1
       }
     },
-    "d-6": {
+    "d-karakul": {
       "2010": {
         "population": 132.6,
         "births": 2938,
@@ -2244,7 +2244,7 @@
         "population": 176.4
       }
     },
-    "d-11": {
+    "d-karaulbazar": {
       "2010": {
         "population": 14.2,
         "births": 267,
@@ -2329,7 +2329,7 @@
         "population": 20.7
       }
     },
-    "d-14": {
+    "d-ramitan": {
       "2010": {
         "population": 116.7,
         "births": 2463,
@@ -2414,7 +2414,7 @@
         "population": 155.3
       }
     },
-    "d-3": {
+    "d-jondor": {
       "2010": {
         "population": 138.1,
         "births": 3343,
@@ -2499,7 +2499,7 @@
         "population": 191.9
       }
     },
-    "d-13": {
+    "d-shafirkan": {
       "2010": {
         "population": 147.2,
         "births": 3333,
@@ -2584,7 +2584,7 @@
         "population": 189.9
       }
     },
-    "d-127": {
+    "d-arnasay": {
       "2010": {
         "population": 39.1,
         "births": 940,
@@ -2669,7 +2669,7 @@
         "population": 50.2
       }
     },
-    "d-97": {
+    "d-bakhmal": {
       "2010": {
         "population": 125.5,
         "births": 3096,
@@ -2754,7 +2754,7 @@
         "population": 177.9
       }
     },
-    "d-99": {
+    "d-sharof-rashidov": {
       "2010": {
         "population": 171.5,
         "births": 4493,
@@ -2839,7 +2839,7 @@
         "population": 255.1
       }
     },
-    "d-105": {
+    "d-dustlik": {
       "2010": {
         "population": 55,
         "births": 1263,
@@ -2924,7 +2924,7 @@
         "population": 71.9
       }
     },
-    "d-102": {
+    "d-zaamin": {
       "2010": {
         "population": 138.7,
         "births": 3386,
@@ -3009,7 +3009,7 @@
         "population": 188.1
       }
     },
-    "d-101": {
+    "d-zarbdar": {
       "2010": {
         "population": 53.8,
         "births": 1337,
@@ -3094,7 +3094,7 @@
         "population": 98.3
       }
     },
-    "d-126": {
+    "d-mirzachul": {
       "2010": {
         "population": 41.6,
         "births": 925,
@@ -3179,7 +3179,7 @@
         "population": 57.1
       }
     },
-    "d-100": {
+    "d-zafarabad": {
       "2010": {
         "population": 42.2,
         "births": 905,
@@ -3264,7 +3264,7 @@
         "population": 55.4
       }
     },
-    "d-53": {
+    "d-farish": {
       "2010": {
         "population": 77,
         "births": 1875,
@@ -3349,7 +3349,7 @@
         "population": 101
       }
     },
-    "d-86": {
+    "d-yangiabad": {
       "2010": {
         "population": 24.2,
         "births": 483,
@@ -3434,7 +3434,7 @@
         "population": 30.5
       }
     },
-    "d-29": {
+    "d-dehkanabad": {
       "2010": {
         "population": 117.5,
         "births": 3070,
@@ -3519,7 +3519,7 @@
         "population": 166.2
       }
     },
-    "d-26": {
+    "d-kamashi": {
       "2010": {
         "population": 212,
         "births": 5558,
@@ -3604,7 +3604,7 @@
         "population": 306.9
       }
     },
-    "d-27": {
+    "d-karshi": {
       "2010": {
         "population": 238.2,
         "births": 4886,
@@ -3689,7 +3689,7 @@
         "population": 306.3
       }
     },
-    "d-30": {
+    "d-kasan": {
       "2010": {
         "population": 225.7,
         "births": 5527,
@@ -3774,7 +3774,7 @@
         "population": 326.7
       }
     },
-    "d-25": {
+    "d-kitab": {
       "2010": {
         "population": 214,
         "births": 5034,
@@ -3859,7 +3859,7 @@
         "population": 293.4
       }
     },
-    "d-8": {
+    "d-mirishkar": {
       "2010": {
         "population": 94,
         "births": 2346,
@@ -3944,7 +3944,7 @@
         "population": 134.9
       }
     },
-    "d-10": {
+    "d-mubarek": {
       "2010": {
         "population": 69.5,
         "births": 1647,
@@ -4029,7 +4029,7 @@
         "population": 97
       }
     },
-    "d-9": {
+    "d-nishan": {
       "2010": {
         "population": 110.8,
         "births": 3010,
@@ -4114,7 +4114,7 @@
         "population": 174.6
       }
     },
-    "d-7": {
+    "d-kasbi": {
       "2010": {
         "population": 151.8,
         "births": 3769,
@@ -4199,7 +4199,7 @@
         "population": 222.3
       }
     },
-    "d-32": {
+    "d-chirakchi": {
       "2010": {
         "population": 315.6,
         "births": 8141,
@@ -4284,7 +4284,7 @@
         "population": 280.9
       }
     },
-    "d-38": {
+    "d-shakhrisabz": {
       "2010": {
         "population": 0,
         "births": 0,
@@ -4369,7 +4369,7 @@
         "population": 152.7
       }
     },
-    "d-37": {
+    "d-yakkabag": {
       "2010": {
         "population": 211.3,
         "births": 5345,
@@ -4454,7 +4454,7 @@
         "population": 293.8
       }
     },
-    "d-74": {
+    "d-kanimekh": {
       "2010": {
         "population": 37.7,
         "births": 837,
@@ -4539,7 +4539,7 @@
         "population": 36.9
       }
     },
-    "d-24": {
+    "d-navbakhor": {
       "2010": {
         "population": 87.8,
         "births": 2024,
@@ -4624,7 +4624,7 @@
         "population": 124.1
       }
     },
-    "d-23": {
+    "d-karmana": {
       "2010": {
         "population": 101.1,
         "births": 2278,
@@ -4709,7 +4709,7 @@
         "population": 144.7
       }
     },
-    "d-1": {
+    "d-nurata": {
       "2010": {
         "population": 80.5,
         "births": 1728,
@@ -4794,7 +4794,7 @@
         "population": 91.9
       }
     },
-    "d-72": {
+    "d-uchkuduk": {
       "2010": {
         "population": 37,
         "births": 870,
@@ -4879,7 +4879,7 @@
         "population": 39.9
       }
     },
-    "d-2": {
+    "c-navoi-city": {
       "2010": {
         "population": 131,
         "births": 2464,
@@ -4964,7 +4964,7 @@
         "population": 171.3
       }
     },
-    "d-84": {
+    "c-zarafshan-city": {
       "2010": {
         "population": 72.5,
         "births": 1579,
@@ -5049,7 +5049,92 @@
         "population": 92.1
       }
     },
-    "d-168": {
+    "c-gazgan-city": {
+      "2010": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2011": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2012": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2013": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2014": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2015": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2016": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2017": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2018": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2019": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2020": {
+        "population": 7.2,
+        "births": 143,
+        "deaths": 23
+      },
+      "2021": {
+        "population": 8.8,
+        "births": 210,
+        "deaths": 37
+      },
+      "2022": {
+        "population": 9,
+        "births": 170,
+        "deaths": 16
+      },
+      "2023": {
+        "population": 9.1,
+        "births": 197,
+        "deaths": 36
+      },
+      "2024": {
+        "population": 9.2,
+        "births": 167,
+        "deaths": 44
+      },
+      "2025": {
+        "population": 9.3,
+        "births": 165,
+        "deaths": 41
+      },
+      "2026": {
+        "population": 9.5
+      }
+    },
+    "d-mingbulak": {
       "2010": {
         "population": 98.7,
         "births": 2063,
@@ -5134,7 +5219,7 @@
         "population": 142.3
       }
     },
-    "d-186": {
+    "d-kasansay": {
       "2010": {
         "population": 160.9,
         "births": 4211,
@@ -5219,7 +5304,7 @@
         "population": 237.6
       }
     },
-    "d-182": {
+    "d-namangan": {
       "2010": {
         "population": 441.3,
         "births": 10419,
@@ -5304,7 +5389,7 @@
         "population": 728
       }
     },
-    "d-122": {
+    "d-pap": {
       "2010": {
         "population": 176.2,
         "births": 3976,
@@ -5389,7 +5474,7 @@
         "population": 243.5
       }
     },
-    "d-183": {
+    "d-turakurgan": {
       "2010": {
         "population": 180.1,
         "births": 3812,
@@ -5474,7 +5559,7 @@
         "population": 255.6
       }
     },
-    "d-188": {
+    "d-uychi": {
       "2010": {
         "population": 189.1,
         "births": 4258,
@@ -5559,7 +5644,7 @@
         "population": 242.4
       }
     },
-    "d-193": {
+    "d-uchkurgan": {
       "2010": {
         "population": 142.4,
         "births": 3113,
@@ -5644,7 +5729,7 @@
         "population": 191.8
       }
     },
-    "d-189": {
+    "d-chartak": {
       "2010": {
         "population": 160.8,
         "births": 3339,
@@ -5729,7 +5814,7 @@
         "population": 223.3
       }
     },
-    "d-181": {
+    "d-chust": {
       "2010": {
         "population": 218,
         "births": 4449,
@@ -5814,7 +5899,7 @@
         "population": 296.7
       }
     },
-    "d-185": {
+    "d-yangikurgan": {
       "2010": {
         "population": 176,
         "births": 3769,
@@ -5899,7 +5984,7 @@
         "population": 246.3
       }
     },
-    "d-52": {
+    "d-akdarya": {
       "2010": {
         "population": 121.2,
         "births": 2975,
@@ -5984,7 +6069,7 @@
         "population": 180.9
       }
     },
-    "d-98": {
+    "d-bulungur": {
       "2010": {
         "population": 150,
         "births": 3845,
@@ -6069,7 +6154,7 @@
         "population": 211
       }
     },
-    "d-50": {
+    "d-dzhambay": {
       "2010": {
         "population": 135.3,
         "births": 3049,
@@ -6154,7 +6239,7 @@
         "population": 198.4
       }
     },
-    "d-42": {
+    "c-kattakurgan-city": {
       "2010": {
         "population": 77.8,
         "births": 1802,
@@ -6239,7 +6324,7 @@
         "population": 97
       }
     },
-    "d-45": {
+    "d-koshrabad": {
       "2010": {
         "population": 103.5,
         "births": 2875,
@@ -6324,7 +6409,7 @@
         "population": 146.9
       }
     },
-    "d-39": {
+    "d-pastdargom": {
       "2010": {
         "population": 277.9,
         "births": 7199,
@@ -6409,7 +6494,7 @@
         "population": 400
       }
     },
-    "d-20": {
+    "d-pakhtachi": {
       "2010": {
         "population": 121.8,
         "births": 2741,
@@ -6494,7 +6579,7 @@
         "population": 156.7
       }
     },
-    "d-46": {
+    "c-samarkand-city": {
       "2010": {
         "population": 399.7,
         "births": 6659,
@@ -6579,7 +6664,7 @@
         "population": 605.8
       }
     },
-    "d-12": {
+    "d-nurabad": {
       "2010": {
         "population": 116.8,
         "births": 3297,
@@ -6664,7 +6749,7 @@
         "population": 168.7
       }
     },
-    "d-47": {
+    "d-urgut": {
       "2010": {
         "population": 389.1,
         "births": 10903,
@@ -6749,7 +6834,7 @@
         "population": 585.8
       }
     },
-    "d-36": {
+    "d-angor": {
       "2010": {
         "population": 102.7,
         "births": 2462,
@@ -6834,7 +6919,7 @@
         "population": 150.1
       }
     },
-    "d-33": {
+    "d-baysun": {
       "2010": {
         "population": 95.4,
         "births": 2420,
@@ -6919,7 +7004,7 @@
         "population": 129.4
       }
     },
-    "d-34": {
+    "d-muzrabad": {
       "2010": {
         "population": 112.5,
         "births": 2965,
@@ -7004,7 +7089,7 @@
         "population": 159.9
       }
     },
-    "d-95": {
+    "d-denau": {
       "2010": {
         "population": 315.7,
         "births": 8095,
@@ -7089,7 +7174,7 @@
         "population": 440.5
       }
     },
-    "d-92": {
+    "d-kumkurgan": {
       "2010": {
         "population": 175,
         "births": 3397,
@@ -7174,7 +7259,7 @@
         "population": 267.2
       }
     },
-    "d-90": {
+    "d-kizirik": {
       "2010": {
         "population": 135.1,
         "births": 3904,
@@ -7259,7 +7344,7 @@
         "population": 129.6
       }
     },
-    "d-0": {
+    "d-termez": {
       "2010": {
         "population": 130.2,
         "births": 2755,
@@ -7344,7 +7429,7 @@
         "population": 213
       }
     },
-    "d-93": {
+    "d-uzun": {
       "2010": {
         "population": 139.3,
         "births": 3483,
@@ -7429,7 +7514,7 @@
         "population": 196.7
       }
     },
-    "d-35": {
+    "d-sherabad": {
       "2010": {
         "population": 148.9,
         "births": 3165,
@@ -7514,7 +7599,7 @@
         "population": 218.9
       }
     },
-    "d-91": {
+    "d-shurchi": {
       "2010": {
         "population": 165.6,
         "births": 4200,
@@ -7599,7 +7684,7 @@
         "population": 239.6
       }
     },
-    "d-114": {
+    "d-bayaut": {
       "2010": {
         "population": 107.8,
         "births": 2458,
@@ -7684,7 +7769,7 @@
         "population": 144.1
       }
     },
-    "d-125": {
+    "d-saykhunabad": {
       "2010": {
         "population": 64.9,
         "births": 1547,
@@ -7769,7 +7854,7 @@
         "population": 85.4
       }
     },
-    "d-124": {
+    "c-gulistan-city": {
       "2010": {
         "population": 77.4,
         "births": 1549,
@@ -7854,7 +7939,7 @@
         "population": 104.6
       }
     },
-    "d-103": {
+    "d-sardoba": {
       "2010": {
         "population": 55.8,
         "births": 1314,
@@ -7939,7 +8024,7 @@
         "population": 72.3
       }
     },
-    "d-107": {
+    "d-mirzaabad": {
       "2010": {
         "population": 59.7,
         "births": 1440,
@@ -8024,92 +8109,7 @@
         "population": 83.9
       }
     },
-    "d-115": {
-      "2010": {
-        "population": 16.6,
-        "births": 395,
-        "deaths": 85
-      },
-      "2011": {
-        "population": 16.9,
-        "births": 340,
-        "deaths": 84
-      },
-      "2012": {
-        "population": 17.2,
-        "births": 357,
-        "deaths": 93
-      },
-      "2013": {
-        "population": 17.5,
-        "births": 350,
-        "deaths": 76
-      },
-      "2014": {
-        "population": 17.7,
-        "births": 370,
-        "deaths": 79
-      },
-      "2015": {
-        "population": 18,
-        "births": 366,
-        "deaths": 85
-      },
-      "2016": {
-        "population": 18.2,
-        "births": 350,
-        "deaths": 90
-      },
-      "2017": {
-        "population": 18.4,
-        "births": 334,
-        "deaths": 95
-      },
-      "2018": {
-        "population": 18.5,
-        "births": 306,
-        "deaths": 91
-      },
-      "2019": {
-        "population": 18.5,
-        "births": 362,
-        "deaths": 77
-      },
-      "2020": {
-        "population": 18.7,
-        "births": 342,
-        "deaths": 78
-      },
-      "2021": {
-        "population": 18.9,
-        "births": 379,
-        "deaths": 113
-      },
-      "2022": {
-        "population": 19,
-        "births": 348,
-        "deaths": 100
-      },
-      "2023": {
-        "population": 19.2,
-        "births": 284,
-        "deaths": 96
-      },
-      "2024": {
-        "population": 19.4,
-        "births": 204,
-        "deaths": 93
-      },
-      "2025": {
-        "population": 19.4,
-        "births": 214,
-        "deaths": 90
-      },
-      "2026": {
-        "population": 19.4
-      }
-    },
-    "d-145": {
+    "d-uchtepa": {
       "2010": {
         "population": 241.3,
         "births": 4592,
@@ -8194,7 +8194,7 @@
         "population": 304.4
       }
     },
-    "d-139": {
+    "d-bektemir": {
       "2010": {
         "population": 27.9,
         "births": 669,
@@ -8279,7 +8279,7 @@
         "population": 71.3
       }
     },
-    "d-150": {
+    "d-yunusabad": {
       "2010": {
         "population": 300.1,
         "births": 5058,
@@ -8364,7 +8364,7 @@
         "population": 393
       }
     },
-    "d-157": {
+    "d-mirzo-ulugbek": {
       "2010": {
         "population": 247.8,
         "births": 3735,
@@ -8449,7 +8449,7 @@
         "population": 342.2
       }
     },
-    "d-156": {
+    "d-mirabad": {
       "2010": {
         "population": 123,
         "births": 1776,
@@ -8534,7 +8534,7 @@
         "population": 156.5
       }
     },
-    "d-148": {
+    "d-almazar": {
       "2010": {
         "population": 311.7,
         "births": 6131,
@@ -8619,7 +8619,7 @@
         "population": 418.3
       }
     },
-    "d-140": {
+    "d-sergeli": {
       "2010": {
         "population": 150.4,
         "births": 3346,
@@ -8704,7 +8704,7 @@
         "population": 178.7
       }
     },
-    "d-147": {
+    "d-yakkasaray": {
       "2010": {
         "population": 116,
         "births": 1229,
@@ -8789,7 +8789,7 @@
         "population": 144.8
       }
     },
-    "d-144": {
+    "d-chilanzar": {
       "2010": {
         "population": 218.9,
         "births": 3322,
@@ -8874,7 +8874,7 @@
         "population": 277.5
       }
     },
-    "d-135": {
+    "d-akkurgan": {
       "2010": {
         "population": 95,
         "births": 2011,
@@ -8959,7 +8959,7 @@
         "population": 115.5
       }
     },
-    "d-133": {
+    "d-akhangaran": {
       "2010": {
         "population": 0,
         "births": 0,
@@ -9044,7 +9044,7 @@
         "population": 42.7
       }
     },
-    "d-108": {
+    "d-bekabad": {
       "2010": {
         "population": 88.2,
         "births": 1903,
@@ -9129,7 +9129,7 @@
         "population": 107.3
       }
     },
-    "d-134": {
+    "d-buka": {
       "2010": {
         "population": 110.3,
         "births": 2516,
@@ -9214,7 +9214,7 @@
         "population": 138.7
       }
     },
-    "d-131": {
+    "d-kuyichirchik": {
       "2010": {
         "population": 97.9,
         "births": 2180,
@@ -9299,7 +9299,7 @@
         "population": 119.4
       }
     },
-    "d-143": {
+    "d-zangiata": {
       "2010": {
         "population": 316.1,
         "births": 7100,
@@ -9384,7 +9384,7 @@
         "population": 180.5
       }
     },
-    "d-154": {
+    "d-kibray": {
       "2010": {
         "population": 170.9,
         "births": 3730,
@@ -9469,7 +9469,7 @@
         "population": 181.7
       }
     },
-    "d-152": {
+    "d-parkent": {
       "2010": {
         "population": 128.6,
         "births": 2881,
@@ -9554,7 +9554,7 @@
         "population": 185.1
       }
     },
-    "d-136": {
+    "d-pskent": {
       "2010": {
         "population": 88.6,
         "births": 1707,
@@ -9639,7 +9639,7 @@
         "population": 104.9
       }
     },
-    "d-123": {
+    "d-urtachirchik": {
       "2010": {
         "population": 173,
         "births": 3372,
@@ -9724,7 +9724,7 @@
         "population": 143
       }
     },
-    "d-132": {
+    "d-chinaz": {
       "2010": {
         "population": 121.2,
         "births": 2520,
@@ -9809,7 +9809,7 @@
         "population": 150.5
       }
     },
-    "d-141": {
+    "d-yangiyul": {
       "2010": {
         "population": 0,
         "births": 0,
@@ -9894,7 +9894,7 @@
         "population": 88.9
       }
     },
-    "d-146": {
+    "d-tashkent": {
       "2010": {
         "population": 0,
         "births": 0,
@@ -9979,7 +9979,7 @@
         "population": 209.8
       }
     },
-    "d-153": {
+    "c-angren-city": {
       "2010": {
         "population": 167.5,
         "births": 3466,
@@ -10064,7 +10064,7 @@
         "population": 188.3
       }
     },
-    "d-159": {
+    "c-chirchik-city": {
       "2010": {
         "population": 143.7,
         "births": 2436,
@@ -10149,7 +10149,7 @@
         "population": 178.3
       }
     },
-    "d-164": {
+    "d-kushtepa": {
       "2010": {
         "population": 152.3,
         "births": 3424,
@@ -10234,7 +10234,7 @@
         "population": 217.8
       }
     },
-    "d-165": {
+    "d-buvayda": {
       "2010": {
         "population": 178.9,
         "births": 4614,
@@ -10319,7 +10319,7 @@
         "population": 258.2
       }
     },
-    "d-110": {
+    "d-besharik": {
       "2010": {
         "population": 181.1,
         "births": 4483,
@@ -10404,7 +10404,7 @@
         "population": 251.3
       }
     },
-    "d-170": {
+    "d-kuva": {
       "2010": {
         "population": 203.7,
         "births": 4666,
@@ -10489,7 +10489,7 @@
         "population": 285.4
       }
     },
-    "d-119": {
+    "d-uchkuprik": {
       "2010": {
         "population": 183.3,
         "births": 4423,
@@ -10574,7 +10574,7 @@
         "population": 252.1
       }
     },
-    "d-117": {
+    "d-rishtan": {
       "2010": {
         "population": 165.7,
         "births": 3900,
@@ -10659,7 +10659,7 @@
         "population": 225.2
       }
     },
-    "d-111": {
+    "d-sokh": {
       "2010": {
         "population": 61.4,
         "births": 1898,
@@ -10744,7 +10744,7 @@
         "population": 88.6
       }
     },
-    "d-171": {
+    "d-tashlak": {
       "2010": {
         "population": 158.1,
         "births": 3318,
@@ -10829,7 +10829,7 @@
         "population": 226.2
       }
     },
-    "d-109": {
+    "d-uzbekistan": {
       "2010": {
         "population": 194.5,
         "births": 4568,
@@ -10914,7 +10914,7 @@
         "population": 245
       }
     },
-    "d-112": {
+    "d-fergana": {
       "2010": {
         "population": 234.7,
         "births": 4477,
@@ -10999,7 +10999,7 @@
         "population": 335.1
       }
     },
-    "d-166": {
+    "d-dangara": {
       "2010": {
         "population": 144,
         "births": 3296,
@@ -11084,7 +11084,7 @@
         "population": 184.7
       }
     },
-    "d-163": {
+    "d-furkat": {
       "2010": {
         "population": 97,
         "births": 2211,
@@ -11169,7 +11169,7 @@
         "population": 132.2
       }
     },
-    "d-167": {
+    "d-yazyavan": {
       "2010": {
         "population": 85.4,
         "births": 2199,
@@ -11254,7 +11254,7 @@
         "population": 124.4
       }
     },
-    "d-162": {
+    "c-kokand-city": {
       "2010": {
         "population": 221.4,
         "births": 4824,
@@ -11339,7 +11339,7 @@
         "population": 319.6
       }
     },
-    "d-120": {
+    "c-kuvasay-city": {
       "2010": {
         "population": 76.1,
         "births": 1626,
@@ -11424,7 +11424,7 @@
         "population": 104.8
       }
     },
-    "d-172": {
+    "c-margilan-city": {
       "2010": {
         "population": 202.6,
         "births": 4459,
@@ -11509,7 +11509,7 @@
         "population": 261.9
       }
     },
-    "d-79": {
+    "d-bagat": {
       "2010": {
         "population": 134.2,
         "births": 3017,
@@ -11594,7 +11594,7 @@
         "population": 183
       }
     },
-    "d-61": {
+    "d-gurlen": {
       "2010": {
         "population": 125.7,
         "births": 2887,
@@ -11679,7 +11679,7 @@
         "population": 162.7
       }
     },
-    "d-80": {
+    "d-urgench": {
       "2010": {
         "population": 135.2,
         "births": 2836,
@@ -11764,7 +11764,7 @@
         "population": 157.9
       }
     },
-    "d-73": {
+    "d-khazarasp": {
       "2010": {
         "population": 208,
         "births": 5086,
@@ -11849,7 +11849,7 @@
         "population": 214
       }
     },
-    "d-77": {
+    "d-khanka": {
       "2010": {
         "population": 154.4,
         "births": 3553,
@@ -11934,7 +11934,7 @@
         "population": 205.3
       }
     },
-    "d-55": {
+    "d-khiva": {
       "2010": {
         "population": 0,
         "births": 0,
@@ -12019,7 +12019,7 @@
         "population": 101.6
       }
     },
-    "d-58": {
+    "d-shavat": {
       "2010": {
         "population": 139.4,
         "births": 3101,
@@ -12104,7 +12104,7 @@
         "population": 186.7
       }
     },
-    "d-82": {
+    "d-yangibazar": {
       "2010": {
         "population": 71.6,
         "births": 1675,
@@ -12189,7 +12189,7 @@
         "population": 95.4
       }
     },
-    "d-60": {
+    "d-amudarya": {
       "2010": {
         "population": 163.5,
         "births": 3576,
@@ -12274,7 +12274,7 @@
         "population": 218.7
       }
     },
-    "d-81": {
+    "d-beruniy": {
       "2010": {
         "population": 159.1,
         "births": 3918,
@@ -12359,7 +12359,92 @@
         "population": 212.6
       }
     },
-    "d-66": {
+    "d-bozatau": {
+      "2010": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2011": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2012": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2013": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2014": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2015": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2016": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2017": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2018": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2019": {
+        "population": 0,
+        "births": 0,
+        "deaths": 0
+      },
+      "2020": {
+        "population": 21.5,
+        "births": 376,
+        "deaths": 87
+      },
+      "2021": {
+        "population": 21.7,
+        "births": 371,
+        "deaths": 86
+      },
+      "2022": {
+        "population": 21.8,
+        "births": 347,
+        "deaths": 105
+      },
+      "2023": {
+        "population": 21.9,
+        "births": 383,
+        "deaths": 87
+      },
+      "2024": {
+        "population": 21.9,
+        "births": 370,
+        "deaths": 124
+      },
+      "2025": {
+        "population": 21.9,
+        "births": 320,
+        "deaths": 105
+      },
+      "2026": {
+        "population": 21.8
+      }
+    },
+    "d-kegeyli": {
       "2010": {
         "population": 79.5,
         "births": 1873,
@@ -12444,7 +12529,7 @@
         "population": 75.9
       }
     },
-    "d-57": {
+    "d-kungrad": {
       "2010": {
         "population": 115.5,
         "births": 2825,
@@ -12529,7 +12614,7 @@
         "population": 138.4
       }
     },
-    "d-67": {
+    "d-muynak": {
       "2010": {
         "population": 28.3,
         "births": 637,
@@ -12614,7 +12699,7 @@
         "population": 34.1
       }
     },
-    "d-68": {
+    "d-nukus": {
       "2010": {
         "population": 271.5,
         "births": 6220,
@@ -12699,7 +12784,57 @@
         "population": 349.4
       }
     },
-    "d-71": {
+    "d-takhiatash": {
+      "2010": {
+        "deaths": 0
+      },
+      "2011": {
+        "deaths": 0
+      },
+      "2012": {
+        "deaths": 0
+      },
+      "2013": {
+        "deaths": 251
+      },
+      "2014": {
+        "deaths": 0
+      },
+      "2015": {
+        "deaths": 0
+      },
+      "2016": {
+        "deaths": 0
+      },
+      "2017": {
+        "deaths": 0
+      },
+      "2018": {
+        "deaths": 0
+      },
+      "2019": {
+        "deaths": 0
+      },
+      "2020": {
+        "deaths": 0
+      },
+      "2021": {
+        "deaths": 0
+      },
+      "2022": {
+        "deaths": 0
+      },
+      "2023": {
+        "deaths": 0
+      },
+      "2024": {
+        "deaths": 0
+      },
+      "2025": {
+        "deaths": 0
+      }
+    },
+    "d-turtkul": {
       "2010": {
         "population": 175.4,
         "births": 3997,
@@ -12784,7 +12919,7 @@
         "population": 236.1
       }
     },
-    "d-65": {
+    "d-khojeyli": {
       "2010": {
         "population": 191.4,
         "births": 3163,
@@ -12869,7 +13004,7 @@
         "population": 131.3
       }
     },
-    "d-62": {
+    "d-chimbay": {
       "2010": {
         "population": 101.9,
         "births": 2489,
@@ -12954,7 +13089,7 @@
         "population": 117.1
       }
     },
-    "d-76": {
+    "d-ellikkala": {
       "2010": {
         "population": 130,
         "births": 3117,

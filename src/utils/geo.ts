@@ -1,12 +1,8 @@
 // Shared geo helpers used across the game map, demographics map, and question builders.
 
-// A "<City> shahri" / "<City> city" entry is a city-level sub-district that
-// duplicates (and largely overlaps) its parent rural district's polygon.
-// Word-boundary check, not a bare substring match: "Shahrisabz" and
-// "Shahrixon" both legitimately contain "shahri" without being a
-// "<City> shahri" city-district entry, and were wrongly hidden by a naive check.
-export function isCityDistrictName(nameEn: string, nameUz: string, nameRu: string): boolean {
-  return nameEn.toLowerCase().endsWith(' city')
-    || nameUz.toLowerCase().endsWith(' shahri')
-    || nameRu.toLowerCase().startsWith('г.');
+// districts.geojson carries both rural districts (kind: 'district') and cities of
+// regional significance (kind: 'city') as separate, non-overlapping polygons.
+// City units are drawn as context but are not quizzed in districts mode.
+export function isCityUnit(kind?: string): boolean {
+  return kind === 'city';
 }

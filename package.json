@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "process-data": "node scripts/processGeoJSON.js",
+    "build-geo": "node scripts/buildGeoFromOSM.cjs",
+    "build-geo:fetch": "node scripts/buildGeoFromOSM.cjs --fetch",
     "process-demographics": "node scripts/processDemographics.cjs"
   },
   "dependencies": {
@@ -28,6 +29,8 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
+    "mapshaper": "^0.7.61",
+    "osmtogeojson": "^3.0.0-beta.5",
     "polygon-clipping": "^0.15.7",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",

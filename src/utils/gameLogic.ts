@@ -1,5 +1,5 @@
 import type { Province, District, City, Question, GameMode, GeoFeature } from '../types';
-import { isCityDistrictName } from './geo';
+import { isCityUnit } from './geo';
 
 // ── Distance ──────────────────────────────────────────────────────────────
 export function haversineKm(
@@ -86,7 +86,7 @@ function shuffle<T>(arr: T[]): T[] {
 const DEFAULT_COUNT = 15;
 
 function isCityDistrict(district: District): boolean {
-  return isCityDistrictName(district.nameEn, district.nameUz, district.nameRu);
+  return isCityUnit(district.kind);
 }
 
 function pickCount(total: number, scopeProvinceId?: string | null, countLimit?: number | null): number {

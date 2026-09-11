@@ -27,3 +27,7 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# large raw OSM export (the .gz is committed instead)
+data-src/osm-uz-admin.json
+data-src/_*.geojson

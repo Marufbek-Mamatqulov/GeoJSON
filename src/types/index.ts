@@ -48,6 +48,7 @@ export interface District {
   nameRu: string;
   nameEn: string;
   provinceId: string;
+  kind: 'district' | 'city';
   center: [number, number]; // [lng, lat]
 }
 
@@ -119,6 +120,7 @@ export interface GeoDistrictFeature {
     nameUz: string;
     nameRu: string;
     provinceId: string;
+    kind: 'district' | 'city';
     center: [number, number];
   };
   geometry: GeoJSON.Geometry;

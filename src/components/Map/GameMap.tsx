@@ -6,7 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import { useGameStore } from '../../store/gameStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { useGame } from '../../hooks/useGame';
-import { isCityDistrictName } from '../../utils/geo';
+import { isCityUnit } from '../../utils/geo';
 import type {
   GeoDistrictCollection, GeoDistrictFeature,
   GeoProvinceCollection, GeoProvinceFeature,
@@ -40,8 +40,7 @@ const PROVINCE_CLICK_MODES: GameMode[] = [
 ];
 
 function isCityDistrictFeature(feature: GeoDistrictFeature): boolean {
-  const { nameEn, nameUz, nameRu } = feature.properties;
-  return isCityDistrictName(nameEn, nameUz, nameRu);
+  return isCityUnit(feature.properties.kind);
 }
 
 interface Props {
@@ -229,8 +228,9 @@ function DistrictLayer({
 
   const styleFeature = useCallback((f?: GeoDistrictFeature): PathOptions => {
     if (!f) return {};
+    // Cities of regional significance: shown as context, never quizzed or clicked.
     if (isCityDistrictFeature(f))
-      return { fillColor: 'transparent', color: 'transparent', weight: 0, fillOpacity: 0, opacity: 0 };
+      return { fillColor: '#e2e8f0', color: '#cbd5e1', weight: 0.75, fillOpacity: 0.9, opacity: 1, interactive: false };
 
     const { id } = f.properties;
     const revealed = revealedMap[id];

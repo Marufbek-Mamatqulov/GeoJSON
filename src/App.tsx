@@ -73,6 +73,7 @@ export default function App() {
         nameRu:     f.properties.nameRu,
         nameEn:     f.properties.nameEn,
         provinceId: f.properties.provinceId,
+        kind:       f.properties.kind,
         center:     f.properties.center,
       }));
       setDistricts(dists);

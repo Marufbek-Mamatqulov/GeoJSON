@@ -3,7 +3,7 @@ import { MapContainer, TileLayer, GeoJSON } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useSettingsStore } from '../../store/settingsStore';
-import { isCityDistrictName } from '../../utils/geo';
+import { isCityUnit } from '../../utils/geo';
 import type { GeoDistrictCollection, Province } from '../../types';
 import type { DemoMetric, DemoGranularity, DemographicsData, DemoYearEntry } from '../../types/demographics';
 
@@ -102,12 +102,9 @@ export function DemographicsMap({
     if (!feature) return { fillColor: noDataFill, color: strokeBase, weight: 0.5, fillOpacity: 0.6 };
     const props = (feature as any).properties;
 
-    // A "<City> shahri" sub-district polygon largely overlaps its parent
-    // rural district and gets drawn on top of it — when it has no data for
-    // the selected metric/year it was painting a solid dark patch over most
-    // of the parent (e.g. Kogon tumani in Buxoro). Hide it in district view
-    // so the parent district's own color/data show through cleanly.
-    if (granularity === 'districts' && isCityDistrictName(props.nameEn ?? '', props.nameUz ?? '', props.nameRu ?? '')) {
+    // Cities of regional significance rarely carry district-level demographics;
+    // hide them in the district choropleth so the rural districts read cleanly.
+    if (granularity === 'districts' && isCityUnit(props.kind)) {
       return { fillColor: 'transparent', color: 'transparent', weight: 0, fillOpacity: 0, opacity: 0 };
     }
 
@@ -149,7 +146,7 @@ export function DemographicsMap({
   const onEachFeature = useCallback((feature: GeoJSON.Feature, layer: L.Layer) => {
     const props = (feature as any).properties;
     const { granularity: g } = liveRef.current;
-    if (g === 'districts' && isCityDistrictName(props.nameEn ?? '', props.nameUz ?? '', props.nameRu ?? '')) return;
+    if (g === 'districts' && isCityUnit(props.kind)) return;
 
     layer.on({
       mouseover(e: L.LeafletMouseEvent) {
