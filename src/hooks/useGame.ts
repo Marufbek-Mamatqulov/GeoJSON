@@ -17,8 +17,17 @@ const MAX_ATTEMPTS = 3;
 // Kept short so the game feels continuous — just enough to register the
 // correct/wrong flash and sound before the next question appears.
 const CORRECT_ADVANCE_DELAY = 450;
-const REVEAL_ADVANCE_DELAY = 900;   // Seterra give-up (shows the correct answer first)
+const REVEAL_ADVANCE_DELAY = 1500;  // Seterra give-up: long enough to see where the answer was
 const WRONG_FLASH_DELAY = 350;      // brief flash while attempts remain
+
+type FoundType = 'found_1' | 'found_2' | 'found_3';
+
+// Seterra: the reveal color tracks how many tries it took (1st green, 2nd
+// blue, 3rd yellow). WorldGeo has unlimited tries, so a find is always green.
+function foundTypeFor(previousAttempts: number): FoundType {
+  if (useSettingsStore.getState().gameStrategy !== 'seterra') return 'found_1';
+  return previousAttempts === 0 ? 'found_1' : previousAttempts === 1 ? 'found_2' : 'found_3';
+}
 
 export function useGame(cities: City[], provinces: Province[]) {
   const game = useGameStore();
@@ -116,7 +125,6 @@ export function useGame(cities: City[], provinces: Province[]) {
     if (waitingRef.current || feedbackRef.current || game.status !== 'playing') return;
 
     const { questions, currentIndex, questionAttempts } = useGameStore.getState();
-    const { gameStrategy } = useSettingsStore.getState();
     const q = questions[currentIndex];
     const clickedProvince = feature.properties.provinceId;
     const correct = clickedProvince === q.correctProvinceId;
@@ -128,11 +136,7 @@ export function useGame(cities: City[], provinces: Province[]) {
       clearTimer();
       const points = calcPolygonScore(true, timeUsed, questionAttempts + 1);
       game.addAnswer({ questionId: q.id, correct: true, timeUsed, pointsEarned: points, attempts: questionAttempts + 1 });
-      // Seterra: color tracks attempts. WorldGeo: always green (found_1).
-      const foundType = gameStrategy === 'seterra'
-        ? (questionAttempts === 0 ? 'found_1' as const : questionAttempts === 1 ? 'found_2' as const : 'found_3' as const)
-        : 'found_1' as const;
-      game.revealRegion(q.correctProvinceId!, foundType);
+      game.revealRegion(q.correctProvinceId!, foundTypeFor(questionAttempts));
       game.setFeedback('correct', q.correctProvinceId ?? undefined, undefined);
       playCorrectSound();
       setTimeout(() => { game.clearFeedback(); advance(); }, CORRECT_ADVANCE_DELAY);
@@ -157,7 +161,7 @@ export function useGame(cities: City[], provinces: Province[]) {
       clearTimer();
       const points = calcPolygonScore(true, timeUsed, questionAttempts + 1);
       game.addAnswer({ questionId: q.id, correct: true, timeUsed, pointsEarned: points, attempts: questionAttempts + 1 });
-      game.revealRegion(q.correctDistrictId!, 'found_1');
+      game.revealRegion(q.correctDistrictId!, foundTypeFor(questionAttempts));
       game.setFeedback('correct', q.correctDistrictId ?? undefined, undefined);
       playCorrectSound();
       setTimeout(() => { game.clearFeedback(); advance(); }, CORRECT_ADVANCE_DELAY);
@@ -196,8 +200,9 @@ export function useGame(cities: City[], provinces: Province[]) {
       feedbackRef.current = true;
       clearTimer();
       game.addAnswer({ questionId: q.id, correct: true, timeUsed, pointsEarned: points, distanceKm: Math.round(dist), attempts: questionAttempts + 1 });
-      if (q.correctProvinceId) game.revealRegion(q.correctProvinceId, 'found_1');
-      if (mode === 'cities') game.revealRegion(q.targetId, 'found_1');
+      const foundType = foundTypeFor(questionAttempts);
+      if (q.correctProvinceId) game.revealRegion(q.correctProvinceId, foundType);
+      if (mode === 'cities') game.revealRegion(q.targetId, foundType);
       game.setFeedback('correct', q.correctProvinceId || q.targetId, undefined);
       playCorrectSound();
       setTimeout(() => { game.clearFeedback(); advance(); }, CORRECT_ADVANCE_DELAY);

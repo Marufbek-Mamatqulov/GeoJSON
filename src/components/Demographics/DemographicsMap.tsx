@@ -4,6 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useSettingsStore } from '../../store/settingsStore';
 import { isCityUnit } from '../../utils/geo';
+import { basemapUrl } from '../../utils/basemap';
 import type { GeoDistrictCollection, Province } from '../../types';
 import type { DemoMetric, DemoGranularity, DemographicsData, DemoYearEntry } from '../../types/demographics';
 
@@ -203,9 +204,8 @@ export function DemographicsMap({
         style={{ width: '100%', height: '100%' }}
       >
         <TileLayer
-          url={theme === 'dark'
-            ? 'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png'
-            : 'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png'}
+          key={theme}
+          url={basemapUrl(theme)}
           opacity={theme === 'dark' ? 0.35 : 0.55}
         />
 

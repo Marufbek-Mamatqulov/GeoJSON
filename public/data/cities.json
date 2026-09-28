@@ -120,8 +120,8 @@
     "nameUz": "Xalqobod",
     "province": "karakalpakstan",
     "coords": [
-      59.7164,
-      42.9131
+      59.7322,
+      42.6897
     ],
     "isCountryCapital": false
   },
@@ -162,8 +162,8 @@
     "nameUz": "Shumanay",
     "province": "karakalpakstan",
     "coords": [
-      59.1344,
-      42.6075
+      58.9298,
+      42.6372
     ],
     "isCountryCapital": false
   },
@@ -386,8 +386,8 @@
     "nameUz": "Galaosiyo",
     "province": "bukhara",
     "coords": [
-      64.4453,
-      39.8431
+      64.445,
+      39.8585
     ],
     "isCountryCapital": false
   },
@@ -512,8 +512,8 @@
     "nameUz": "Dashtobod",
     "province": "jizzakh",
     "coords": [
-      68.1522,
-      39.9881
+      68.4909,
+      40.1275
     ],
     "isCountryCapital": false
   },
@@ -610,8 +610,8 @@
     "nameUz": "Qarshi",
     "province": "kashkadarya",
     "coords": [
-      65.7964,
-      38.865
+      65.8005,
+      38.8406
     ],
     "isCountryCapital": false
   },
@@ -666,8 +666,8 @@
     "nameUz": "Talimarjon",
     "province": "kashkadarya",
     "coords": [
-      65.6319,
-      38.4817
+      65.5533,
+      38.2967
     ],
     "isCountryCapital": false
   },
@@ -736,8 +736,8 @@
     "nameUz": "Gʻozgʻon",
     "province": "navoi",
     "coords": [
-      65.7825,
-      40.5492
+      65.494,
+      40.5894
     ],
     "isCountryCapital": false
   },
@@ -901,11 +901,11 @@
     "isCapital": false,
     "nameRu": "Хаккулабад",
     "nameEn": "Haqqulobod",
-    "nameUz": "Xaqqulobod",
+    "nameUz": "Haqqulobod",
     "province": "namangan",
     "coords": [
-      72.1169,
-      40.9175
+      72.117,
+      40.921
     ],
     "isCountryCapital": false
   },
@@ -1086,8 +1086,8 @@
     "nameUz": "Chelak",
     "province": "samarkand",
     "coords": [
-      66.8622,
-      40.0303
+      66.8632,
+      39.9212
     ],
     "isCountryCapital": false
   },
@@ -1142,8 +1142,8 @@
     "nameUz": "Qumqoʻrgʻon",
     "province": "surkhandarya",
     "coords": [
-      67.5978,
-      37.7822
+      67.595,
+      37.8293
     ],
     "isCountryCapital": false
   },
@@ -1282,8 +1282,8 @@
     "nameUz": "Oqqoʻrgʻon",
     "province": "tashkent",
     "coords": [
-      69.0289,
-      40.8539
+      69.0444,
+      40.8785
     ],
     "isCountryCapital": false
   },
@@ -1352,8 +1352,8 @@
     "nameUz": "Boʻka",
     "province": "tashkent",
     "coords": [
-      69.1986,
-      40.8108
+      69.1998,
+      40.8169
     ],
     "isCountryCapital": false
   },
@@ -1380,8 +1380,8 @@
     "nameUz": "Doʻstobod",
     "province": "tashkent",
     "coords": [
-      68.7411,
-      40.9503
+      68.9213,
+      40.8509
     ],
     "isCountryCapital": false
   },
@@ -1548,8 +1548,8 @@
     "nameUz": "Quvasoy",
     "province": "fergana",
     "coords": [
-      71.9667,
-      40.3
+      71.978,
+      40.301
     ],
     "isCountryCapital": false
   },
@@ -1590,8 +1590,8 @@
     "nameUz": "Tinchlik",
     "province": "fergana",
     "coords": [
-      71.4781,
-      40.4617
+      71.5113,
+      40.4235
     ],
     "isCountryCapital": false
   },
@@ -1618,7 +1618,7 @@
     "nameUz": "Yaypan",
     "province": "fergana",
     "coords": [
-      70.9792,
+      70.8145,
       40.3764
     ],
     "isCountryCapital": false
@@ -1632,8 +1632,8 @@
     "nameUz": "Pitnak",
     "province": "khorezm",
     "coords": [
-      61.3117,
-      41.2167
+      61.3139,
+      41.216
     ],
     "isCountryCapital": false
   },

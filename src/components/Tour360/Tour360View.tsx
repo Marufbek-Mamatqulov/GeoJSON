@@ -4,6 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Globe, ExternalLink, Play, ChevronRight } from 'lucide-react';
 import { useSettingsStore } from '../../store/settingsStore';
+import { basemapUrl, BASEMAP_ATTR } from '../../utils/basemap';
 import { motion } from 'framer-motion';
 
 interface TourCity {
@@ -58,9 +59,7 @@ interface MapPanelProps {
   theme: string;
 }
 function MapPanel({ selected, onSelect, theme }: MapPanelProps) {
-  const tileUrl = theme === 'dark'
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+  const tileUrl = basemapUrl(theme);
 
   return (
     <MapContainer
@@ -69,7 +68,7 @@ function MapPanel({ selected, onSelect, theme }: MapPanelProps) {
       style={{ height: '100%', width: '100%' }}
       zoomControl={false}
     >
-      <TileLayer url={tileUrl} attribution="&copy; OSM &copy; CARTO" subdomains="abcd" />
+      <TileLayer key={tileUrl} url={tileUrl} attribution={BASEMAP_ATTR} maxZoom={16} />
       {TOUR_CITIES.map(city => (
         <Marker
           key={city.key}

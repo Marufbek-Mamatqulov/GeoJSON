@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback, useMemo } from 'react';
-import { MapContainer, TileLayer, GeoJSON, Marker, Circle, Tooltip, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, GeoJSON, Marker, Circle, Tooltip, Pane, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import type { Layer, PathOptions, LeafletMouseEvent } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -7,6 +7,7 @@ import { useGameStore } from '../../store/gameStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { useGame } from '../../hooks/useGame';
 import { isCityUnit } from '../../utils/geo';
+import { basemapUrl, BASEMAP_ATTR } from '../../utils/basemap';
 import type {
   GeoDistrictCollection, GeoDistrictFeature,
   GeoProvinceCollection, GeoProvinceFeature,
@@ -31,6 +32,23 @@ const TARGET_ICON = L.divIcon({
   iconSize: [32, 40],
   iconAnchor: [16, 40],
 });
+
+// Seterra reveal colors: 1st try green, 2nd blue, 3rd yellow, gave up red.
+const REVEAL_FILL: Record<'found_1' | 'found_2' | 'found_3' | 'missed', string> = {
+  found_1: '#22c55e',
+  found_2: '#3b82f6',
+  found_3: '#eab308',
+  missed:  '#ef4444',
+};
+
+const DISTRICT_BORDER = '#475569';
+// Darker, slightly heavier outline on colored (found/missed) districts — the
+// muted gray above disappears against green/blue/yellow/red fills.
+const REVEALED_DISTRICT_BORDER = '#1e293b';
+// Province outlines are drawn over district outlines, noticeably heavier, so
+// a learner can tell where one viloyat ends and the next begins.
+const PROVINCE_BORDER = '#0f172a';
+const PROVINCE_BORDER_WEIGHT = 3;
 
 // Province-click modes use the dissolved province polygons (no district borders)
 const PROVINCE_CLICK_MODES: GameMode[] = [
@@ -233,23 +251,19 @@ function DistrictLayer({
       return { fillColor: '#e2e8f0', color: '#cbd5e1', weight: 0.75, fillOpacity: 0.9, opacity: 1, interactive: false };
 
     const { id } = f.properties;
+    // Found/missed districts keep the same dark outline as unfound ones, so
+    // two neighbouring found districts never melt into one colored blob.
     const revealed = revealedMap[id];
-    if (revealed === 'found_1')
-      return { fillColor: '#22c55e', color: '#16a34a', weight: 2.5, fillOpacity: 0.85, opacity: 1 };
-    if (revealed === 'found_2')
-      return { fillColor: '#3b82f6', color: '#2563eb', weight: 2.5, fillOpacity: 0.85, opacity: 1 };
-    if (revealed === 'found_3')
-      return { fillColor: '#eab308', color: '#ca8a04', weight: 2.5, fillOpacity: 0.85, opacity: 1 };
-    if (revealed === 'missed')
-      return { fillColor: '#ef4444', color: '#dc2626', weight: 2.5, fillOpacity: 0.80, opacity: 1 };
+    if (revealed)
+      return { fillColor: REVEAL_FILL[revealed], color: REVEALED_DISTRICT_BORDER, weight: 1.5, fillOpacity: 0.85, opacity: 1 };
 
     if (highlightCorrectId && id === highlightCorrectId)
-      return { fillColor: '#22c55e', color: '#16a34a', weight: 2, fillOpacity: 0.85, opacity: 1 };
+      return { fillColor: '#22c55e', color: REVEALED_DISTRICT_BORDER, weight: 1.5, fillOpacity: 0.85, opacity: 1 };
     if (highlightWrongId && id === highlightWrongId)
-      return { fillColor: '#ef4444', color: '#dc2626', weight: 2, fillOpacity: 0.65, opacity: 1 };
+      return { fillColor: '#ef4444', color: REVEALED_DISTRICT_BORDER, weight: 1.5, fillOpacity: 0.65, opacity: 1 };
 
     // Always white with visible borders for districts
-    return { fillColor: '#f8fafc', color: '#475569', weight: 1, fillOpacity: 0.92, opacity: 1 };
+    return { fillColor: '#f8fafc', color: DISTRICT_BORDER, weight: 1, fillOpacity: 0.92, opacity: 1 };
   }, [revealedMap, highlightCorrectId, highlightWrongId]);
 
   useEffect(() => {
@@ -317,6 +331,33 @@ function DistrictLayer({
   );
 }
 
+// ── Province outline overlay (districts / cities modes) ──────────────────────
+
+function ProvinceBorderLayer({ data }: { data: GeoProvinceCollection }) {
+  return (
+    <Pane name="province-borders" style={{ zIndex: 450, pointerEvents: 'none' }}>
+      <GeoJSON
+        key="prov-borders"
+        data={data as GeoJSON.GeoJsonObject}
+        style={() => ({ fill: false, color: PROVINCE_BORDER, weight: PROVINCE_BORDER_WEIGHT, opacity: 0.9 })}
+        interactive={false}
+      />
+    </Pane>
+  );
+}
+
+// Pans the target into view when Seterra gives up on a location question, so
+// the auto-revealed answer is actually visible.
+function RevealPan({ target }: { target: { lat: number; lng: number } | null }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!target) return;
+    const ll = L.latLng(target.lat, target.lng);
+    if (!map.getBounds().pad(-0.1).contains(ll)) map.panTo(ll, { animate: true });
+  }, [map, target]);
+  return null;
+}
+
 // ── Cities background layer ──────────────────────────────────────────────────
 
 function CitiesBackgroundLayer({ data, provColors }: { data: GeoDistrictCollection; provColors: Record<string, string> }) {
@@ -364,21 +405,28 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities }: Props) 
   }, [q]);
 
   const isProvClickMode = PROVINCE_CLICK_MODES.includes(mode);
+  const isLocationMode = mode === 'capitals' || mode === 'cities';
+  // Seterra gave up: feedback is 'wrong' but the correct answer is highlighted.
+  const targetRevealed = isLocationMode && feedback === 'wrong' && highlightCorrectId !== null;
+  const showTargetPin = isLocationMode && (feedback === 'correct' || targetRevealed);
 
   // ── City dot markers ────────────────────────────────────────────────────────
+  // Every dot starts white; once answered it takes the reveal color
+  // (green / blue / yellow by attempt, red when Seterra gave up).
   const cityMarkers = useMemo(() => {
     if (mode !== 'cities') return null;
-    const dotColor = theme === 'dark' ? '#34d399' : '#059669';
     const nameKey = `name${language[0].toUpperCase()}${language.slice(1)}` as 'nameUz';
     return cities.map(city => {
+      const found = revealedMap[city.id];
+      const fill = found ? REVEAL_FILL[found] : '#ffffff';
+      const ring = found ? '#ffffff' : '#1e293b';
       const icon = L.divIcon({
         className: '',
-        html: `<div style="width:14px;height:14px;border-radius:50%;background:${dotColor};border:2.5px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.4)"></div>`,
-        iconSize: [14, 14], iconAnchor: [7, 7],
+        html: `<div style="width:12px;height:12px;border-radius:50%;background:${fill};border:2px solid ${ring};box-shadow:0 1px 4px rgba(0,0,0,0.45)"></div>`,
+        iconSize: [12, 12], iconAnchor: [6, 6],
       });
-      const found = revealedMap[city.id];
       return (
-        <Marker key={city.id} position={[city.coords[1], city.coords[0]]} icon={icon}>
+        <Marker key={city.id} position={[city.coords[1], city.coords[0]]} icon={icon} interactive={false}>
           {found && showFoundNames && (
             <Tooltip permanent direction="top" offset={[0, -8]} className="geo-tooltip-permanent">
               {city[nameKey]}
@@ -387,13 +435,10 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities }: Props) 
         </Marker>
       );
     });
-  }, [mode, cities, theme, revealedMap, showFoundNames, language]);
+  }, [mode, cities, revealedMap, showFoundNames, language]);
 
   // ── Tiles ───────────────────────────────────────────────────────────────────
-  const tileUrl = theme === 'dark'
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-  const tileAttr = '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+  const tileUrl = basemapUrl(theme);
 
   return (
     <MapContainer
@@ -402,7 +447,7 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities }: Props) 
       className="w-full h-full"
       style={{ background: theme === 'dark' ? '#050814' : '#e2e8f0' }}
     >
-      <TileLayer url={tileUrl} attribution={tileAttr} subdomains="abcd" maxZoom={19} />
+      <TileLayer key={tileUrl} url={tileUrl} attribution={BASEMAP_ATTR} maxZoom={16} />
       <MapInit />
 
       <LocationClickHandler
@@ -448,23 +493,31 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities }: Props) 
         <CitiesBackgroundLayer data={geoData} provColors={provColors} />
       )}
 
-      {/* Target pin: only for location modes (capitals/cities), and only once actually correct — no hint on a wrong click */}
-      {(mode === 'capitals' || mode === 'cities') && targetCoords && feedback === 'correct' && (
+      {(mode === 'districts' || mode === 'cities') && (
+        <ProvinceBorderLayer data={provinceGeoData} />
+      )}
+
+      {/* Target pin: only for location modes (capitals/cities), shown once the
+          question is resolved — correct, or Seterra auto-revealing it after the
+          3rd miss. A plain wrong click gives no hint. */}
+      {showTargetPin && targetCoords && (
         <Marker position={[targetCoords.lat, targetCoords.lng]} icon={TARGET_ICON} />
       )}
 
-      {(mode === 'capitals' || mode === 'cities') && targetCoords && feedback === 'correct' && (
+      {showTargetPin && targetCoords && (
         <Circle
           center={[targetCoords.lat, targetCoords.lng]}
           radius={15000}
           pathOptions={{
-            color:       '#22c55e',
-            fillColor:   '#22c55e',
+            color:       targetRevealed ? '#ef4444' : '#22c55e',
+            fillColor:   targetRevealed ? '#ef4444' : '#22c55e',
             fillOpacity: 0.15,
             weight: 2,
           }}
         />
       )}
+
+      <RevealPan target={targetRevealed ? targetCoords : null} />
 
       {cityMarkers}
     </MapContainer>

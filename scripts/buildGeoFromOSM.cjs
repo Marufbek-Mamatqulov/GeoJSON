@@ -109,7 +109,25 @@ const NEW_UNITS = {
 };
 
 // ── Name corrections applied after spatial inheritance (relation id → patch) ─
-const NAME_FIX = {};
+// The old donor file had Tashkent city's districts (and Qamashi/Yakkabog')
+// attached to the wrong polygons, so spatial inheritance carried the mix-up
+// over. Names here follow the OSM relation's own name, spelled per the
+// official Uzbek Latin forms. nameEn is kept as before so feature ids (and the
+// demographics.json keys built from them) stay stable.
+const NAME_FIX = {
+  2447634: { nameUz: 'Mirobod',         nameRu: 'Мирабад',       nameEn: 'Mirabad' },
+  5620904: { nameUz: "Mirzo Ulug'bek",  nameRu: 'Мирзо Улугбек', nameEn: 'Mirzo Ulugbek' },
+  2441651: { nameUz: 'Olmazor',         nameRu: 'Алмазар',       nameEn: 'Almazar' },
+  2447546: { nameUz: 'Sergeli',         nameRu: 'Сергели',       nameEn: 'Sergeli' },
+  2439529: { nameUz: 'Shayxontohur',    nameRu: 'Шайхантахур',   nameEn: 'Shaykhantokhur' },
+  2434059: { nameUz: 'Uchtepa',         nameRu: 'Учтепа',        nameEn: 'Uchtepa' },
+  2443769: { nameUz: 'Yakkasaroy',      nameRu: 'Яккасарай',     nameEn: 'Yakkasaray' },
+  1751444: { nameUz: 'Yashnobod',       nameRu: 'Яшнабад',       nameEn: 'Yashnobod' },
+  2448072: { nameUz: 'Yunusobod',       nameRu: 'Юнусабад',      nameEn: 'Yunusabad' },
+  9037690: { nameUz: 'Qamashi',         nameRu: 'Камаши',        nameEn: 'Kamashi' },
+  8827580: { nameUz: "Yakkabog'",       nameRu: 'Яккабаг',       nameEn: 'Yakkabag' },
+  2097814: { nameUz: 'Hazorasp',        nameRu: 'Хазарасп',      nameEn: 'Khazarasp' },
+};
 
 // ── Relations whose raw OSM MultiPolygon includes a stray, far-away sliver ──
 // (bad upstream tagging, not a real exclave — unlike Soʻx/Shohimardon, which
