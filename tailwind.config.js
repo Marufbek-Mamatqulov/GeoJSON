@@ -39,6 +39,7 @@ export default {
         'gradient-pan':  'gradientPan 8s ease-in-out infinite',
         'ticker':        'ticker 0.6s cubic-bezier(0.16,1,0.3,1) both',
         'line-grow':     'lineGrow 0.8s cubic-bezier(0.16,1,0.3,1) both',
+        'shake':         'shake 0.4s ease-in-out',
       },
       keyframes: {
         bounceIn: {
@@ -103,6 +104,11 @@ export default {
         ticker: {
           '0%':   { transform: 'translateY(100%)', opacity: '0' },
           '100%': { transform: 'translateY(0)',    opacity: '1' },
+        },
+        shake: {
+          '0%,100%': { transform: 'translateX(0)' },
+          '20%,60%': { transform: 'translateX(-6px)' },
+          '40%,80%': { transform: 'translateX(6px)' },
         },
         lineGrow: {
           '0%':   { transform: 'scaleX(0)', opacity: '0' },

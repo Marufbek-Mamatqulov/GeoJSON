@@ -1,8 +1,986 @@
 [
-  { "id":"aydarkul",   "nameUz":"Aydarko'l",       "nameRu":"Айдаркуль",        "nameEn":"Aydar Lake",       "provinceId":"jizzakh",       "lat":40.900,"lng":66.900, "descUz":"1969-yilda tasodifan hosil bo'lgan katta sun'iy ko'l. Qizilqum cho'lida joylashgan, maydoni ~3500 km²." },
-  { "id":"sarikamish", "nameUz":"Sariqamish ko'li","nameRu":"Сарыкамышское озеро","nameEn":"Sarygamysh Lake",  "provinceId":"karakalpakstan","lat":42.100,"lng":58.200, "descUz":"O'zbekiston-Turkmaniston chegarasidagi sho'r ko'l. Amudaryo delta suvlaridan to'yinadi." },
-  { "id":"dengizkul",  "nameUz":"Dengizko'l",      "nameRu":"Денгизкуль",       "nameEn":"Dengizkul Lake",   "provinceId":"bukhara",       "lat":39.650,"lng":63.850, "descUz":"Buxoro viloyati Qorako'l tumanidagi sho'r ko'l, Qorako'l vohasi drenaj suvlaridan hosil bo'lgan." },
-  { "id":"tuzkon",     "nameUz":"Tuzkon ko'li",    "nameRu":"Озеро Тузкан",     "nameEn":"Tuzkan Lake",      "provinceId":"jizzakh",       "lat":40.600,"lng":67.700, "descUz":"Arnasoy botig'idagi ko'llar tizimining bir qismi, Mirzacho'l drenaj suvlaridan to'yinadi." },
-  { "id":"sudochye",   "nameUz":"Sudochye ko'li",  "nameRu":"Озеро Судочье",    "nameEn":"Sudochye Lake",    "provinceId":"karakalpakstan","lat":43.100,"lng":58.700, "descUz":"Amudaryo deltasidagi ko'llar tizimi, noyob suv qushlari maskani." },
-  { "id":"qorasuv-kol", "nameUz":"Qorasuv ko'li",  "nameRu":"Озеро Карасув",    "nameEn":"Korasuv Lake",     "provinceId":"andijan",       "lat":40.733,"lng":72.883, "descUz":"Farg'ona vodiysidagi Qorasuv daryosi bo'yidagi ko'l." }
+ {
+  "id": "lake-orol_dengizi",
+  "nameUz": "Orol dengizi (G'arbiy va Sharqiy Orol)",
+  "shortUz": "Orol dengizi",
+  "kind": "point",
+  "coords": [
+   44.85,
+   58.65
+  ],
+  "provinceId": "karakalpakstan",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Sho'r ko'l / Dengiz"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston Respublikasi"
+   ],
+   [
+    "Turi",
+    "Sho'r oqmas ko'l"
+   ],
+   [
+    "Maydoni",
+    "~3 136 km²"
+   ],
+   [
+    "Suv manbai",
+    "Qoldiq havza (G'arbiy va Sharqiy Orol)"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy havza"
+   ]
+  ],
+  "descUz": "Ilgari dunyodagi to'rtinchi eng yirik ko'l bo'lgan; hozirda Ustyurt chinki bo'ylab cho'zilgan G'arbiy chuqur havza saqlanib qolgan.",
+  "url": "https://uz.wikipedia.org/wiki/Orol_dengizi",
+  "aliases": [
+   "orol",
+   "orol dengizi",
+   "aral",
+   "aral sea",
+   "аральское море",
+   "орол денгизи",
+   "garbiy orol",
+   "sharqiy orol"
+  ]
+ },
+ {
+  "id": "lake-aydarkol",
+  "nameUz": "Aydarko'l",
+  "shortUz": "Aydarko'l",
+  "kind": "point",
+  "coords": [
+   40.9167,
+   66.85
+  ],
+  "provinceId": "jizzakh",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Oqmas sho'rroq ko'l"
+   ],
+   [
+    "Hudud",
+    "Jizzax va Navoiy viloyatlari"
+   ],
+   [
+    "Maydoni",
+    "~2 578 km²"
+   ],
+   [
+    "Suv manbai",
+    "Sirdaryo / Chordara tashlamalari"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "1969-yil shakllangan"
+   ]
+  ],
+  "descUz": "Aydar-Arnasoy ko'llar tizimining eng yirik havzasi; Qizilqum cho'lining sharqiy chekkasida joylashgan va Ramsar ro'yxatiga kiritilgan.",
+  "url": "https://uz.wikipedia.org/wiki/Aydarko%CA%BBl",
+  "aliases": [
+   "aydarkol",
+   "aydar",
+   "aydarko'l",
+   "aydarkul",
+   "айдаркуль",
+   "айдаркўл"
+  ]
+ },
+ {
+  "id": "lake-sariqamish",
+  "nameUz": "Sariqamish ko'li",
+  "shortUz": "Sariqamish",
+  "kind": "point",
+  "coords": [
+   41.95,
+   57.42
+  ],
+  "provinceId": null,
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Sho'r oqmas ko'l"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston / Turkmaniston chegarasi"
+   ],
+   [
+    "Maydoni",
+    "~976 km² (UZ qismi)"
+   ],
+   [
+    "Suv manbai",
+    "Daryoliq va Ozyorniy kollektorlari"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "1960-yillar"
+   ]
+  ],
+  "descUz": "Sariqamish botig'ida kollektor-drenaj suvlari to'planishi natijasida hosil bo'lgan yirik cho'l ko'li; shimoliy qismi O'zbekistonga qarashli.",
+  "url": "https://uz.wikipedia.org/wiki/Sariqamish_ko%CA%BBli",
+  "aliases": [
+   "sariqamish",
+   "sarykamysh",
+   "сарыкамыш",
+   "сарыкамышское озеро",
+   "сариқамиш"
+  ]
+ },
+ {
+  "id": "lake-tuzkon",
+  "nameUz": "Tuzkon ko'li",
+  "shortUz": "Tuzkon",
+  "kind": "point",
+  "coords": [
+   40.59,
+   67.35
+  ],
+  "provinceId": "jizzakh",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Sho'r ko'l"
+   ],
+   [
+    "Hudud",
+    "Jizzax viloyati"
+   ],
+   [
+    "Turi",
+    "Aydar-Arnasoy tizimi"
+   ],
+   [
+    "Maydoni",
+    "~640 km²"
+   ],
+   [
+    "Suv manbai",
+    "Qili (Sangzor) / Aydarko'l tizimi"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy-antropogen"
+   ]
+  ],
+  "descUz": "Aydar-Arnasoy ko'llar tizimining janubi-sharqiy qismi; baliqchilik va ko'chmanchi qushlar qishlashi uchun katta ahamiyatga ega.",
+  "url": "https://uz.wikipedia.org/wiki/Tuzkon",
+  "aliases": [
+   "tuzkon",
+   "tuzkan",
+   "тузкан",
+   "тузкон"
+  ]
+ },
+ {
+  "id": "lake-sudochye",
+  "nameUz": "Sudochye ko'li",
+  "shortUz": "Sudochye",
+  "kind": "point",
+  "coords": [
+   43.52,
+   58.47
+  ],
+  "provinceId": "karakalpakstan",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Ko'llar tizimi (Ramsar)"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston (Mo'ynoq tumani)"
+   ],
+   [
+    "Turi",
+    "Ramsar suvli-botqoq hududi"
+   ],
+   [
+    "Maydoni",
+    "~553 km²"
+   ],
+   [
+    "Suv manbai",
+    "Amudaryo deltasi / Ustyurt etagi"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy ko'l"
+   ]
+  ],
+  "descUz": "Ustyurt chinki etagida joylashgan noyob ornitologik ko'l; pushti flamingolar va ko'plab noyob qushlarning in qurish maskani.",
+  "url": "https://uz.wikipedia.org/wiki/Sudochye_ko%CA%BBli",
+  "aliases": [
+   "sudochye",
+   "sudoche",
+   "судочье",
+   "судоче"
+  ]
+ },
+ {
+  "id": "lake-jiltirbas",
+  "nameUz": "Jiltirbas (Jaltirbas) ko'li",
+  "shortUz": "Jiltirbas",
+  "kind": "point",
+  "coords": [
+   43.53,
+   59.81
+  ],
+  "provinceId": "karakalpakstan",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Delta ko'li"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston Respublikasi"
+   ],
+   [
+    "Maydoni",
+    "~300 km²"
+   ],
+   [
+    "Suv manbai",
+    "Amudaryo deltasi"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy havza"
+   ]
+  ],
+  "descUz": "Amudaryo deltasining sharqiy qismida, ilgari Orol dengizining qo'ltig'i bo'lgan hududda shakllangan yirik baliqchilik va ornitologik ko'l.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_ko%CA%BBllari",
+  "aliases": [
+   "jiltirbas",
+   "jaltirbas",
+   "zhaltyrbas",
+   "жалтырбас",
+   "жилтирбас"
+  ]
+ },
+ {
+  "id": "lake-arnasoy",
+  "nameUz": "Arnasoy ko'llari",
+  "shortUz": "Arnasoy",
+  "kind": "point",
+  "coords": [
+   40.96,
+   67.87
+  ],
+  "provinceId": "jizzakh",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Ko'llar tizimi"
+   ],
+   [
+    "Hudud",
+    "Jizzax viloyati"
+   ],
+   [
+    "Turi",
+    "Sharqiy Arnasoy tizimi"
+   ],
+   [
+    "Maydoni",
+    "~230 km²"
+   ],
+   [
+    "Suv manbai",
+    "Sirdaryo / Chordara suv ombori"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "1969-yil"
+   ]
+  ],
+  "descUz": "Aydar-Arnasoy tizimining sharqiy qismi; chuchukroq suvi va boy baliq zaxiralari bilan ajralib turadi.",
+  "url": "https://uz.wikipedia.org/wiki/Arnasoy_ko%CA%BBllari",
+  "aliases": [
+   "arnasoy",
+   "arnasay",
+   "арнасай",
+   "арнасой"
+  ]
+ },
+ {
+  "id": "lake-dengizkol",
+  "nameUz": "Dengizko'l",
+  "shortUz": "Dengizko'l",
+  "kind": "point",
+  "coords": [
+   39.13,
+   64.18
+  ],
+  "provinceId": "bukhara",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Sho'r ko'l (Ramsar)"
+   ],
+   [
+    "Hudud",
+    "Buxoro viloyati (Olot tumani)"
+   ],
+   [
+    "Turi",
+    "Ramsar suvli-botqoq hududi"
+   ],
+   [
+    "Maydoni",
+    "~224 km²"
+   ],
+   [
+    "Suv manbai",
+    "Zarafshon / Olot kollektorlari"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy botiq"
+   ]
+  ],
+  "descUz": "O'zbekistondan Ramsar konvensiyasiga birinchi bo'lib (2002-yil) kiritilgan, ko'chmanchi suv qushlari uchun o'ta muhim cho'l ko'li.",
+  "url": "https://uz.wikipedia.org/wiki/Dengizko%CA%BBl",
+  "aliases": [
+   "dengizkol",
+   "dengizko'l",
+   "dengizkul",
+   "денгизкуль",
+   "денгизкўл"
+  ]
+ },
+ {
+  "id": "lake-oyoqogitma",
+  "nameUz": "Oyoqog'itma ko'li",
+  "shortUz": "Oyoqog'itma",
+  "kind": "point",
+  "coords": [
+   40.66,
+   64.48
+  ],
+  "provinceId": "bukhara",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Oqmas sho'r ko'l"
+   ],
+   [
+    "Hudud",
+    "Buxoro / Navoiy viloyatlari"
+   ],
+   [
+    "Turi",
+    "Sho'r cho'l ko'li"
+   ],
+   [
+    "Maydoni",
+    "~109,6 km²"
+   ],
+   [
+    "Suv manbai",
+    "Qizilqum botig'i drenaj suvlari"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy botiq"
+   ]
+  ],
+  "descUz": "Qizilqum cho'lining janubiy chekkasidagi Oyoqog'itma botig'ida joylashgan, chiroyli manzarali yirik cho'l ko'li.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_ko%CA%BBllari",
+  "aliases": [
+   "oyoqogitma",
+   "oyoqog'itma",
+   "ayakagitma",
+   "ayak agitma",
+   "аякагытма",
+   "оёқоғитма"
+  ]
+ },
+ {
+  "id": "lake-zikri_xadicha_devxona",
+  "nameUz": "Zikri, Xadicha va Devxona koʻllar tizmasi",
+  "shortUz": "Zikri–Xadicha–Devxona",
+  "kind": "point",
+  "coords": [
+   39.26,
+   64.78
+  ],
+  "provinceId": "bukhara",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Ko'llar tizmasi"
+   ],
+   [
+    "Hudud",
+    "Buxoro viloyati (Qorovulbozor)"
+   ],
+   [
+    "Turi",
+    "Cho'l ko'llari tizmasi"
+   ],
+   [
+    "Maydoni",
+    "~45 km²"
+   ],
+   [
+    "Suv manbai",
+    "Qashqadaryo / Amu-Buxoro tizimi"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy-kollektor"
+   ]
+  ],
+  "descUz": "Buxoro viloyatining janubi-sharqidagi o'zaro bog'langan Zikri, Xadicha va Devxona ko'llari tizmasi; baliqchilik va suv qushlari makoni.",
+  "url": "https://uz.wikipedia.org/wiki/Zikri_ko%CA%BBli",
+  "aliases": [
+   "zikri",
+   "xadicha",
+   "hadicha",
+   "devxona",
+   "deyxona",
+   "deuxana",
+   "деухана",
+   "зикри",
+   "хадича",
+   "девхона",
+   "zikri xadicha devxona"
+  ]
+ },
+ {
+  "id": "lake-axchakol",
+  "nameUz": "Axchako'l",
+  "shortUz": "Axchako'l",
+  "kind": "point",
+  "coords": [
+   41.86,
+   60.86
+  ],
+  "provinceId": "karakalpakstan",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Cho'l ko'li"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston (Ellikqal'a tumani)"
+   ],
+   [
+    "Turi",
+    "Qizilqum chekkasi ko'li"
+   ],
+   [
+    "Maydoni",
+    "~11,5 km²"
+   ],
+   [
+    "Suv manbai",
+    "Kollektor-drenaj suvlari"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy botiq"
+   ]
+  ],
+  "descUz": "Ellikqal'a tumanida joylashgan, o'zining sayyohlik dam olish maskanlari va baliqchiligi bilan tanilgan go'zal cho'l ko'li.",
+  "url": "https://uz.wikipedia.org/wiki/Axchako%CA%BBl",
+  "aliases": [
+   "axchakol",
+   "axchako'l",
+   "akchakul",
+   "акчакуль",
+   "ахчакўл"
+  ]
+ },
+ {
+  "id": "lake-ayozkol",
+  "nameUz": "Ayozko'l",
+  "shortUz": "Ayozko'l",
+  "kind": "point",
+  "coords": [
+   42.0667,
+   60.9833
+  ],
+  "provinceId": "karakalpakstan",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Sho'r ko'l"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston (Ellikqal'a tumani)"
+   ],
+   [
+    "Turi",
+    "Sho'r cho'l ko'li"
+   ],
+   [
+    "Maydoni",
+    "~20 km²"
+   ],
+   [
+    "Suv manbai",
+    "Qizilqum botig'i"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy ko'l"
+   ]
+  ],
+  "descUz": "Qadimiy Ayozqal'a yodgorligidan shimolda joylashgan, o'tovli sayyohlik lagerlari bilan mashhur ko'l.",
+  "url": "https://uz.wikipedia.org/wiki/Ayozko%CA%BBl",
+  "aliases": [
+   "ayozkol",
+   "ayozko'l",
+   "ayazkul",
+   "аязкуль",
+   "аязколь",
+   "аёзкўл"
+  ]
+ },
+ {
+  "id": "lake-ulugshorkol",
+  "nameUz": "Ulug'sho'rko'l",
+  "shortUz": "Ulug'sho'rko'l",
+  "kind": "point",
+  "coords": [
+   41.2453,
+   60.5058
+  ],
+  "provinceId": "khorezm",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Sho'r ko'l"
+   ],
+   [
+    "Hudud",
+    "Xorazm viloyati (Yangiariq tumani)"
+   ],
+   [
+    "Maydoni",
+    "14,8 km²"
+   ],
+   [
+    "Suv manbai",
+    "Ozyorniy (Drujba) kollektori"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy havza"
+   ]
+  ],
+  "descUz": "Xiva shahridan 14 km janubi-sharqda, Yangiariq tumani janubida Turkmaniston chegarasiga tutash joylashgan yirik sho'r ko'l.",
+  "url": "https://uz.wikipedia.org/wiki/Ulug%CA%BBsho%CA%BBrko%CA%BBl",
+  "aliases": [
+   "ulugshorkol",
+   "ulug'sho'rko'l",
+   "ullishorkol",
+   "ulugshurkul",
+   "улугшуркуль",
+   "улугшоркуль",
+   "улуғшўркўл"
+  ]
+ },
+ {
+  "id": "lake-nefrit_urungach",
+  "nameUz": "Nefrit (Urungach) ko'llari",
+  "shortUz": "Urungach (Nefrit)",
+  "kind": "point",
+  "coords": [
+   41.9233,
+   70.3085
+  ],
+  "provinceId": "tashkent",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Tog' ko'llari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Bo'stonliq)"
+   ],
+   [
+    "Turi",
+    "To'g'onli tog' ko'llari"
+   ],
+   [
+    "Maydoni",
+    "Yuqori va Quyi ko'l"
+   ],
+   [
+    "Suv manbai",
+    "Urungachsoy (Piskom havzasi)"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy tog' ko'li"
+   ]
+  ],
+  "descUz": "Ugom-Chotqol bog'ida 1227 m balandlikda joylashgan, suvi zumrad-nefrit tusda tovlanuvchi O'zbekistonning eng go'zal tog' ko'llari.",
+  "url": "https://uz.wikipedia.org/wiki/Nefrit_ko%CA%BBllari",
+  "aliases": [
+   "urungach",
+   "nefrit",
+   "nefrit kollari",
+   "урунгач",
+   "нефритовые озера",
+   "урунгач кўли"
+  ]
+ },
+ {
+  "id": "lake-arashan",
+  "nameUz": "Arashan ko'llari",
+  "shortUz": "Arashan",
+  "kind": "point",
+  "coords": [
+   41.3605,
+   70.5218
+  ],
+  "provinceId": "namangan",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Baland tog' ko'llari"
+   ],
+   [
+    "Hudud",
+    "Namangan viloyati (Pop tumani)"
+   ],
+   [
+    "Turi",
+    "Muzlik-morenali ko'llar"
+   ],
+   [
+    "Maydoni",
+    "4 ta tog' ko'li (2774 m)"
+   ],
+   [
+    "Suv manbai",
+    "Arashansoy (Ohangaron platosi)"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy tog' ko'llari"
+   ]
+  ],
+  "descUz": "Chotqol tizmasida 2770–3365 m balandlikda joylashgan, issiq radon bulog'i bilan mashhur baland tog' ko'llari majmuasi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%90%D1%80%D0%B0%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B5_%D0%BE%D0%B7%D1%91%D1%80%D0%B0",
+  "aliases": [
+   "arashan",
+   "arashon",
+   "арашан",
+   "арашанские озера",
+   "арашан кўллари"
+  ]
+ },
+ {
+  "id": "lake-borsakelmas",
+  "nameUz": "Borsakelmas ko'li",
+  "shortUz": "Borsakelmas",
+  "kind": "point",
+  "coords": [
+   43.25,
+   57.6667
+  ],
+  "provinceId": "karakalpakstan",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Sho'r ko'l / Sho'rxok"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston (Qo'ng'irot, Ustyurt platosi)"
+   ],
+   [
+    "Turi",
+    "Sho'r ko'l — tuz koni"
+   ],
+   [
+    "Maydoni",
+    "~1 000 km² (botiq)"
+   ],
+   [
+    "Suv manbai",
+    "Oqmas sho'rxok botiq"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy havza"
+   ]
+  ],
+  "descUz": "Ustyurt platosidagi ulkan tuzli botiq; osh tuzi va sanoat mineral xomashyosining eng yirik zaxiralaridan biriga ega.",
+  "url": "https://uz.wikipedia.org/wiki/Borsakelmas_ko%CA%BBli",
+  "aliases": [
+   "borsakelmas",
+   "barsakelmes",
+   "барсакельмес",
+   "борсакелмас"
+  ]
+ },
+ {
+  "id": "lake-sardoba_lake",
+  "nameUz": "Sardoba ko'li",
+  "shortUz": "Sardoba ko'li",
+  "kind": "point",
+  "coords": [
+   41.0033,
+   62.0161
+  ],
+  "provinceId": "khorezm",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Daryo bo'yi ko'li"
+   ],
+   [
+    "Hudud",
+    "Xorazm viloyati (Hazorasp tumani)"
+   ],
+   [
+    "Turi",
+    "Tabiiy ko'l"
+   ],
+   [
+    "Maydoni",
+    "1,36 km²"
+   ],
+   [
+    "Suv manbai",
+    "Amudaryo o'ng qirg'og'i"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy havza"
+   ]
+  ],
+  "descUz": "Amudaryoning o'ng qirg'og'ida, Turkmaniston chegarasiga yaqin Xorazm viloyatining janubi-sharqiy qismida (Hazorasp tumani) joylashgan ko'l.",
+  "url": "https://uz.wikipedia.org/wiki/Sardoba_ko%CA%BBli",
+  "aliases": [
+   "sardoba",
+   "sardoba koli",
+   "сардоба"
+  ]
+ },
+ {
+  "id": "lake-shovurkol",
+  "nameUz": "Shovurko'l (Shabirko'l)",
+  "shortUz": "Shovurko'l",
+  "kind": "point",
+  "coords": [
+   42.2536,
+   71.1294
+  ],
+  "provinceId": "tashkent",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Baland tog' ko'li"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Piskom tizmasi)"
+   ],
+   [
+    "Turi",
+    "Morenali tog' ko'li"
+   ],
+   [
+    "Maydoni",
+    "~0,5 km² (2800 m+)"
+   ],
+   [
+    "Suv manbai",
+    "Oygaing / Piskom havzasi"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy tog' ko'li"
+   ]
+  ],
+  "descUz": "O'zbekistonning eng shimoliy-sharqiy baland tog' hududida, Piskom tizmasi muzliklaridan to'yinuvchi tiniq tog' ko'li.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A8%D0%B0%D0%B1%D1%8B%D1%80%D0%BA%D1%83%D0%BB%D1%8C",
+  "aliases": [
+   "shovurkol",
+   "shovurko'l",
+   "shabirkol",
+   "shabirko'l",
+   "shabyrkul",
+   "шабыркуль",
+   "шовуркўл"
+  ]
+ },
+ {
+  "id": "lake-bodoq_koli",
+  "nameUz": "Badak (Bodoq) ko'li",
+  "shortUz": "Badak ko'li",
+  "kind": "point",
+  "coords": [
+   41.8564,
+   70.4285
+  ],
+  "provinceId": "tashkent",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Tog' ko'li"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Bo'stonliq)"
+   ],
+   [
+    "Turi",
+    "To'g'onli tog' ko'li"
+   ],
+   [
+    "Maydoni",
+    "~0,15 km² (1700 m)"
+   ],
+   [
+    "Suv manbai",
+    "Badaksoy (Piskom havzasi)"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy tog' ko'li"
+   ]
+  ],
+  "descUz": "Piskom vodiysidagi eng maftunkor tog' ko'llaridan biri; kunning vaqtiga qarab moviy va firuza tuslarda tovlanadi.",
+  "url": "https://yandex.uz/maps/105813/tashkent-province/geo/bodoq_ko_li/1998506201/?ll=70.426342%2C41.857905&z=16",
+  "aliases": [
+   "badak",
+   "bodoq",
+   "bodok",
+   "bodoq koli",
+   "badak koli",
+   "бадак",
+   "бодоқ"
+  ]
+ },
+ {
+  "id": "lake-ixnachkol",
+  "nameUz": "Ixnachko'l",
+  "shortUz": "Ixnachko'l",
+  "kind": "point",
+  "coords": [
+   41.902,
+   70.5595
+  ],
+  "provinceId": "tashkent",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Baland tog' ko'llari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Bo'stonliq)"
+   ],
+   [
+    "Turi",
+    "Muzlik-to'g'onli tog' ko'llari"
+   ],
+   [
+    "Maydoni",
+    "Katta va Kichik Ixnach"
+   ],
+   [
+    "Suv manbai",
+    "Ixnachsoy (Piskom tizmasi)"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy tog' ko'li"
+   ]
+  ],
+  "descUz": "Piskom tizmasining baland qoyali darasida 2467–2560 m balandlikda joylashgan, kristalldek tiniq suvli tog' ko'llari.",
+  "url": "https://yandex.uz/maps/105813/tashkent-province/geo/ixnachko_l_ko_li/3163150207/?ll=70.686531%2C41.829404&z=10.4",
+  "aliases": [
+   "ixnach",
+   "ixnachkol",
+   "ixnachko'l",
+   "ixnach koli",
+   "ихнач",
+   "ихначкуль",
+   "ихначкўл"
+  ]
+ },
+ {
+  "id": "lake-shorkol_lake",
+  "nameUz": "Sho'r ko'l",
+  "shortUz": "Sho'r ko'l",
+  "kind": "point",
+  "coords": [
+   39.7256,
+   63.5721
+  ],
+  "provinceId": "bukhara",
+  "group": null,
+  "info": [
+   [
+    "Turi",
+    "Sho'r cho'l ko'li"
+   ],
+   [
+    "Hudud",
+    "Buxoro viloyati"
+   ],
+   [
+    "Maydoni",
+    "~25 km²"
+   ],
+   [
+    "Suv manbai",
+    "Buxoro vohasi g'arbiy kollektorlari"
+   ],
+   [
+    "Paydo bo‘lishi",
+    "Tabiiy-kollektor"
+   ]
+  ],
+  "descUz": "Buxoro viloyatining g'arbiy chekkasida, Qizilqum va Qoraqum tutashgan hududda joylashgan sho'r cho'l ko'li.",
+  "url": "https://yandex.uz/maps/?ll=63.627599%2C39.705086&mode=whatshere&whatshere%5Bpoint%5D=63.572146%2C39.725560&whatshere%5Bzoom%5D=12.5&z=12.5",
+  "aliases": [
+   "shor kol",
+   "sho'r ko'l",
+   "shorkol",
+   "sho'rko'l",
+   "shurkul",
+   "шуркуль",
+   "шўр кўл"
+  ]
+ }
 ]

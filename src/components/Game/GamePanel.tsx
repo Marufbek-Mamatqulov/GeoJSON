@@ -1,46 +1,15 @@
 import {
-  Map, MapPin, Landmark, Building2,
-  Mountain, Waves, Clock, Star, Droplets, Trees,
-  CheckCircle2, XCircle, X, Timer, Zap, Droplet, SkipForward,
+  MapPin, CheckCircle2, XCircle, X, Timer, SkipForward, Swords, Layers,
 } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
 import { useGameStore } from '../../store/gameStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { GameTimer } from './GameTimer';
+import { MODES } from '../../config/modes';
+import { formatClock } from '../../utils/gameLogic';
 import { t } from '../../i18n';
-import type { Province, GameMode } from '../../types';
+import type { Province } from '../../types';
 
 interface Props { provinces: Province[] }
-
-const MODE_ICONS: Record<GameMode, LucideIcon> = {
-  provinces:   Map,
-  districts:   MapPin,
-  capitals:    Landmark,
-  cities:      Building2,
-  mountains:   Mountain,
-  rivers:      Waves,
-  historical:  Clock,
-  attractions: Star,
-  reservoirs:  Droplets,
-  forests:     Trees,
-  powerplants: Zap,
-  lakes:       Droplet,
-};
-
-const PROMPT_KEYS: Record<GameMode, Parameters<typeof t>[1]> = {
-  provinces:   'findProvince',
-  districts:   'findDistrict',
-  capitals:    'findCapital',
-  cities:      'findCity',
-  mountains:   'findMountain',
-  rivers:      'findRiver',
-  historical:  'findHistorical',
-  attractions: 'findAttraction',
-  reservoirs:  'findReservoir',
-  forests:     'findForest',
-  powerplants: 'findPowerplant',
-  lakes:       'findLake',
-};
 
 function LivesIndicator() {
   return (
@@ -62,7 +31,8 @@ export function GamePanel({ provinces }: Props) {
 
   const canSkip = !feedback && !skippedIds.has(q.id) && currentIndex < questions.length - 1;
 
-  const ModeIcon  = MODE_ICONS[mode];
+  const ModeIcon  = MODES[mode].Icon;
+  const { challenge } = useGameStore.getState();
   const totalQ    = questions.length;
   const answered  = answers.length;
   const correct   = answers.filter(a => a.correct).length;
@@ -72,7 +42,7 @@ export function GamePanel({ provinces }: Props) {
   const provinceName = q.provinceId ? (provMap[q.provinceId]?.[nk] ?? q.provinceId) : null;
   const targetName   = q[`targetName${language.charAt(0).toUpperCase() + language.slice(1)}` as 'targetNameUz'];
 
-  const promptKey = PROMPT_KEYS[mode] ?? 'findProvince';
+  const promptKey = MODES[mode].promptKey;
 
   const lastAnswer = answers[answers.length - 1];
 
@@ -126,13 +96,22 @@ export function GamePanel({ provinces }: Props) {
             />
           </div>
           <div className="flex justify-between text-[10px] text-slate-600 font-medium">
-            <span className="text-emerald-600">{correct} to'g'ri</span>
-            <span className="text-rose-700">{wrong} xato</span>
+            <span className="text-emerald-600">{correct} {t(language, 'correctShort')}</span>
+            <span className="text-rose-700">{wrong} {t(language, 'wrongShort')}</span>
           </div>
         </div>
 
         {/* Timer */}
         <GameTimer elapsedSeconds={elapsedSeconds} />
+
+        {challenge && (
+          <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300">
+            <Swords size={14} strokeWidth={2.2} className="shrink-0" />
+            <p className="text-[11px] font-bold leading-tight">
+              {t(language, 'challengeTarget')}: {challenge.score} · {formatClock(challenge.time)}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Question / Feedback */}
@@ -147,7 +126,21 @@ export function GamePanel({ provinces }: Props) {
             <div className="relative rounded-2xl overflow-hidden border border-indigo-500/20 bg-gradient-to-br from-indigo-500/10 to-violet-500/5">
               <div className="absolute inset-0 shimmer pointer-events-none" />
               <div className="relative p-4">
-                <p className="font-black text-xl text-white leading-tight">{targetName}</p>
+                {q.imageUrl ? (
+                  <img
+                    src={q.imageUrl}
+                    alt="?"
+                    className="w-full max-h-32 object-contain rounded-lg border border-white/10 bg-slate-900/40"
+                  />
+                ) : (
+                  <p className="font-black text-xl text-white leading-tight">{targetName}</p>
+                )}
+                {q.subtitle && (
+                  <p className="text-xs text-indigo-300/60 mt-1.5 flex items-center gap-1">
+                    <Layers size={11} strokeWidth={2} />
+                    <span>{q.subtitle}</span>
+                  </p>
+                )}
                 {provinceName && mode === 'districts' && (
                   <p className="text-xs text-indigo-300/60 mt-1.5 flex items-center gap-1">
                     <MapPin size={11} strokeWidth={2} />
@@ -192,7 +185,7 @@ export function GamePanel({ provinces }: Props) {
             {feedback === 'correct' && lastAnswer && (
               <div className="flex items-center gap-2">
                 <span className="text-xs bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 px-2.5 py-1 rounded-full font-bold">
-                  +{lastAnswer.pointsEarned} pts
+                  {t(language, 'attemptNo').replace('{n}', String(lastAnswer.attempts ?? 1))}
                 </span>
                 {lastAnswer.distanceKm !== undefined && (
                   <span className="text-xs text-emerald-400/60">

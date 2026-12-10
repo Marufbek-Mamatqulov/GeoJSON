@@ -1,0 +1,1038 @@
+[
+ {
+  "id": "pa-hisor_reserve",
+  "nameUz": "Hisor davlat qo'riqxonasi",
+  "shortUz": "Hisor qo'riqxonasi",
+  "kind": "point",
+  "coords": [
+   38.9167,
+   67.3833
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Davlat qo'riqxonalari",
+  "info": [
+   [
+    "Turi",
+    "Davlat qo'riqxonasi"
+   ],
+   [
+    "Hudud",
+    "Qashqadaryo viloyati"
+   ],
+   [
+    "Maydoni",
+    "~80,9 ming ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Qor qoploni, Tyan-Shan ayig'i, archazorlar"
+   ],
+   [
+    "Tashkil etilgan",
+    "1983-yil"
+   ]
+  ],
+  "descUz": "O'zbekistondagi eng yirik davlat qo'riqxonasi; Hisor tog' tizmasining baland tog' ekotizimlari, muzliklari va Amir Temur g'orini o'z ichiga oladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D1%81%D1%81%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA",
+  "aliases": [
+   "hisor",
+   "gissar",
+   "hisor qoriqxonasi",
+   "гиссарский заповедник",
+   "ҳисор қўриқхонаси"
+  ]
+ },
+ {
+  "id": "pa-oqtog_tomdi_reserve",
+  "nameUz": "Oqtog'-Tomdi davlat qo'riqxonasi",
+  "shortUz": "Oqtog'-Tomdi qo'riqxonasi",
+  "kind": "point",
+  "coords": [
+   41.685,
+   64.565
+  ],
+  "provinceId": "navoi",
+  "group": "Davlat qo'riqxonalari",
+  "info": [
+   [
+    "Turi",
+    "Davlat qo'riqxonasi"
+   ],
+   [
+    "Hudud",
+    "Navoiy viloyati"
+   ],
+   [
+    "Maydoni",
+    "40,0 ming ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Qizilqum qo'yi, jayron, cho'l tog' florasi"
+   ],
+   [
+    "Tashkil etilgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Navoiy viloyatining Tomdi tumanida Qizilqum cho'lining qoldiq tog' ekotizimlari va noyob hayvonot dunyosini saqlash uchun tashkil etilgan.",
+  "url": "https://gov.uz/oz/eco/news/view/22757",
+  "aliases": [
+   "oqtog tomdi",
+   "oqtog'-tomdi",
+   "aktau tamdy",
+   "оқтоғ томди",
+   "актау тамды"
+  ]
+ },
+ {
+  "id": "pa-zomin_reserve",
+  "nameUz": "Zomin davlat qo'riqxonasi",
+  "shortUz": "Zomin qo'riqxonasi",
+  "kind": "point",
+  "coords": [
+   39.6333,
+   68.4833
+  ],
+  "provinceId": "jizzakh",
+  "group": "Davlat qo'riqxonalari",
+  "info": [
+   [
+    "Turi",
+    "Davlat qo'riqxonasi"
+   ],
+   [
+    "Hudud",
+    "Jizzax viloyati"
+   ],
+   [
+    "Maydoni",
+    "~26,9 ming ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Archa o'rmonlari, Tyan-Shan qo'ng'ir ayig'i"
+   ],
+   [
+    "Tashkil etilgan",
+    "1926-yil"
+   ]
+  ],
+  "descUz": "O'zbekistondagi eng qadimiy qo'riqxona; Turkiston tog' tizmasining noyob tog'-archa o'rmonlarini asl holida saqlab keladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B0%D0%BC%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA",
+  "aliases": [
+   "zomin qoriqxonasi",
+   "zaamin reserve",
+   "зааминский заповедник",
+   "зомин қўриқхонаси"
+  ]
+ },
+ {
+  "id": "pa-surxon_reserve",
+  "nameUz": "Surxon davlat qo'riqxonasi",
+  "shortUz": "Surxon qo'riqxonasi",
+  "kind": "point",
+  "coords": [
+   37.825,
+   66.6833
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Davlat qo'riqxonalari",
+  "info": [
+   [
+    "Turi",
+    "Davlat qo'riqxonasi"
+   ],
+   [
+    "Hudud",
+    "Surxondaryo viloyati"
+   ],
+   [
+    "Maydoni",
+    "~23,4 ming ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Morxo'r (burama shoxli echki), Buxoro tog' qo'yi"
+   ],
+   [
+    "Tashkil etilgan",
+    "1986-yil"
+   ]
+  ],
+  "descUz": "Ko'hitang tog' tizmasida joylashgan bo'lib, yo'qolib ketish arafasidagi morxo'r va Zarautsoy qoyatosh suratlarini muhofaza qiladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%80%D1%85%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA",
+  "aliases": [
+   "surxon",
+   "surxan",
+   "surkhan",
+   "сурханский заповедник",
+   "сурхон қўриқхонаси"
+  ]
+ },
+ {
+  "id": "pa-nurota_reserve",
+  "nameUz": "Nurota davlat qo'riqxonasi",
+  "shortUz": "Nurota qo'riqxonasi",
+  "kind": "point",
+  "coords": [
+   40.505,
+   66.735
+  ],
+  "provinceId": "jizzakh",
+  "group": "Davlat qo'riqxonalari",
+  "info": [
+   [
+    "Turi",
+    "Davlat qo'riqxonasi"
+   ],
+   [
+    "Hudud",
+    "Jizzax viloyati"
+   ],
+   [
+    "Maydoni",
+    "~17,7 ming ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Seversov qo'yi, yong'oqzorlar"
+   ],
+   [
+    "Tashkil etilgan",
+    "1975-yil"
+   ]
+  ],
+  "descUz": "Nurota tog' tizmasida noyob endemik Seversov arxari populyatsiyasi hamda qadimiy tog' yong'oqzorlarini muhofaza qilishga ixtisoslashgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9D%D1%83%D1%80%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA",
+  "aliases": [
+   "nurota",
+   "nurata",
+   "нуратинский заповедник",
+   "нурота қўриқхонаси"
+  ]
+ },
+ {
+  "id": "pa-qizilqum_reserve",
+  "nameUz": "Qizilqum davlat qo'riqxonasi",
+  "shortUz": "Qizilqum qo'riqxonasi",
+  "kind": "point",
+  "coords": [
+   40.625,
+   62.1833
+  ],
+  "provinceId": "khorezm",
+  "group": "Davlat qo'riqxonalari",
+  "info": [
+   [
+    "Turi",
+    "Davlat qo'riqxonasi"
+   ],
+   [
+    "Hudud",
+    "Buxoro va Xorazm viloyatlari"
+   ],
+   [
+    "Maydoni",
+    "~10,3 ming ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Buxoro bug'usi (xongul), to'qay va cho'l ekotizimi"
+   ],
+   [
+    "Tashkil etilgan",
+    "1971-yil"
+   ]
+  ],
+  "descUz": "Amudaryo bo'yidagi to'qay o'rmonlari va Qizilqum qumliklari tutashgan hududda noyob Buxoro bug'usini saqlab qolish uchun barpo etilgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9A%D1%8B%D0%B7%D1%8B%D0%BB%D0%BA%D1%83%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA",
+  "aliases": [
+   "qizilqum qoriqxonasi",
+   "kyzylkum reserve",
+   "кызылкумский заповедник",
+   "қизилқум қўриқхонаси"
+  ]
+ },
+ {
+  "id": "pa-chotqol_reserve",
+  "nameUz": "Chotqol davlat biosfera qo'riqxonasi",
+  "shortUz": "Chotqol qo'riqxonasi",
+  "kind": "point",
+  "coords": [
+   41.2167,
+   69.9833
+  ],
+  "provinceId": "tashkent",
+  "group": "Davlat qo'riqxonalari",
+  "info": [
+   [
+    "Turi",
+    "Davlat biosfera qo'riqxonasi"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati"
+   ],
+   [
+    "Maqomi",
+    "Biosfera qo'riqxonasi"
+   ],
+   [
+    "Maydoni",
+    "~35 ming ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Menzbir sug'uri, qor qoploni, G'arbiy Tyan-Shan"
+   ],
+   [
+    "Tashkil etilgan",
+    "1947-yil"
+   ]
+  ],
+  "descUz": "YUNESKO Butunjahon merosi va biosfera rezervatlari tarmog'iga kiritilgan; Bashqizilsoy va Maydontol uchastkalaridan iborat.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B0%D1%82%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D0%B8%D0%BE%D1%81%D1%84%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA",
+  "aliases": [
+   "chotqol",
+   "chatkal",
+   "chotqol qoriqxonasi",
+   "чатқол",
+   "чаткальский биосферный заповедник",
+   "чаткальский заповедник"
+  ]
+ },
+ {
+  "id": "pa-kitob_geology_reserve",
+  "nameUz": "Kitob geologiya davlat qo'riqxonasi",
+  "shortUz": "Kitob geologiya",
+  "kind": "point",
+  "coords": [
+   39.1867,
+   67.2783
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Davlat qo'riqxonalari",
+  "info": [
+   [
+    "Turi",
+    "Davlat geologik qo'riqxonasi"
+   ],
+   [
+    "Hudud",
+    "Qashqadaryo viloyati"
+   ],
+   [
+    "Maqomi",
+    "Geologik qo'riqxona"
+   ],
+   [
+    "Maydoni",
+    "3 938 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Devon davri stratigrafik kesimlari (Zinzilbon)"
+   ],
+   [
+    "Tashkil etilgan",
+    "1979-yil"
+   ]
+  ],
+  "descUz": "Xalqaro geologiya etaloni hisoblangan Zinzilbon kesimi joylashgan, qadimgi dengiz organizmlari qoldiqlari muhofaza qilinadigan noyob hudud.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D1%82%D0%B0%D0%B1%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA",
+  "aliases": [
+   "kitob",
+   "kitob geologiya",
+   "kitab",
+   "китабский геологический заповедник",
+   "китоб геология"
+  ]
+ },
+ {
+  "id": "pa-quyi_amudaryo_biosphere",
+  "nameUz": "Quyi Amudaryo davlat biosfera rezervati",
+  "shortUz": "Quyi Amudaryo rezervati",
+  "kind": "point",
+  "coords": [
+   41.9833,
+   60.4167
+  ],
+  "provinceId": "karakalpakstan",
+  "group": "Davlat biosfera rezervati",
+  "info": [
+   [
+    "Turi",
+    "Davlat biosfera rezervati"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston Respublikasi"
+   ],
+   [
+    "Maqomi",
+    "Biosfera rezervati"
+   ],
+   [
+    "Maydoni",
+    "68 718 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Buxoro bug'usi, to'qay o'rmonlari (Baday-To'qay)"
+   ],
+   [
+    "Tashkil etilgan",
+    "2011-yil"
+   ]
+  ],
+  "descUz": "YUNESKO Butunjahon biosfera rezervatlari tarmog'iga kiritilgan; Markaziy Osiyodagi eng yirik tabiiy to'qay ekotizimini muhofaza qiladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5-%D0%90%D0%BC%D1%83%D0%B4%D0%B0%D1%80%D1%8C%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D0%B8%D0%BE%D1%81%D1%84%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D1%80%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%B0%D1%82",
+  "aliases": [
+   "quyi amudaryo",
+   "baday toqay",
+   "lower amudarya",
+   "нижне амударьинский биосферный резерват",
+   "қуйи амударё"
+  ]
+ },
+ {
+  "id": "pa-janubiy_ustyurt_park",
+  "nameUz": "\"Janubiy Ustyurt\" milliy tabiat bog'i",
+  "shortUz": "Janubiy Ustyurt",
+  "kind": "point",
+  "coords": [
+   42.3833,
+   56.85
+  ],
+  "provinceId": "karakalpakstan",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston Respublikasi"
+   ],
+   [
+    "Maydoni",
+    "1 447 143 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Sayg'oq, kulan, Ustyurt chinklari va tekisliklari"
+   ],
+   [
+    "Tashkil etilgan",
+    "2020-yil"
+   ]
+  ],
+  "descUz": "O'zbekistondagi maydoni eng katta milliy tabiat bog'i; Qo'ng'irot tumanida, Ustyurt platosining noyob cho'l landshaftlarini qamrab oladi.",
+  "url": "https://gov.uz/oz/eco/news/view/22822",
+  "aliases": [
+   "janubiy ustyurt",
+   "ustyurt",
+   "south ustyurt",
+   "южный устюрт",
+   "жанубий устюрт"
+  ]
+ },
+ {
+  "id": "pa-markaziy_qizilqum_park",
+  "nameUz": "Markaziy Qizilqum milliy tabiat bog'i",
+  "shortUz": "Markaziy Qizilqum",
+  "kind": "point",
+  "coords": [
+   42.55,
+   63.65
+  ],
+  "provinceId": "navoi",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Navoiy viloyati"
+   ],
+   [
+    "Maydoni",
+    "1 200 000 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Jayron, yo'rg'a tuvaloq, qumli cho'l ekotizimi"
+   ],
+   [
+    "Tashkil etilgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Uchquduq tumani hududida joylashgan ulkan cho'l milliy bog'i; Qizilqum qum barxanlari va cho'l faunasini asrashga xizmat qiladi.",
+  "url": "https://gov.uz/oz/eco/news/view/22776",
+  "aliases": [
+   "markaziy qizilqum",
+   "central kyzylkum",
+   "центральные кызылкумы",
+   "марказий қизилқум"
+  ]
+ },
+ {
+  "id": "pa-orolqum_park",
+  "nameUz": "Orolqum milliy tabiat bog'i",
+  "shortUz": "Orolqum",
+  "kind": "point",
+  "coords": [
+   44.32,
+   59.58
+  ],
+  "provinceId": "karakalpakstan",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston Respublikasi"
+   ],
+   [
+    "Maydoni",
+    "1 000 000 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Saksovulzorlar, qurigan Orol tubi cho'li"
+   ],
+   [
+    "Tashkil etilgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Mo'ynoq tumanida, Orol dengizining qurigan tubida yaratilgan ulkan saksovul o'rmonzorlari va yangi shakllangan cho'l ekotizimini muhofaza qiladi.",
+  "url": "https://gov.uz/oz/eco/news/view/22825",
+  "aliases": [
+   "orolqum",
+   "aralkum",
+   "аралкум",
+   "оролқум"
+  ]
+ },
+ {
+  "id": "pa-ugom_chotqol_park",
+  "nameUz": "Ugom-Chotqol milliy tabiat bog'i",
+  "shortUz": "Ugom-Chotqol",
+  "kind": "point",
+  "coords": [
+   41.66,
+   70.11
+  ],
+  "provinceId": "tashkent",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati"
+   ],
+   [
+    "Maydoni",
+    "574 600 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "G'arbiy Tyan-Shan tog'lari, Chimyon, archazorlar"
+   ],
+   [
+    "Tashkil etilgan",
+    "1990-yil"
+   ]
+  ],
+  "descUz": "Bo'stonliq, Parkent va Ohangaron tumanlarining go'zal tog' hududlarini qamrab olgan, O'zbekistonning eng mashhur tog' ekoturizm markazi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A3%D0%B3%D0%B0%D0%BC-%D0%A7%D0%B0%D1%82%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA",
+  "aliases": [
+   "ugom chotqol",
+   "ugam chatkal",
+   "угам чаткальский национальный парк",
+   "угом чотқол"
+  ]
+ },
+ {
+  "id": "pa-piskom_park",
+  "nameUz": "Piskom milliy tabiat bog'i",
+  "shortUz": "Piskom",
+  "kind": "point",
+  "coords": [
+   41.94,
+   70.5
+  ],
+  "provinceId": "tashkent",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati"
+   ],
+   [
+    "Maydoni",
+    "156 700 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Piskom tog' o'rmonlari, 27 tur noyob hayvon"
+   ],
+   [
+    "Tashkil etilgan",
+    "2026-yil"
+   ]
+  ],
+  "descUz": "Bo'stonliq tumanidagi Burchmulla o'rmon xo'jaligi negizida Piskom tizmasining noyob tog' o'rmonlari va endemik o'simliklarini asrash uchun tashkil etilgan.",
+  "url": "https://www.gazeta.uz/oz/2026/03/30/tabiat/",
+  "aliases": [
+   "piskom",
+   "pskem",
+   "писком",
+   "пскем"
+  ]
+ },
+ {
+  "id": "pa-pop_park",
+  "nameUz": "Pop milliy tabiat bog'i",
+  "shortUz": "Pop",
+  "kind": "point",
+  "coords": [
+   41.15,
+   70.98
+  ],
+  "provinceId": "namangan",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Namangan viloyati"
+   ],
+   [
+    "Maydoni",
+    "125 300 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Qurama tog'lari, Mingbuloq va Pop adirliklari"
+   ],
+   [
+    "Tashkil etilgan",
+    "2022 / 2026-yil"
+   ]
+  ],
+  "descUz": "Namangan viloyatining Pop va Mingbuloq adirliklaridan Qurama tog'larigacha kengaytirilgan (125,3 ming ga) yirik tabiat bog'i.",
+  "url": "https://gov.uz/oz/eco/news/view/22773",
+  "aliases": [
+   "pop",
+   "pap",
+   "поп",
+   "папский национальный парк"
+  ]
+ },
+ {
+  "id": "pa-yuqori_topalang_park",
+  "nameUz": "Yuqori To'palang milliy tabiat bog'i",
+  "shortUz": "Yuqori To'palang",
+  "kind": "point",
+  "coords": [
+   38.705,
+   67.68
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Surxondaryo viloyati"
+   ],
+   [
+    "Maydoni",
+    "27 851 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Hisor tog' yonbag'irlari, 2000 yillik archalar"
+   ],
+   [
+    "Tashkil etilgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Hisor tizmasining janubi-g'arbiy yonbag'rida 930–3700 m balandlikda joylashgan, sharsharalar va qadimiy archazorlarga boy tog' bog'i.",
+  "url": "https://gov.uz/oz/eco/news/view/22819",
+  "aliases": [
+   "yuqori topalang",
+   "yuqori to'palang",
+   "yuqori topolang",
+   "верхний тупаланг",
+   "юқори тўпаланг"
+  ]
+ },
+ {
+  "id": "pa-zomin_park",
+  "nameUz": "Zomin milliy bog'i",
+  "shortUz": "Zomin milliy bog'i",
+  "kind": "point",
+  "coords": [
+   39.675,
+   68.565
+  ],
+  "provinceId": "jizzakh",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Jizzax viloyati"
+   ],
+   [
+    "Maydoni",
+    "23 429,2 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Turkiston tog' archazorlari, Suffa platosi"
+   ],
+   [
+    "Tashkil etilgan",
+    "1976-yil"
+   ]
+  ],
+  "descUz": "O'zbekistondagi birinchi milliy tabiat bog'i; dengiz sathidan 1000–4033 m balandlikda joylashgan musaffo havo va ekoturizm maskani.",
+  "url": "https://gov.uz/oz/eco/news/view/22809",
+  "aliases": [
+   "zomin milliy bogi",
+   "zomin milliy bog'i",
+   "zaamin national park",
+   "зааминский национальный парк",
+   "зомин миллий боғи"
+  ]
+ },
+ {
+  "id": "pa-fargona_park",
+  "nameUz": "Farg'ona milliy tabiat bog'i",
+  "shortUz": "Farg'ona",
+  "kind": "point",
+  "coords": [
+   40.16,
+   71.12
+  ],
+  "provinceId": null,
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Farg'ona viloyati"
+   ],
+   [
+    "Maydoni",
+    "22 900 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "O'zbekiston va So'x tumanlari noyob fauna va florasi"
+   ],
+   [
+    "Tashkil etilgan",
+    "2026-yil"
+   ]
+  ],
+  "descUz": "Farg'ona viloyatining O'zbekiston va So'x tumanlarida Qizil kitobga kirgan sudralib yuruvchilar, qushlar va Seversov qo'yi populyatsiyasini himoyalash uchun tashkil etilgan.",
+  "url": "https://www.gazeta.uz/oz/2026/03/30/tabiat/",
+  "aliases": [
+   "fargona",
+   "farg'ona",
+   "fergana",
+   "ферганский национальный парк",
+   "фарғона"
+  ]
+ },
+ {
+  "id": "pa-xorazm_park",
+  "nameUz": "Xorazm milliy tabiat bog'i",
+  "shortUz": "Xorazm",
+  "kind": "point",
+  "coords": [
+   41.45,
+   60.88
+  ],
+  "provinceId": "khorezm",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Xorazm viloyati"
+   ],
+   [
+    "Maydoni",
+    "21 687 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Amudaryo quyi oqimi to'qay va cho'l landshaftlari"
+   ],
+   [
+    "Tashkil etilgan",
+    "2019-yil"
+   ]
+  ],
+  "descUz": "Xorazm vohasi bo'ylab Amudaryoning quyi qismidagi to'qayzorlar, ko'llar va cho'l hayvonot olamini muhofaza qilishga mo'ljallangan.",
+  "url": "https://uz.wikipedia.org/wiki/Xorazm_milliy_tabiat_bog%CA%BBi",
+  "aliases": [
+   "xorazm",
+   "khorezm",
+   "хорезмский национальный парк",
+   "хоразм"
+  ]
+ },
+ {
+  "id": "pa-bobotog_park",
+  "nameUz": "Bobotog' milliy tabiat bog'i",
+  "shortUz": "Bobotog'",
+  "kind": "point",
+  "coords": [
+   37.98,
+   68.18
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Surxondaryo viloyati"
+   ],
+   [
+    "Maydoni",
+    "12 064 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Pista o'rmonlari, Buxoro tog' qo'yi"
+   ],
+   [
+    "Tashkil etilgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Surxondaryoning sharqidagi Bobotog' tizmasida joylashgan; Markaziy Osiyodagi eng yirik tabiiy pista o'rmonlarini muhofaza qiladi.",
+  "url": "https://gov.uz/oz/eco/news/view/22817",
+  "aliases": [
+   "bobotog",
+   "bobotog'",
+   "babatag",
+   "бабатаг",
+   "боботоғ"
+  ]
+ },
+ {
+  "id": "pa-ovjazsoy_park",
+  "nameUz": "Ovjazsoy – Moviy tog'lar milliy tabiat bog'i",
+  "shortUz": "Ovjazsoy – Moviy tog'lar",
+  "kind": "point",
+  "coords": [
+   41.095,
+   70.06
+  ],
+  "provinceId": "tashkent",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati"
+   ],
+   [
+    "Maydoni",
+    "9 200 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Qurama tog'lari, Ovjazsoy tabiiy o'rmonlari"
+   ],
+   [
+    "Tashkil etilgan",
+    "2026-yil"
+   ]
+  ],
+  "descUz": "Ohangaron tumanidagi Ovjazsoy uchastkasida Qurama tizmasining noyob tog' ekotizimlari va Qizil kitob o'simliklarini muhofaza etish uchun tashkil etilgan.",
+  "url": "https://www.gazeta.uz/oz/2026/03/30/tabiat/",
+  "aliases": [
+   "ovjazsoy",
+   "moviy toglar",
+   "ovjazsoy moviy toglar",
+   "овжазсой",
+   "овязсай",
+   "голубые горы"
+  ]
+ },
+ {
+  "id": "pa-orolboyi_park",
+  "nameUz": "Orolbo'yi milliy tabiat bog'i",
+  "shortUz": "Orolbo'yi",
+  "kind": "point",
+  "coords": [
+   43.13,
+   59.35
+  ],
+  "provinceId": "karakalpakstan",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston Respublikasi"
+   ],
+   [
+    "Maydoni",
+    "3 166 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Bo'zatov tumani suvli-botqoq va qushlar hududi"
+   ],
+   [
+    "Tashkil etilgan",
+    "2019-yil"
+   ]
+  ],
+  "descUz": "Qoraqalpog'istonning Bo'zatov tumanida Dovutko'l yaqinida joylashgan, suvda suzuvchi ko'chmanchi qushlar va to'qaylarni saqlovchi bog'.",
+  "url": "https://gov.uz/oz/eco/news/view/22826",
+  "aliases": [
+   "orolboyi",
+   "orolbo'yi",
+   "priaralye",
+   "приаралье",
+   "оролбўйи"
+  ]
+ },
+ {
+  "id": "pa-zarafshon_park",
+  "nameUz": "Zarafshon milliy tabiat bog'i",
+  "shortUz": "Zarafshon",
+  "kind": "point",
+  "coords": [
+   39.65,
+   67.19
+  ],
+  "provinceId": "samarkand",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Samarqand viloyati"
+   ],
+   [
+    "Maydoni",
+    "2 426 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Zarafshon qirg'ovuli, Buxoro bug'usi, to'qayzor"
+   ],
+   [
+    "Tashkil etilgan",
+    "1975-yil"
+   ]
+  ],
+  "descUz": "Jomboy va Bulung'ur tumanlarida Zarafshon daryosi o'ng qirg'og'i bo'ylab cho'zilgan noyob to'qay o'rmoni va Zarafshon qirg'ovuli maskani.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D1%80%D0%B0%D1%84%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA",
+  "aliases": [
+   "zarafshon",
+   "zeravshan",
+   "зарафшанский природный парк",
+   "зарафшон"
+  ]
+ },
+ {
+  "id": "pa-omonqoton_park",
+  "nameUz": "Omonqo'ton milliy tabiat bog'i",
+  "shortUz": "Omonqo'ton",
+  "kind": "point",
+  "coords": [
+   39.3183,
+   66.935
+  ],
+  "provinceId": "samarkand",
+  "group": "Milliy tabiat bog'lari",
+  "info": [
+   [
+    "Turi",
+    "Milliy tabiat bog'i"
+   ],
+   [
+    "Hudud",
+    "Samarqand viloyati"
+   ],
+   [
+    "Maydoni",
+    "1 500 ga"
+   ],
+   [
+    "Muhofaza obyektlari",
+    "Taxtaqoracha dovoni, noyob tog' o'rmonlari"
+   ],
+   [
+    "Tashkil etilgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Urgut tumanida, Zarafshon tizmasining Taxtaqoracha dovoni sharqida 1600–1800 m balandlikda joylashgan go'zal tog'-o'rmon milliy bog'i.",
+  "url": "https://gov.uz/oz/eco/news/view/24465",
+  "aliases": [
+   "omonqoton",
+   "omonqo'ton",
+   "amankutan",
+   "аманкутан",
+   "омонқўтон"
+  ]
+ }
+]

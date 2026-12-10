@@ -1,5 +1,7 @@
-import type { Province, District, City, Question, GameMode, GeoFeature } from '../types';
-import { isCityUnit } from './geo';
+import type {
+  Province, District, City, Question, GameMode, GeoFeature, MapFeature,
+  WorldCountry, AnswerResult, Language,
+} from '../types';
 
 // ── Distance ──────────────────────────────────────────────────────────────
 export function haversineKm(
@@ -16,12 +18,7 @@ export function haversineKm(
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-// ── Scoring ───────────────────────────────────────────────────────────────
-// No difficulty/time-limit axis anymore — play is untimed. Points instead
-// reward being fast (relative to how long the question has been on screen)
-// and getting it in as few attempts as possible, so the same formula works
-// as both the running score and the qualifying "final score" for both the
-// Seterra and WorldGeo strategies.
+// ── Per-answer points (shown as "+N" right after a correct answer) ────────
 const BASE_POINTS = 100;
 
 export function calcPolygonScore(
@@ -51,6 +48,65 @@ export function calcProximityScore(
   return Math.max(10, Math.round((BASE_POINTS + speedBonus - attemptPenalty) * factor));
 }
 
+// ── Final score ───────────────────────────────────────────────────────────
+// One number (0–1000) that takes EVERY parameter into account, as the client
+// asked: right/wrong answers, number of attempts (clicks) and time spent.
+//
+//   accuracy  = correct answers / all clicks         → 60 %
+//   attempts  = questions / all clicks (1 = all first try) → 25 %
+//   speed     = 1 at ≤ 4 s per question, 0 at ≥ 30 s  → 15 %
+//
+// Accuracy is the familiar Seterra percentage: every click is an answer, so
+// a question found on the 2nd try counts one wrong + one right answer.
+export const SCORE_MAX = 1000;
+const FAST_SEC = 4;
+const SLOW_SEC = 30;
+
+export interface ScoreBreakdown {
+  score: number;
+  correct: number;
+  wrong: number;          // questions not found (Seterra gave up)
+  wrongClicks: number;    // every wrong click, incl. those later corrected
+  clicks: number;
+  accuracyPct: number;
+  attemptPct: number;
+  speedPct: number;
+  avgSec: number;
+}
+
+export function computeFinalScore(
+  answers: AnswerResult[],
+  elapsedSeconds: number,
+  totalQuestions: number,
+): ScoreBreakdown {
+  const answered = answers.length;
+  const correct = answers.filter(a => a.correct).length;
+  const clicks = answers.reduce((s, a) => s + Math.max(1, a.attempts ?? 1), 0);
+  const wrongClicks = clicks - correct;
+  if (answered === 0) {
+    return { score: 0, correct: 0, wrong: 0, wrongClicks: 0, clicks: 0, accuracyPct: 0, attemptPct: 0, speedPct: 0, avgSec: 0 };
+  }
+  const accuracy = correct / clicks;
+  const attemptEff = answered / clicks;
+  const avgSec = elapsedSeconds / answered;
+  const speed = Math.min(1, Math.max(0, (SLOW_SEC - avgSec) / (SLOW_SEC - FAST_SEC)));
+  const quality = 0.6 * accuracy + 0.25 * attemptEff + 0.15 * speed;
+  // While the game is running the score grows with progress, so the live
+  // number in the side panel ends exactly on the final one.
+  const progress = totalQuestions > 0 ? Math.min(1, answered / totalQuestions) : 1;
+  return {
+    score: Math.round(SCORE_MAX * quality * progress),
+    correct,
+    wrong: answered - correct,
+    wrongClicks,
+    clicks,
+    accuracyPct: Math.round(accuracy * 100),
+    attemptPct: Math.round(attemptEff * 100),
+    speedPct: Math.round(speed * 100),
+    avgSec: Math.round(avgSec * 10) / 10,
+  };
+}
+
 const PROXIMITY_THRESHOLD_KM = 50;
 
 export function isProximityCorrect(distanceKm: number): boolean {
@@ -73,31 +129,51 @@ export function findNearestCandidate(
   return { id: nearestId, dist: nearestDist };
 }
 
-// ── Question generation ───────────────────────────────────────────────────
-function shuffle<T>(arr: T[]): T[] {
+// ── Seeded shuffle ────────────────────────────────────────────────────────
+// A shared game link carries a seed, so the friend who opens it gets the very
+// same questions in the very same order.
+export function newSeed(): number {
+  return Math.floor(Math.random() * 2 ** 31);
+}
+
+function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle<T>(arr: T[], seed?: number): T[] {
+  const rand = seed === undefined ? Math.random : mulberry32(seed);
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
 }
 
-const DEFAULT_COUNT = 15;
+// ── Question generation ───────────────────────────────────────────────────
+export const DEFAULT_COUNT = 15;
 
-function isCityDistrict(district: District): boolean {
-  return isCityUnit(district.kind);
-}
-
-function pickCount(total: number, scopeProvinceId?: string | null, countLimit?: number | null): number {
-  if (scopeProvinceId) return total; // All districts/cities for a specific province
+function pickCount(total: number, countLimit?: number | null): number {
   if (countLimit === null) return total; // "Hammasi" — no cap
   if (countLimit !== undefined) return Math.min(countLimit, total);
   return Math.min(DEFAULT_COUNT, total);
 }
 
-export function buildProvinceQuestions(provinces: Province[]): Question[] {
-  return shuffle(provinces).slice(0, Math.min(DEFAULT_COUNT, provinces.length)).map((p, i) => ({
+export interface BuildOpts {
+  scope?: string | null;
+  count?: number | null;
+  seed?: number;
+}
+
+export function buildProvinceQuestions(provinces: Province[], o: BuildOpts = {}): Question[] {
+  return shuffle(provinces, o.seed).slice(0, pickCount(provinces.length, o.count)).map((p, i) => ({
     id: `q-${i}`,
     type: 'provinces' as GameMode,
     targetId: p.id,
@@ -108,15 +184,17 @@ export function buildProvinceQuestions(provinces: Province[]): Question[] {
   }));
 }
 
+// Districts mode quizzes BOTH rural districts and the 25 cities of regional
+// significance (Nukus, Kogon, Xonobod, Quvasoy…). Leaving the cities out made
+// them look like grey unclickable holes inside the provinces.
 export function buildDistrictQuestions(
   districts: District[],
-  provinces: Province[],
-  scopeProvinceId?: string | null,
-  countLimit?: number | null,
+  o: BuildOpts = {},
 ): Question[] {
-  const provMap = Object.fromEntries(provinces.map(p => [p.id, p]));
-  const filtered = districts.filter(d => !isCityDistrict(d) && (!scopeProvinceId || d.provinceId === scopeProvinceId));
-  return shuffle(filtered).slice(0, pickCount(filtered.length, scopeProvinceId, countLimit)).map((d, i) => ({
+  const filtered = districts.filter(d => !o.scope || d.provinceId === o.scope);
+  // Province-scoped games always ask every unit of that province.
+  const count = o.scope ? null : o.count;
+  return shuffle(filtered, o.seed).slice(0, pickCount(filtered.length, count)).map((d, i) => ({
     id: `q-${i}`,
     type: 'districts' as GameMode,
     targetId: d.id,
@@ -127,16 +205,11 @@ export function buildDistrictQuestions(
     coords: d.center,
     correctDistrictId: d.id,
     correctProvinceId: d.provinceId,
-    ...(provMap[d.provinceId] && {
-      _provinceNameUz: provMap[d.provinceId].nameUz,
-      _provinceNameRu: provMap[d.provinceId].nameRu,
-      _provinceNameEn: provMap[d.provinceId].nameEn,
-    }),
   }));
 }
 
-export function buildCapitalQuestions(provinces: Province[]): Question[] {
-  return shuffle(provinces).slice(0, Math.min(DEFAULT_COUNT, provinces.length)).map((p, i) => ({
+export function buildCapitalQuestions(provinces: Province[], o: BuildOpts = {}): Question[] {
+  return shuffle(provinces, o.seed).slice(0, pickCount(provinces.length, o.count)).map((p, i) => ({
     id: `q-${i}`,
     type: 'capitals' as GameMode,
     targetId: p.id,
@@ -148,9 +221,10 @@ export function buildCapitalQuestions(provinces: Province[]): Question[] {
   }));
 }
 
-export function buildCityQuestions(cities: City[], scopeProvinceId?: string | null, countLimit?: number | null): Question[] {
-  const filtered = scopeProvinceId ? cities.filter(c => c.province === scopeProvinceId) : cities;
-  return shuffle(filtered).slice(0, pickCount(filtered.length, scopeProvinceId, countLimit)).map((c, i) => ({
+export function buildCityQuestions(cities: City[], o: BuildOpts = {}): Question[] {
+  const filtered = o.scope ? cities.filter(c => c.province === o.scope) : cities;
+  const count = o.scope ? null : o.count;
+  return shuffle(filtered, o.seed).slice(0, pickCount(filtered.length, count)).map((c, i) => ({
     id: `q-${i}`,
     type: 'cities' as GameMode,
     targetId: c.id,
@@ -161,10 +235,9 @@ export function buildCityQuestions(cities: City[], scopeProvinceId?: string | nu
   }));
 }
 
-// Unified builder for province-click geo-feature modes:
-// mountains, rivers, historical, attractions, reservoirs, forests
-export function buildGeoFeatureQuestions(features: GeoFeature[], mode: GameMode): Question[] {
-  return shuffle(features).slice(0, DEFAULT_COUNT).map((f, i) => ({
+// Province-click modes kept from before: historical places, attractions.
+export function buildGeoFeatureQuestions(features: GeoFeature[], mode: GameMode, o: BuildOpts = {}): Question[] {
+  return shuffle(features, o.seed).slice(0, pickCount(features.length, o.count)).map((f, i) => ({
     id: `q-${i}`,
     type: mode,
     targetId: f.id,
@@ -175,9 +248,72 @@ export function buildGeoFeatureQuestions(features: GeoFeature[], mode: GameMode)
   }));
 }
 
-export function formatTime(seconds: number, lang: string): string {
-  if (seconds < 60) return `${seconds} ${lang === 'en' ? 'sec' : lang === 'ru' ? 'сек' : 'son'}`;
-  const m = Math.floor(seconds / 60);
-  const s = seconds % 60;
-  return `${m}:${String(s).padStart(2, '0')}`;
+/** The objects a feature-mode game actually uses (group filter applied). */
+export function featuresInScope(features: MapFeature[], scope?: string | null): MapFeature[] {
+  return scope ? features.filter(f => f.group === scope) : features;
+}
+
+// Map-feature modes: the player clicks the object itself.
+export function buildMapFeatureQuestions(features: MapFeature[], mode: GameMode, o: BuildOpts = {}): Question[] {
+  const pool = featuresInScope(features, o.scope);
+  return shuffle(pool, o.seed).slice(0, pickCount(pool.length, o.count)).map((f, i) => ({
+    id: `q-${i}`,
+    type: mode,
+    targetId: f.id,
+    targetNameUz: f.nameUz,
+    targetNameRu: f.nameUz,
+    targetNameEn: f.nameUz,
+    provinceId: f.provinceId ?? undefined,
+    subtitle: f.group ?? undefined,
+  }));
+}
+
+export function countriesInScope(countries: WorldCountry[], scope?: string | null): WorldCountry[] {
+  return scope ? countries.filter(c => c.continent === scope) : countries;
+}
+
+export function buildWorldQuestions(countries: WorldCountry[], mode: GameMode, o: BuildOpts = {}): Question[] {
+  const pool = countriesInScope(countries, o.scope);
+  return shuffle(pool, o.seed).slice(0, pickCount(pool.length, o.count)).map((c, i) => {
+    const base = { id: `q-${i}`, type: mode, targetId: c.id };
+    if (mode === 'world_capitals') {
+      return { ...base, targetNameUz: c.capitalUz, targetNameRu: c.capitalRu, targetNameEn: c.capitalEn };
+    }
+    if (mode === 'world_flags') {
+      return {
+        ...base,
+        targetNameUz: c.nameUz, targetNameRu: c.nameRu, targetNameEn: c.nameEn,
+        imageUrl: `https://flagcdn.com/w320/${c.iso2}.png`,
+      };
+    }
+    return { ...base, targetNameUz: c.nameUz, targetNameRu: c.nameRu, targetNameEn: c.nameEn };
+  });
+}
+
+// ── Time formatting ───────────────────────────────────────────────────────
+/** Stopwatch style, always m:ss — "0:45", "1:15", "12:03". */
+export function formatClock(seconds: number): string {
+  const s = Math.max(0, Math.floor(seconds));
+  const m = Math.floor(s / 60);
+  return `${m}:${String(s % 60).padStart(2, '0')}`;
+}
+
+/** Spelled out — "1 daqiqa 15 soniya" / "1 мин 15 сек" / "1 min 15 sec". */
+export function formatDuration(seconds: number, lang: Language): string {
+  const s = Math.max(0, Math.floor(seconds));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  const U = {
+    uz: ['daqiqa', 'soniya'],
+    ru: ['мин', 'сек'],
+    en: ['min', 'sec'],
+  }[lang];
+  if (m === 0) return `${r} ${U[1]}`;
+  if (r === 0) return `${m} ${U[0]}`;
+  return `${m} ${U[0]} ${r} ${U[1]}`;
+}
+
+/** @deprecated kept for older callers — same as formatClock. */
+export function formatTime(seconds: number, _lang?: string): string {
+  return formatClock(seconds);
 }

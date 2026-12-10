@@ -1,4 +1,4 @@
-import { Map, BarChart3, Home, BookOpen, Globe } from 'lucide-react';
+import { Map, BarChart3, Home, BookOpen, Globe, Globe2, Puzzle } from 'lucide-react';
 import { useGameStore } from '../../store/gameStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { LanguageSelector } from '../UI/LanguageSelector';
@@ -18,7 +18,7 @@ export function Header({ view, onViewChange }: Props) {
 
   const handleLogoClick = () => {
     if (view !== 'landing') {
-      if (status === 'playing') goToMenu();
+      if (status !== 'menu') goToMenu();
       onViewChange('landing');
     }
   };
@@ -52,7 +52,7 @@ export function Header({ view, onViewChange }: Props) {
               : 'text-slate-500 hover:text-slate-300 hover:bg-white/4'}`}
         >
           <Home size={13} strokeWidth={2.5} />
-          <span className="hidden sm:inline">Bosh sahifa</span>
+          <span className="hidden lg:inline">Bosh sahifa</span>
         </button>
         <button
           onClick={() => onViewChange('game')}
@@ -66,6 +66,28 @@ export function Header({ view, onViewChange }: Props) {
           <span className="hidden sm:inline">O'yin</span>
         </button>
         <button
+          onClick={() => onViewChange('world')}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold
+            transition-all duration-200
+            ${view === 'world'
+              ? 'bg-sky-600/25 text-sky-300 border border-sky-500/25'
+              : 'text-slate-500 hover:text-slate-300 hover:bg-white/4'}`}
+        >
+          <Globe2 size={13} strokeWidth={2.5} />
+          <span className="hidden lg:inline">{t(language, 'nav_world')}</span>
+        </button>
+        <button
+          onClick={() => onViewChange('methodic')}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold
+            transition-all duration-200
+            ${view === 'methodic'
+              ? 'bg-fuchsia-600/25 text-fuchsia-300 border border-fuchsia-500/25'
+              : 'text-slate-500 hover:text-slate-300 hover:bg-white/4'}`}
+        >
+          <Puzzle size={13} strokeWidth={2.5} />
+          <span className="hidden lg:inline">{t(language, 'nav_methodic')}</span>
+        </button>
+        <button
           onClick={() => onViewChange('encyclopedia')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold
             transition-all duration-200
@@ -74,7 +96,7 @@ export function Header({ view, onViewChange }: Props) {
               : 'text-slate-500 hover:text-slate-300 hover:bg-white/4'}`}
         >
           <BookOpen size={13} strokeWidth={2.5} />
-          <span className="hidden sm:inline">{t(language, 'encyclopedia')}</span>
+          <span className="hidden lg:inline">{t(language, 'encyclopedia')}</span>
         </button>
         <button
           onClick={() => onViewChange('demographics')}
@@ -85,7 +107,7 @@ export function Header({ view, onViewChange }: Props) {
               : 'text-slate-500 hover:text-slate-300 hover:bg-white/4'}`}
         >
           <BarChart3 size={13} strokeWidth={2.5} />
-          <span className="hidden sm:inline">Demografiya</span>
+          <span className="hidden lg:inline">Demografiya</span>
         </button>
         <button
           onClick={() => onViewChange('tour360')}

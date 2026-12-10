@@ -3,7 +3,7 @@ import { useGameStore } from '../store/gameStore';
 import { useSettingsStore } from '../store/settingsStore';
 import {
   haversineKm, calcPolygonScore, calcProximityScore,
-  isProximityCorrect, findNearestCandidate,
+  isProximityCorrect, findNearestCandidate, computeFinalScore,
 } from '../utils/gameLogic';
 import { updateStats } from '../utils/storage';
 import { playCorrectSound, playWrongSound, playTimeoutSound } from '../utils/sound';
@@ -55,18 +55,17 @@ export function useGame(cities: City[], provinces: Province[]) {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const finalizeGame = useCallback(() => {
-    const { answers, currentStreak, elapsedSeconds, mode } = useGameStore.getState();
-    const correct = answers.filter(a => a.correct).length;
-    const wrong = answers.filter(a => !a.correct).length;
-    const score = Math.max(0, useGameStore.getState().score);
+    clearTimer();
+    const { answers, currentStreak, elapsedSeconds, mode, questions } = useGameStore.getState();
+    const { score, correct, wrong } = computeFinalScore(answers, elapsedSeconds, questions.length);
     updateStats(score, correct, wrong, elapsedSeconds, mode, currentStreak);
     game.endGame();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Whole-game stopwatch — ticks once per second for as long as the game is
-  // being played. Untimed per question; this is purely informational and
-  // (via calcPolygonScore/calcProximityScore) feeds the "faster = more
-  // points" scoring for both strategies.
+  // being played, from the first question to the last answer. It must never
+  // be stopped by an individual answer (that was the "time freezes after the
+  // first correct answer" bug): only finalizeGame / leaving the game stop it.
   useEffect(() => {
     if (game.status !== 'playing') { clearTimer(); return; }
     clearTimer();
@@ -133,7 +132,6 @@ export function useGame(cities: City[], provinces: Province[]) {
     if (correct) {
       waitingRef.current = true;
       feedbackRef.current = true;
-      clearTimer();
       const points = calcPolygonScore(true, timeUsed, questionAttempts + 1);
       game.addAnswer({ questionId: q.id, correct: true, timeUsed, pointsEarned: points, attempts: questionAttempts + 1 });
       game.revealRegion(q.correctProvinceId!, foundTypeFor(questionAttempts));
@@ -158,7 +156,6 @@ export function useGame(cities: City[], provinces: Province[]) {
     if (correct) {
       waitingRef.current = true;
       feedbackRef.current = true;
-      clearTimer();
       const points = calcPolygonScore(true, timeUsed, questionAttempts + 1);
       game.addAnswer({ questionId: q.id, correct: true, timeUsed, pointsEarned: points, attempts: questionAttempts + 1 });
       game.revealRegion(q.correctDistrictId!, foundTypeFor(questionAttempts));
@@ -198,7 +195,6 @@ export function useGame(cities: City[], provinces: Province[]) {
     if (correct) {
       waitingRef.current = true;
       feedbackRef.current = true;
-      clearTimer();
       game.addAnswer({ questionId: q.id, correct: true, timeUsed, pointsEarned: points, distanceKm: Math.round(dist), attempts: questionAttempts + 1 });
       const foundType = foundTypeFor(questionAttempts);
       if (q.correctProvinceId) game.revealRegion(q.correctProvinceId, foundType);
@@ -212,5 +208,29 @@ export function useGame(cities: City[], provinces: Province[]) {
     handleWrongAttempt(q.id, q.correctProvinceId ?? q.targetId, undefined, timeUsed);
   }, [game, advance, cities, provinces, handleWrongAttempt]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  return { handleProvinceClick, handleDistrictClick, handleLocationClick };
+  // Map-feature and world modes: the clicked object's id is the answer.
+  const handleFeatureClick = useCallback((clickedId: string) => {
+    if (waitingRef.current || feedbackRef.current || game.status !== 'playing') return;
+
+    const { questions, currentIndex, questionAttempts } = useGameStore.getState();
+    const q = questions[currentIndex];
+    if (!q) return;
+    const timeUsed = timeUsedSec();
+
+    if (clickedId === q.targetId) {
+      waitingRef.current = true;
+      feedbackRef.current = true;
+      const points = calcPolygonScore(true, timeUsed, questionAttempts + 1);
+      game.addAnswer({ questionId: q.id, correct: true, timeUsed, pointsEarned: points, attempts: questionAttempts + 1 });
+      game.revealRegion(q.targetId, foundTypeFor(questionAttempts));
+      game.setFeedback('correct', q.targetId, undefined);
+      playCorrectSound();
+      setTimeout(() => { game.clearFeedback(); advance(); }, CORRECT_ADVANCE_DELAY);
+      return;
+    }
+
+    handleWrongAttempt(q.id, q.targetId, clickedId, timeUsed);
+  }, [game, advance, handleWrongAttempt]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return { handleProvinceClick, handleDistrictClick, handleLocationClick, handleFeatureClick };
 }

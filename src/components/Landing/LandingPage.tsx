@@ -4,13 +4,15 @@ import {
   ChevronRight, ChevronDown, ArrowRight,
   Trophy, Target, Users, Globe, Layers,
   CheckCircle2, Zap, Star, TrendingUp,
-  MousePointer2, Award, Clock, Shield, BookOpen,
+  MousePointer2, Award, Clock, Shield, BookOpen, Globe2, Puzzle,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useInView } from '../../hooks/useInView';
 
 interface Props {
   onPlay: () => void;
+  onWorld?: () => void;
+  onMethodic?: () => void;
   onDemographics: () => void;
   onEncyclopedia: () => void;
 }
@@ -224,7 +226,7 @@ function HeroSection({ onPlay, onDemographics }: Props) {
       {/* Sub */}
       <p className="relative max-w-lg text-center text-slate-400 text-lg leading-relaxed mb-10
         animate-fade-in" style={{ animationDelay: '160ms' }}>
-        208 tuman/shahar, 14 viloyat, 3 tilni qo'llab-quvvatlaydi.
+        203 tuman/shahar, 14 viloyat, 195 davlat va 3 tilni qo'llab-quvvatlaydi.
         Interaktiv xaritada o'ynab, O'zbekiston geografiyasini mukammal o'rganing.
       </p>
 
@@ -263,7 +265,7 @@ function HeroSection({ onPlay, onDemographics }: Props) {
       <div className="relative flex flex-wrap justify-center gap-2.5 mt-14
         animate-slide-up" style={{ animationDelay: '360ms' }}>
         {[
-          { val: '208', label: 'Tuman/Shahar', color: 'border-indigo-500/20 text-indigo-300' },
+          { val: '203', label: 'Tuman/Shahar', color: 'border-indigo-500/20 text-indigo-300' },
           { val: '14',  label: 'Viloyat', color: 'border-violet-500/20 text-violet-300' },
           { val: '3',   label: 'Til', color: 'border-cyan-500/20 text-cyan-300' },
           { val: '15',  label: 'Savol/o\'yin', color: 'border-emerald-500/20 text-emerald-300' },
@@ -704,12 +706,67 @@ function LandingFooter({ onPlay, onDemographics, onEncyclopedia }: Props) {
   );
 }
 
+// ── Three main sections ───────────────────────────────────────────────────────
+
+function SectionsSection({ onPlay, onWorld, onMethodic }: { onPlay: () => void; onWorld: () => void; onMethodic: () => void }) {
+  const cards = [
+    {
+      title: "O'zbekiston xaritasi",
+      desc: "Viloyatlar, tumanlar, shaharlar, tog'lar, daryolar, suv omborlari, ko'llar, qo'riqxonalar, IES va GES — interaktiv xaritada.",
+      Icon: Map, onClick: onPlay, badge: '13 rejim',
+      color: 'from-indigo-600/20 to-violet-600/5', border: 'border-indigo-500/25 hover:border-indigo-400/50',
+      iconBg: 'bg-indigo-500/15 border-indigo-500/30', iconColor: 'text-indigo-300',
+    },
+    {
+      title: 'Dunyo geografiyasi',
+      desc: "195 ta davlat, ularning poytaxtlari va bayroqlari. Qit'alar bo'yicha yoki butun dunyo xaritasida o'ynang.",
+      Icon: Globe2, onClick: onWorld, badge: '195 davlat',
+      color: 'from-sky-600/20 to-cyan-600/5', border: 'border-sky-500/25 hover:border-sky-400/50',
+      iconBg: 'bg-sky-500/15 border-sky-500/30', iconColor: 'text-sky-300',
+    },
+    {
+      title: "Geografik metodik o'yinlar",
+      desc: "Viktorina, juftlik topish, krossvord, so'z qidirish, xronologiya va boshqa dars uchun o'yinlar. O'qituvchi o'z savollarini kiritib, havola orqali yuborishi mumkin.",
+      Icon: Puzzle, onClick: onMethodic, badge: "Dars uchun",
+      color: 'from-fuchsia-600/20 to-pink-600/5', border: 'border-fuchsia-500/25 hover:border-fuchsia-400/50',
+      iconBg: 'bg-fuchsia-500/15 border-fuchsia-500/30', iconColor: 'text-fuchsia-300',
+    },
+  ];
+  return (
+    <section className="py-16 px-4">
+      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+        {cards.map((c, i) => (
+          <Reveal key={c.title} delay={i * 90}>
+            <button
+              onClick={c.onClick}
+              className={`feature-card group relative w-full h-full text-left rounded-3xl border bg-gradient-to-br ${c.color} ${c.border} p-6 transition-all duration-300`}
+            >
+              <div className={`inline-flex items-center justify-center w-12 h-12 rounded-2xl border ${c.iconBg} mb-4`}>
+                <c.Icon size={22} className={c.iconColor} strokeWidth={1.8} />
+              </div>
+              <span className={`absolute top-5 right-5 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/10 ${c.iconColor} bg-white/3`}>
+                {c.badge}
+              </span>
+              <h3 className="text-xl font-black text-white mb-2">{c.title}</h3>
+              <p className="text-slate-400 text-sm leading-relaxed mb-4">{c.desc}</p>
+              <span className={`inline-flex items-center gap-1.5 text-sm font-bold ${c.iconColor}`}>
+                Boshlash <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+              </span>
+            </button>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // ── MAIN EXPORT ───────────────────────────────────────────────────────────────
 
-export function LandingPage({ onPlay, onDemographics, onEncyclopedia }: Props) {
+export function LandingPage({ onPlay, onWorld = onPlay, onMethodic = onPlay, onDemographics, onEncyclopedia }: Props) {
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#050814] text-slate-100">
       <HeroSection onPlay={onPlay} onDemographics={onDemographics} onEncyclopedia={onEncyclopedia} />
+      <SectionsSection onPlay={onPlay} onWorld={onWorld} onMethodic={onMethodic} />
       <StatsStrip />
       <FeaturesSection onPlay={onPlay} />
       <HowItWorksSection />

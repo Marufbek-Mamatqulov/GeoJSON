@@ -2,37 +2,14 @@ import { useState } from 'react';
 import {
   BarChart3, X, Gamepad2, Target, Flame,
   CheckCircle2, XCircle, Clock, Trash2,
-  Map, MapPin, Landmark, Building2,
-  Mountain, Waves, Star, Droplets, Trees, Zap, Droplet,
 } from 'lucide-react';
+import { ALL_MODES, MODES as MODE_META } from '../../config/modes';
 import type { LucideIcon } from 'lucide-react';
 import { loadStats, clearStats } from '../../utils/storage';
 import { useSettingsStore } from '../../store/settingsStore';
 import { t } from '../../i18n';
-import type { GameMode } from '../../types';
 
 interface Props { onClose: () => void }
-
-const MODES: GameMode[] = [
-  'provinces', 'districts', 'capitals', 'cities',
-  'mountains', 'rivers', 'historical', 'attractions', 'reservoirs', 'forests',
-  'powerplants', 'lakes',
-];
-
-const MODE_ICONS: Record<GameMode, LucideIcon> = {
-  provinces:   Map,
-  districts:   MapPin,
-  capitals:    Landmark,
-  cities:      Building2,
-  mountains:   Mountain,
-  rivers:      Waves,
-  historical:  Clock,
-  attractions: Star,
-  reservoirs:  Droplets,
-  forests:     Trees,
-  powerplants: Zap,
-  lakes:       Droplet,
-};
 
 function fmtTime(secs: number, lang: string) {
   if (secs < 60) return `${secs}s`;
@@ -125,14 +102,14 @@ export function StatsModal({ onClose }: Props) {
               </div>
 
               {/* High Scores */}
-              {MODES.some(m => (stats.highScores[m] ?? 0) > 0) && (
+              {ALL_MODES.some(m => (stats.highScores[m] ?? 0) > 0) && (
                 <div>
                   <p className="section-label">{t(language, 'bestScore')}</p>
                   <div className="space-y-2">
-                    {MODES.map(mode => {
+                    {ALL_MODES.map(mode => {
                       const best = stats.highScores[mode];
                       if (!best) return null;
-                      const ModeIcon = MODE_ICONS[mode];
+                      const ModeIcon = MODE_META[mode].Icon;
 
                       return (
                         <div key={mode}

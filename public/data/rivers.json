@@ -1,22 +1,2421 @@
 [
-  { "id":"sirdaryo",     "nameUz":"Sirdaryo",               "nameRu":"Сырдарья",              "nameEn":"Syr Darya",             "provinceId":"syrdarya",      "lat":40.830,"lng":68.700, "lengthKm":2212, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Syr_Darya_river", "descUz":"O'rta Osiyodagi eng uzun daryo (2212 km). Qirg'iziston, Tojikiston, O'zbekiston va Qozog'iston hududlaridan oqadi." },
-  { "id":"amudaryo",     "nameUz":"Amudaryo",              "nameRu":"Амударья",              "nameEn":"Amu Darya",             "provinceId":"khorezm",       "lat":41.500,"lng":60.500, "lengthKm":1415, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Amu_Darya", "descUz":"O'rta Osiyoning suv miqdori bo'yicha eng yirik daryosi (1415 km). Afg'oniston, Tojikiston, O'zbekiston va Turkmaniston orqali oqadi." },
-  { "id":"zarafshon",    "nameUz":"Zarafshon daryosi",      "nameRu":"Река Зарафшан",         "nameEn":"Zerafshan River",       "provinceId":"samarkand",     "lat":39.650,"lng":66.900, "lengthKm":877, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Zeravshan_River", "descUz":"Samarqand va Buxoro vohalarini sug'oruvchi daryo (877 km). 'Oltin sochuvchi' degan ma'noni anglatadi." },
-  { "id":"narin",        "nameUz":"Norin daryosi",          "nameRu":"Река Нарын",            "nameEn":"Naryn River",           "provinceId":"namangan",      "lat":41.000,"lng":72.000, "lengthKm":807, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Naryn_River", "descUz":"Qirg'iziston tog'laridan oqib keluvchi daryo (807 km). Qoradaryo bilan qo'shilib Sirdaryo hosil qiladi." },
-  { "id":"qashqadaryo",  "nameUz":"Qashqadaryo",            "nameRu":"Кашкадарья",            "nameEn":"Kashkadarya River",     "provinceId":"kashkadarya",   "lat":38.800,"lng":65.800, "lengthKm":378, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Qashqadaryo_river", "descUz":"Qashqadaryo viloyatiga nom bergan daryo (378 km). Qarshi vohasini sug'oradi." },
-  { "id":"surxondaryo",  "nameUz":"Surxondaryo",            "nameRu":"Сурхандарья",           "nameEn":"Surkhan Darya",         "provinceId":"surkhandarya",  "lat":38.000,"lng":67.200, "lengthKm":287, "wikiUrl":"https://ru.wikipedia.org/wiki/Сурхандарья", "descUz":"Surxondaryo viloyatining asosiy daryosi (287 km). Amudaryoga quyiladi." },
-  { "id":"chirchiq",     "nameUz":"Chirchiq daryosi",       "nameRu":"Река Чирчик",           "nameEn":"Chirchiq River",        "provinceId":"tashkent",      "lat":41.300,"lng":69.500, "lengthKm":155, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Chirchik_River", "descUz":"Toshkent viloyati va shahrini sug'oruvchi asosiy daryo (155 km). Sirdaryo irmoqi." },
-  { "id":"qoradaryo",    "nameUz":"Qoradaryo",              "nameRu":"Карадарья",             "nameEn":"Kara Darya",            "provinceId":"andijan",       "lat":40.550,"lng":72.300, "lengthKm":180, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Kara_Darya", "descUz":"Qirg'izistondan keluvchi daryo (180 km). Norin bilan qo'shilib Sirdaryo hosil qiladi." },
-  { "id":"sherobod",     "nameUz":"Sheroboddaryo",          "nameRu":"Шерабадарья",           "nameEn":"Sherobad River",        "provinceId":"surkhandarya",  "lat":37.700,"lng":67.000, "lengthKm":177, "wikiUrl":"https://ru.wikipedia.org/wiki/Шерабад_(река)", "descUz":"Surxondaryo viloyatining janubidagi daryo (177 km). Amudaryoga quyiladi." },
-  { "id":"ohangaron",    "nameUz":"Ohangaron daryosi",      "nameRu":"Река Ахангаран",        "nameEn":"Akhangaran River",      "provinceId":"tashkent",      "lat":40.800,"lng":69.600, "lengthKm":223, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Angren_River", "descUz":"Angren shahri atrofidagi daryo (223 km). Chirchiqqa quyiladi." },
-  { "id":"chatqol",      "nameUz":"Chatqol daryosi",        "nameRu":"Река Чаткал",           "nameEn":"Chatkal River",         "provinceId":"tashkent",      "lat":41.650,"lng":70.150, "lengthKm":217, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Chatkal_River", "descUz":"Qirg'iziston tog'laridan oqib, Chorvoq suv omboriga quyiluvchi daryo (217 km)." },
-  { "id":"pskem",        "nameUz":"Pskem daryosi",          "nameRu":"Река Пскем",            "nameEn":"Pskem River",           "provinceId":"tashkent",      "lat":41.840,"lng":70.100, "lengthKm":73, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Pskem_River", "descUz":"Pskem tog'laridan oqib tushuvchi daryo (73 km). Charvak suv omborini to'ldiradi." },
-  { "id":"sox",          "nameUz":"So'x daryosi",           "nameRu":"Река Сох",              "nameEn":"Sokh River",            "provinceId":"fergana",       "lat":40.200,"lng":71.100, "lengthKm":124, "wikiUrl":"https://ru.wikipedia.org/wiki/Сох_(река)", "descUz":"Farg'ona vodiysidagi daryo (124 km). Qirg'iziston tog'laridan boshlanadi." },
-  { "id":"isfara",       "nameUz":"Isfara daryosi",         "nameRu":"Река Исфара",           "nameEn":"Isfara River",          "provinceId":"fergana",       "lat":40.200,"lng":70.750, "lengthKm":130, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Isfara_River", "descUz":"Qirg'iziston va Tojikistondan o'tib, Farg'ona vodiysiga keluvchi daryo (130 km)." },
-  { "id":"sangzor",      "nameUz":"Sangzor daryosi",        "nameRu":"Река Санзар",           "nameEn":"Sanzar River",          "provinceId":"jizzakh",       "lat":40.300,"lng":68.000, "lengthKm":198, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Sanzar", "descUz":"Jizzax viloyatidagi daryo (198 km). Mirzacho'l vohasini sug'oradi." },
-  { "id":"shohimardonsoy","nameUz":"Shohimardonsoy",        "nameRu":"Река Шахимардан",       "nameEn":"Shakhimardan River",    "provinceId":"fergana",       "lat":39.970,"lng":71.820, "lengthKm":112, "wikiUrl":"https://ru.wikipedia.org/wiki/Шахимардан_(река)", "descUz":"Qirg'izistondan Farg'ona vodiysiga oqib keluvchi daryo (112 km)." },
-  { "id":"oqsuv",        "nameUz":"Oqsuv daryosi",          "nameRu":"Река Аксу",             "nameEn":"Aksu River",            "provinceId":"kashkadarya",   "lat":38.900,"lng":66.700, "lengthKm":108, "wikiUrl":"https://ru.wikipedia.org/wiki/Аксу_(приток_Кашкадарьи)", "descUz":"Qashqadaryo viloyatidagi irmoq (108 km)." },
-  { "id":"isfayramsay",  "nameUz":"Isfayramsoy",            "nameRu":"Река Исфайрамсай",      "nameEn":"Isfayramsay River",     "provinceId":"fergana",       "lat":40.350,"lng":71.900, "lengthKm":122, "wikiUrl":"https://ru.wikipedia.org/wiki/Исфайрамсай", "descUz":"Qirg'iziston tog'laridan Farg'ona vodiysiga oqib keluvchi daryo (122 km)." },
-  { "id":"govasoy",      "nameUz":"G'ovasoy",               "nameRu":"Река Гавасай",          "nameEn":"Govasoy River",         "provinceId":"namangan",      "lat":41.050,"lng":71.250, "lengthKm":96, "wikiUrl":"https://ru.wikipedia.org/wiki/Гавасай", "descUz":"Qirg'izistondan Namangan viloyatiga oqib keluvchi daryo (96 km)." },
-  { "id":"ugam",         "nameUz":"Ugam daryosi",           "nameRu":"Река Угам",             "nameEn":"Ugam River",            "provinceId":"tashkent",      "lat":41.620,"lng":69.600, "lengthKm":74, "wikiUrl":"https://commons.wikimedia.org/wiki/Category:Ugam_river", "descUz":"Qozog'iston va O'zbekiston chegarasidan oquvchi daryo (74 km). Chirchiqqa quyiladi." }
+ {
+  "id": "river-sirdaryo",
+  "nameUz": "Sirdaryo",
+  "shortUz": "Sirdaryo",
+  "kind": "line",
+  "coords": [
+   [
+    40.896,
+    71.758
+   ],
+   [
+    40.873,
+    71.518
+   ],
+   [
+    40.841,
+    71.147
+   ],
+   [
+    40.724,
+    70.816
+   ],
+   [
+    40.32,
+    70.3
+   ],
+   [
+    40.28,
+    69.62
+   ],
+   [
+    40.21,
+    69.27
+   ],
+   [
+    40.5,
+    68.9
+   ],
+   [
+    40.768,
+    68.795
+   ],
+   [
+    40.899,
+    68.708
+   ],
+   [
+    40.975,
+    68.42
+   ],
+   [
+    41.25,
+    68
+   ],
+   [
+    42.35,
+    67.9
+   ],
+   [
+    43.4,
+    67.2
+   ],
+   [
+    44.85,
+    65.5
+   ],
+   [
+    45.62,
+    63.3
+   ],
+   [
+    45.8,
+    62.1
+   ],
+   [
+    46.08,
+    60.86
+   ]
+  ],
+  "labelPos": [
+   43.4,
+   67.2
+  ],
+  "provinceId": "namangan",
+  "group": "Sirdaryo havzasi",
+  "tier": 1,
+  "parentId": null,
+  "info": [
+   [
+    "Turi",
+    "Asosiy daryo"
+   ],
+   [
+    "Uzunligi",
+    "2 212 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ, TJ, KZ"
+   ],
+   [
+    "Boshlanishi",
+    "Norin va Qoradaryo qo'shilishi (Baliqchi)"
+   ],
+   [
+    "Quyilishi",
+    "Shimoliy Orol dengizi (Qozog'iston)"
+   ]
+  ],
+  "descUz": "Markaziy Osiyoning eng uzun transchegaraviy daryosi (Norin bilan 3 019 km). Farg'ona vodiysi, Xo'jand, Bekobod, Chinoz, Shardara, Qizilo'rda va Boyqo'ng'ir orqali Shimoliy Orol dengiziga quyiladi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Syr_Darya_river",
+  "aliases": [
+   "sirdaryo",
+   "syr darya",
+   "syrdarya",
+   "sirdaryo daryosi",
+   "сирдарё",
+   "сырдарья",
+   "sayhun"
+  ]
+ },
+ {
+  "id": "river-amudaryo",
+  "nameUz": "Amudaryo",
+  "shortUz": "Amudaryo",
+  "kind": "line",
+  "coords": [
+   [
+    37.05,
+    71.5
+   ],
+   [
+    37.2,
+    69.6
+   ],
+   [
+    37.11,
+    68.31
+   ],
+   [
+    36.937,
+    68.015
+   ],
+   [
+    37.205,
+    67.311
+   ],
+   [
+    37.376,
+    67.005
+   ],
+   [
+    37.82,
+    65.22
+   ],
+   [
+    39.08,
+    63.6
+   ],
+   [
+    40.15,
+    62.1
+   ],
+   [
+    41.15,
+    61.35
+   ],
+   [
+    41.55,
+    60.85
+   ],
+   [
+    42.45,
+    59.58
+   ],
+   [
+    43.1,
+    59.1
+   ],
+   [
+    43.65,
+    59.02
+   ]
+  ],
+  "labelPos": [
+   40.15,
+   62.1
+  ],
+  "provinceId": "karakalpakstan",
+  "group": "Amudaryo havzasi",
+  "tier": 1,
+  "parentId": null,
+  "info": [
+   [
+    "Turi",
+    "Asosiy daryo"
+   ],
+   [
+    "Uzunligi",
+    "2 540 km"
+   ],
+   [
+    "Mamlakatlar",
+    "TJ, AF, UZ, TM"
+   ],
+   [
+    "Boshlanishi",
+    "Pomir tog'lari (Panj va Vaxsh qo'shilishi)"
+   ],
+   [
+    "Quyilishi",
+    "Orol dengizi deltasi (Mo'ynoq)"
+   ]
+  ],
+  "descUz": "Markaziy Osiyoning eng sersuv transchegaraviy daryosi. Kofarnihon, Surxondaryo va Sheroboddaryo suvlarini qabul qilib, Termiz, Kerki, Turkmanobod, Urganch va Nukus orqali Orol deltasigacha oqadi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Amu_Darya",
+  "aliases": [
+   "amudaryo",
+   "amu darya",
+   "amudarya",
+   "amudaryo daryosi",
+   "амударё",
+   "амударья",
+   "jayhun",
+   "oxus"
+  ]
+ },
+ {
+  "id": "river-zarafshon",
+  "nameUz": "Zarafshon",
+  "shortUz": "Zarafshon",
+  "kind": "line",
+  "coords": [
+   [
+    39.47,
+    70.49
+   ],
+   [
+    39.4,
+    69.5
+   ],
+   [
+    39.45,
+    68.55
+   ],
+   [
+    39.5,
+    67.6
+   ],
+   [
+    39.72,
+    67.02
+   ],
+   [
+    39.92,
+    66.25
+   ],
+   [
+    40.1,
+    65.36
+   ],
+   [
+    39.95,
+    64.65
+   ],
+   [
+    39.76,
+    64.42
+   ],
+   [
+    39.5,
+    63.85
+   ],
+   [
+    39.32,
+    63.55
+   ]
+  ],
+  "labelPos": [
+   40.06,
+   65.36
+  ],
+  "provinceId": "samarkand",
+  "group": "Zarafshon va boshqa havzalar",
+  "tier": 1,
+  "parentId": null,
+  "info": [
+   [
+    "Turi",
+    "Asosiy daryo"
+   ],
+   [
+    "Uzunligi",
+    "877 km"
+   ],
+   [
+    "Mamlakatlar",
+    "TJ, UZ"
+   ],
+   [
+    "Boshlanishi",
+    "Zarafshon muzligi (Tojikiston)"
+   ],
+   [
+    "Quyilishi",
+    "Qorako'l vohasi / Dengizko'l"
+   ]
+  ],
+  "descUz": "Nomi 'oltin sochuvchi' ma'nosini bildiradi. Zarafshon muzligidan boshlanib, Panjikent, Samarqand, Kattaqo'rg'on, Navoiy va Buxoro vohalariga hayot bag'ishlaydi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Zeravshan_River",
+  "aliases": [
+   "zarafshon",
+   "zarafshon daryosi",
+   "zeravshan",
+   "zarafshan",
+   "зарафшон",
+   "зеравшан"
+  ]
+ },
+ {
+  "id": "river-qashqadaryo",
+  "nameUz": "Qashqadaryo",
+  "shortUz": "Qashqadaryo",
+  "kind": "line",
+  "coords": [
+   [
+    39.25,
+    67.38
+   ],
+   [
+    39.184,
+    66.986
+   ],
+   [
+    39.12,
+    66.85
+   ],
+   [
+    39.097,
+    66.749
+   ],
+   [
+    39.056,
+    66.64
+   ],
+   [
+    38.98,
+    66.4
+   ],
+   [
+    38.861,
+    66
+   ],
+   [
+    38.86,
+    65.79
+   ],
+   [
+    39.02,
+    65.4
+   ],
+   [
+    39.24,
+    65.03
+   ]
+  ],
+  "labelPos": [
+   39.02,
+   65.4
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Amudaryo havzasi",
+  "tier": 1,
+  "parentId": null,
+  "info": [
+   [
+    "Turi",
+    "Asosiy daryo"
+   ],
+   [
+    "Uzunligi",
+    "378 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Qashqadaryo)"
+   ],
+   [
+    "Boshlanishi",
+    "Hisor va Zarafshon tizmalari tutashuvi"
+   ],
+   [
+    "Quyilishi",
+    "Qarshi cho'li (Muborak yaqini)"
+   ]
+  ],
+  "descUz": "Qashqadaryo vohasining asosiy suv arteriyasi. Chapdan Jinnidaryo, Oqdaryo, Tanxozdaryo va G'uzordaryoni qo'shib olib, Kitob, Chiroqchi, Qarshi va Muborak tomon oqadi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Qashqadaryo_river",
+  "aliases": [
+   "qashqadaryo",
+   "kashkadarya",
+   "qashqadaryo daryosi",
+   "қашқадарё",
+   "кашкадарья"
+  ]
+ },
+ {
+  "id": "river-norin",
+  "nameUz": "Norin",
+  "shortUz": "Norin",
+  "kind": "line",
+  "coords": [
+   [
+    41.82,
+    78.04
+   ],
+   [
+    41.43,
+    76
+   ],
+   [
+    41.42,
+    74.6
+   ],
+   [
+    41.78,
+    72.9
+   ],
+   [
+    41.35,
+    72.2
+   ],
+   [
+    41.12,
+    72.07
+   ],
+   [
+    40.96,
+    71.9
+   ],
+   [
+    40.896,
+    71.758
+   ]
+  ],
+  "labelPos": [
+   41.42,
+   74.6
+  ],
+  "provinceId": "namangan",
+  "group": "Sirdaryo havzasi",
+  "tier": 2,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "807 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KG, UZ"
+   ],
+   [
+    "Boshlanishi",
+    "Markaziy Tyan-Shan muzliklari (Qirg'iziston)"
+   ],
+   [
+    "Quyilishi",
+    "Sirdaryo (Baliqchi, Qoradaryo bilan qo'shilish)"
+   ]
+  ],
+  "descUz": "Sirdaryoni hosil qiluvchi eng sersuv va uzun asosiy irmoq. To'qto'g'ul, Toshko'mir va Uchqo'rg'on GESlari shu daryoda joylashgan; Qoradaryo bilan qo'shilib Sirdaryoni boshlab beradi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Naryn_River",
+  "aliases": [
+   "norin",
+   "naryn",
+   "norin daryosi",
+   "нарын",
+   "норин"
+  ]
+ },
+ {
+  "id": "river-qoradaryo",
+  "nameUz": "Qoradaryo",
+  "shortUz": "Qoradaryo",
+  "kind": "line",
+  "coords": [
+   [
+    40.65,
+    73.72
+   ],
+   [
+    40.76,
+    73.32
+   ],
+   [
+    40.77,
+    73.06
+   ],
+   [
+    40.85,
+    72.55
+   ],
+   [
+    40.82,
+    72.32
+   ],
+   [
+    40.86,
+    72.02
+   ],
+   [
+    40.896,
+    71.758
+   ]
+  ],
+  "labelPos": [
+   40.85,
+   72.55
+  ],
+  "provinceId": "andijan",
+  "group": "Sirdaryo havzasi",
+  "tier": 2,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "180 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KG, UZ"
+   ],
+   [
+    "Boshlanishi",
+    "Farg'ona va Oloy tizmalari (Qirg'iziston)"
+   ],
+   [
+    "Quyilishi",
+    "Sirdaryo (Baliqchi, Norin bilan qo'shilish)"
+   ]
+  ],
+  "descUz": "Sirdaryoni hosil qiluvchi ikkinchi yirik daryo. Andijon suv omborini to'ldirib, Farg'ona vodiysining sharqiy qismidan o'tadi va Norin bilan qo'shiladi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Kara_Darya",
+  "aliases": [
+   "qoradaryo",
+   "kara darya",
+   "karadarya",
+   "qoradaryo daryosi",
+   "қорадарё",
+   "карадарья"
+  ]
+ },
+ {
+  "id": "river-ohangaron",
+  "nameUz": "Ohangaron",
+  "shortUz": "Ohangaron",
+  "kind": "line",
+  "coords": [
+   [
+    41.298,
+    70.62
+   ],
+   [
+    41.12,
+    70.35
+   ],
+   [
+    41.01,
+    70.14
+   ],
+   [
+    40.91,
+    69.64
+   ],
+   [
+    40.96,
+    69.31
+   ],
+   [
+    40.86,
+    69.05
+   ],
+   [
+    40.768,
+    68.795
+   ]
+  ],
+  "labelPos": [
+   40.91,
+   69.64
+  ],
+  "provinceId": "tashkent",
+  "group": "Sirdaryo havzasi",
+  "tier": 2,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "236 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Toshkent, Namangan)"
+   ],
+   [
+    "Boshlanishi",
+    "Chotqol tizmasi janubiy yonbag'ri"
+   ],
+   [
+    "Quyilishi",
+    "Sirdaryo (Tuyabo'g'iz janubi-g'arbi)"
+   ]
+  ],
+  "descUz": "Angren va Ohangaron sanoat vodiylaridan oquvchi yirik o'ng irmoq. Unda Ohangaron va Tuyabo'g'iz (Toshkent dengizi) suv omborlari barpo etilgan.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Angren_River",
+  "aliases": [
+   "ohangaron",
+   "angren",
+   "ohangaron daryosi",
+   "angren river",
+   "оҳангарон",
+   "ахангаран",
+   "ангрен"
+  ]
+ },
+ {
+  "id": "river-chirchiq",
+  "nameUz": "Chirchiq",
+  "shortUz": "Chirchiq",
+  "kind": "line",
+  "coords": [
+   [
+    41.618,
+    70.055
+   ],
+   [
+    41.622,
+    69.948
+   ],
+   [
+    41.55,
+    69.77
+   ],
+   [
+    41.47,
+    69.58
+   ],
+   [
+    41.24,
+    69.33
+   ],
+   [
+    41.11,
+    69.06
+   ],
+   [
+    40.94,
+    68.76
+   ],
+   [
+    40.899,
+    68.708
+   ]
+  ],
+  "labelPos": [
+   41.24,
+   69.33
+  ],
+  "provinceId": "tashkent",
+  "group": "Sirdaryo havzasi",
+  "tier": 2,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "154 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Toshkent)"
+   ],
+   [
+    "Boshlanishi",
+    "Chorvoq suv ombori (Chotqol va Piskom qo'shilishi)"
+   ],
+   [
+    "Quyilishi",
+    "Sirdaryo (Chinoz yaqini)"
+   ]
+  ],
+  "descUz": "Toshkent vohasining asosiy hayot manbai. Chorvoqdan boshlanib, Xo'jakentda Ugomni qo'shib oladi va G'azalkent, Chirchiq, Toshkent hamda Yangiyo'l orqali Sirdaryoga quyiladi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Chirchik_River",
+  "aliases": [
+   "chirchiq",
+   "chirchik",
+   "chirchiq daryosi",
+   "чирчиқ",
+   "чирчик"
+  ]
+ },
+ {
+  "id": "river-keles",
+  "nameUz": "Keles",
+  "shortUz": "Keles",
+  "kind": "line",
+  "coords": [
+   [
+    41.78,
+    69.75
+   ],
+   [
+    41.65,
+    69.52
+   ],
+   [
+    41.46,
+    69.18
+   ],
+   [
+    41.32,
+    68.9
+   ],
+   [
+    41.15,
+    68.62
+   ],
+   [
+    40.975,
+    68.42
+   ]
+  ],
+  "labelPos": [
+   41.46,
+   69.18
+  ],
+  "provinceId": null,
+  "group": "Sirdaryo havzasi",
+  "tier": 2,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "241 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KZ, UZ"
+   ],
+   [
+    "Boshlanishi",
+    "Qorjontov tizmasi etaklari"
+   ],
+   [
+    "Quyilishi",
+    "Sirdaryo (Chinoz g'arbi)"
+   ]
+  ],
+  "descUz": "Qorjontov tog'laridan boshlanib, Toshkent viloyati shimoli va Qozog'istonning Sariog'och tumani chegaralari bo'ylab oqib, Sirdaryoga o'ngdan quyiladi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Keles_river",
+  "aliases": [
+   "keles",
+   "keles daryosi",
+   "келес"
+  ]
+ },
+ {
+  "id": "river-kofarnihon",
+  "nameUz": "Kofarnihon",
+  "shortUz": "Kofarnihon",
+  "kind": "line",
+  "coords": [
+   [
+    38.72,
+    69.32
+   ],
+   [
+    38.55,
+    69.02
+   ],
+   [
+    38.44,
+    68.78
+   ],
+   [
+    38.15,
+    68.38
+   ],
+   [
+    37.65,
+    68.18
+   ],
+   [
+    37.27,
+    68.13
+   ],
+   [
+    36.937,
+    68.015
+   ]
+  ],
+  "labelPos": [
+   37.65,
+   68.18
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Amudaryo havzasi",
+  "tier": 2,
+  "parentId": "river-amudaryo",
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "387 km"
+   ],
+   [
+    "Mamlakatlar",
+    "TJ, UZ"
+   ],
+   [
+    "Boshlanishi",
+    "Hisor tizmasi janubiy yonbag'ri"
+   ],
+   [
+    "Quyilishi",
+    "Amudaryo (Ayvaj / O'zbekiston chegarasi)"
+   ]
+  ],
+  "descUz": "Amudaryoning yirik o'ng irmog'i. Vahdat va Dushanbe vodiylaridan o'tib, quyi qismida O'zbekiston (Bobotog' etagi) va Tojikiston chegarasi bo'ylab Amudaryoga quyiladi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Kofarnihon",
+  "aliases": [
+   "kofarnihon",
+   "kafirnigan",
+   "kofarnihon daryosi",
+   "кофарнихон",
+   "кафирниган"
+  ]
+ },
+ {
+  "id": "river-surxondaryo",
+  "nameUz": "Surxondaryo",
+  "shortUz": "Surxondaryo",
+  "kind": "line",
+  "coords": [
+   [
+    38.311,
+    68.012
+   ],
+   [
+    38.24,
+    67.92
+   ],
+   [
+    38.01,
+    67.8
+   ],
+   [
+    37.82,
+    67.6
+   ],
+   [
+    37.51,
+    67.42
+   ],
+   [
+    37.28,
+    67.33
+   ],
+   [
+    37.205,
+    67.311
+   ]
+  ],
+  "labelPos": [
+   37.82,
+   67.6
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Amudaryo havzasi",
+  "tier": 2,
+  "parentId": "river-amudaryo",
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "175 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Surxondaryo)"
+   ],
+   [
+    "Boshlanishi",
+    "To'palangdaryo va Qoratog'daryo qo'shilishi"
+   ],
+   [
+    "Quyilishi",
+    "Amudaryo (Termiz shahri)"
+   ]
+  ],
+  "descUz": "Surxondaryo viloyatining bosh daryosi. Denov, Sho'rchi, Qumqo'rg'on va Jarqo'rg'on shaharlari orqali janubga oqib, Termizda Amudaryoga quyiladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%80%D1%85%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%8C%D1%8F",
+  "aliases": [
+   "surxondaryo",
+   "surkhandarya",
+   "surxondaryo daryosi",
+   "сурхондарё",
+   "сурхандарья"
+  ]
+ },
+ {
+  "id": "river-sheroboddaryo",
+  "nameUz": "Sheroboddaryo",
+  "shortUz": "Sheroboddaryo",
+  "kind": "line",
+  "coords": [
+   [
+    38.521,
+    67.291
+   ],
+   [
+    38.32,
+    67.08
+   ],
+   [
+    38.19,
+    67.02
+   ],
+   [
+    37.85,
+    67.02
+   ],
+   [
+    37.67,
+    67.01
+   ],
+   [
+    37.5,
+    67.06
+   ],
+   [
+    37.376,
+    67.005
+   ]
+  ],
+  "labelPos": [
+   37.85,
+   67.02
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Amudaryo havzasi",
+  "tier": 2,
+  "parentId": "river-amudaryo",
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "177 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Surxondaryo)"
+   ],
+   [
+    "Boshlanishi",
+    "Boysuntog' tizmasi (Machay)"
+   ],
+   [
+    "Quyilishi",
+    "Amudaryo (Qorasuv yo'nalishi)"
+   ]
+  ],
+  "descUz": "Yuqori oqimida Machaydaryo deb ataladi. Darband (Temir darvoza) darasi va Sherobod shahri orqali o'tib, janubda Amudaryoga tutashadi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A8%D0%B5%D1%80%D0%B0%D0%B1%D0%B0%D0%B4_(%D1%80%D0%B5%D0%BA%D0%B0)",
+  "aliases": [
+   "sheroboddaryo",
+   "sherobod",
+   "sherabad",
+   "sherabaddarya",
+   "шерободдарё",
+   "шерабад"
+  ]
+ },
+ {
+  "id": "river-tanxozdaryo",
+  "nameUz": "Tanxozdaryo",
+  "shortUz": "Tanxozdaryo",
+  "kind": "line",
+  "coords": [
+   [
+    38.94,
+    67.52
+   ],
+   [
+    38.97,
+    67.15
+   ],
+   [
+    38.97,
+    66.81
+   ],
+   [
+    39.02,
+    66.72
+   ],
+   [
+    39.056,
+    66.64
+   ]
+  ],
+  "labelPos": [
+   38.97,
+   67.15
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Amudaryo havzasi",
+  "tier": 2,
+  "parentId": "river-qashqadaryo",
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "93 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Qashqadaryo)"
+   ],
+   [
+    "Boshlanishi",
+    "Hisor tizmasi g'arbiy yonbag'ri"
+   ],
+   [
+    "Quyilishi",
+    "Qashqadaryo (Chiroqchi sharqi)"
+   ]
+  ],
+  "descUz": "Hisor tizmasidan boshlanib, o'rta-quyi oqimida Yakkabog' daryosini chapdan qo'shib oladi va Qashqadaryoga quyiladi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Tankhazy-Darya",
+  "aliases": [
+   "tanxozdaryo",
+   "tanxoz",
+   "tankhazydarya",
+   "tankhozdarya",
+   "танхоздарё",
+   "танхазыдарья"
+  ]
+ },
+ {
+  "id": "river-guzordaryo",
+  "nameUz": "G'uzordaryo",
+  "shortUz": "G'uzordaryo",
+  "kind": "line",
+  "coords": [
+   [
+    38.528,
+    66.419
+   ],
+   [
+    38.62,
+    66.25
+   ],
+   [
+    38.74,
+    66.12
+   ],
+   [
+    38.861,
+    66
+   ]
+  ],
+  "labelPos": [
+   38.68,
+   66.18
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Amudaryo havzasi",
+  "tier": 2,
+  "parentId": "river-qashqadaryo",
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "86 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Qashqadaryo)"
+   ],
+   [
+    "Boshlanishi",
+    "Pachkamar (Katta va Kichik O'radaryo qo'shilishi)"
+   ],
+   [
+    "Quyilishi",
+    "Qashqadaryo (Qarshi sharqi)"
+   ]
+  ],
+  "descUz": "Pachkamar suv ombori hududida Katta va Kichik O'radaryo qo'shilishidan hosil bo'lib, G'uzor shahri orqali Qashqadaryoga quyiladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%93%D1%83%D0%B7%D0%B0%D1%80%D0%B4%D0%B0%D1%80%D1%8C%D1%8F",
+  "aliases": [
+   "guzordaryo",
+   "g'uzordaryo",
+   "guzor",
+   "guzardarya",
+   "ғузордарё",
+   "гузардарья"
+  ]
+ },
+ {
+  "id": "river-sangzor",
+  "nameUz": "Sangzor",
+  "shortUz": "Sangzor",
+  "kind": "line",
+  "coords": [
+   [
+    39.65,
+    68.18
+   ],
+   [
+    39.78,
+    67.85
+   ],
+   [
+    39.96,
+    67.65
+   ],
+   [
+    40.12,
+    67.84
+   ],
+   [
+    40.32,
+    67.74
+   ],
+   [
+    40.52,
+    67.62
+   ]
+  ],
+  "labelPos": [
+   40.32,
+   67.74
+  ],
+  "provinceId": "jizzakh",
+  "group": "Zarafshon va boshqa havzalar",
+  "tier": 2,
+  "parentId": null,
+  "info": [
+   [
+    "Turi",
+    "Yirik irmoq"
+   ],
+   [
+    "Uzunligi",
+    "198 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Jizzax)"
+   ],
+   [
+    "Boshlanishi",
+    "Turkiston va Molguzar tizmalari"
+   ],
+   [
+    "Quyilishi",
+    "Tuzkon ko'li (Aydar-Arnasoy tizimi)"
+   ]
+  ],
+  "descUz": "Baxmal, G'allaorol, mashhur Ilono'tti (Temurlang darvozasi) darasi va Jizzax shahri orqali oqib, Tuzkon ko'liga quyiladi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Sanzar",
+  "aliases": [
+   "sangzor",
+   "sanzar",
+   "sanzor",
+   "sangzor daryosi",
+   "сангзор",
+   "санзар"
+  ]
+ },
+ {
+  "id": "river-chotqol",
+  "nameUz": "Chotqol",
+  "shortUz": "Chotqol",
+  "kind": "line",
+  "coords": [
+   [
+    42.06,
+    71.65
+   ],
+   [
+    41.88,
+    71.2
+   ],
+   [
+    41.72,
+    70.72
+   ],
+   [
+    41.6,
+    70.35
+   ],
+   [
+    41.58,
+    70.12
+   ],
+   [
+    41.618,
+    70.055
+   ]
+  ],
+  "labelPos": [
+   41.72,
+   70.72
+  ],
+  "provinceId": "tashkent",
+  "group": "Sirdaryo havzasi",
+  "tier": 3,
+  "parentId": "river-chirchiq",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "217 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KG, UZ"
+   ],
+   [
+    "Boshlanishi",
+    "Talas va Chotqol tizmalari (Qirg'iziston)"
+   ],
+   [
+    "Quyilishi",
+    "Chorvoq suv ombori (Chirchiq boshlanishi)"
+   ]
+  ],
+  "descUz": "Chirchiq daryosini hosil qiluvchi eng yirik irmoq. Go'zal tog' daralari va Burchmulla orqali Chorvoq suv omboriga quyiladi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Chatkal_River",
+  "aliases": [
+   "chotqol",
+   "chatqol",
+   "chatkal",
+   "chotqol daryosi",
+   "чотқол",
+   "чаткал"
+  ]
+ },
+ {
+  "id": "river-piskom",
+  "nameUz": "Piskom",
+  "shortUz": "Piskom",
+  "kind": "line",
+  "coords": [
+   [
+    42.1,
+    70.82
+   ],
+   [
+    41.94,
+    70.56
+   ],
+   [
+    41.82,
+    70.38
+   ],
+   [
+    41.7,
+    70.18
+   ],
+   [
+    41.618,
+    70.055
+   ]
+  ],
+  "labelPos": [
+   41.88,
+   70.48
+  ],
+  "provinceId": "tashkent",
+  "group": "Sirdaryo havzasi",
+  "tier": 3,
+  "parentId": "river-chirchiq",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "70 km (149 km)"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Toshkent)"
+   ],
+   [
+    "Boshlanishi",
+    "Piskom va Ugom tizmalari (Maydontol + Oygaing)"
+   ],
+   [
+    "Quyilishi",
+    "Chorvoq suv ombori (Chirchiq boshlanishi)"
+   ]
+  ],
+  "descUz": "G'arbiy Tyan-Shandagi eng sersuv tog' daryolaridan biri. Piskom vodiysi bo'ylab oqib, Chotqol bilan birga Chorvoq va Chirchiqni to'yintiradi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Pskem_River",
+  "aliases": [
+   "piskom",
+   "pskom",
+   "pskem",
+   "piskom daryosi",
+   "писком",
+   "пскем"
+  ]
+ },
+ {
+  "id": "river-ugom",
+  "nameUz": "Ugom",
+  "shortUz": "Ugom",
+  "kind": "line",
+  "coords": [
+   [
+    42.05,
+    70.3
+   ],
+   [
+    41.88,
+    70.15
+   ],
+   [
+    41.75,
+    70.02
+   ],
+   [
+    41.622,
+    69.948
+   ]
+  ],
+  "labelPos": [
+   41.88,
+   70.15
+  ],
+  "provinceId": "tashkent",
+  "group": "Sirdaryo havzasi",
+  "tier": 3,
+  "parentId": "river-chirchiq",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "68,5 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KZ, UZ"
+   ],
+   [
+    "Boshlanishi",
+    "Ugom tizmasi janubiy yonbag'ri"
+   ],
+   [
+    "Quyilishi",
+    "Chirchiq (Xo'jakent yaqini)"
+   ]
+  ],
+  "descUz": "Ugom-Chotqol milliy bog'i bo'ylab oquvchi tiniq tog' daryosi. Xo'jakent yaqinida Chirchiq daryosiga o'ngdan qo'shiladi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Ugam_river",
+  "aliases": [
+   "ugom",
+   "ugam",
+   "ugom daryosi",
+   "угом",
+   "угам"
+  ]
+ },
+ {
+  "id": "river-kosonsoy",
+  "nameUz": "Kosonsoy",
+  "shortUz": "Kosonsoy",
+  "kind": "line",
+  "coords": [
+   [
+    41.541,
+    70.807
+   ],
+   [
+    41.36,
+    71.22
+   ],
+   [
+    41.25,
+    71.55
+   ],
+   [
+    41,
+    71.52
+   ],
+   [
+    40.873,
+    71.518
+   ]
+  ],
+  "labelPos": [
+   41.25,
+   71.55
+  ],
+  "provinceId": "namangan",
+  "group": "Sirdaryo havzasi",
+  "tier": 3,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "127 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KG, UZ (Namangan)"
+   ],
+   [
+    "Boshlanishi",
+    "Chotqol tizmasi janubiy yonbag'ri"
+   ],
+   [
+    "Quyilishi",
+    "Sirdaryo (To'raqo'rg'on janubi)"
+   ]
+  ],
+  "descUz": "Qirg'izistondagi Orto-To'qoy (Kosonsoy) suv ombori va Namangan viloyatining Kosonsoy hamda To'raqo'rg'on tumanlari orqali Sirdaryoga quyiladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%81%D0%B0%D0%BD%D1%81%D0%B0%D0%B9_(%D1%80%D0%B5%D0%BA%D0%B0)",
+  "aliases": [
+   "kosonsoy",
+   "kasansay",
+   "kosonsoy daryosi",
+   "косонсой",
+   "касансай"
+  ]
+ },
+ {
+  "id": "river-govasoy",
+  "nameUz": "G'ovasoy",
+  "shortUz": "G'ovasoy",
+  "kind": "line",
+  "coords": [
+   [
+    41.468,
+    70.75
+   ],
+   [
+    41.26,
+    70.95
+   ],
+   [
+    41.1,
+    71.1
+   ],
+   [
+    40.96,
+    71.16
+   ],
+   [
+    40.841,
+    71.147
+   ]
+  ],
+  "labelPos": [
+   41.1,
+   71.1
+  ],
+  "provinceId": "namangan",
+  "group": "Sirdaryo havzasi",
+  "tier": 3,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "96 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KG, UZ (Namangan)"
+   ],
+   [
+    "Boshlanishi",
+    "Chotqol tizmasi (Qirg'iziston / Namangan)"
+   ],
+   [
+    "Quyilishi",
+    "Sirdaryo (Chust janubi)"
+   ]
+  ],
+  "descUz": "Chotqol tog'laridan boshlanib, G'ova qishlog'i va Chust tumani hududlaridan o'tib Sirdaryoga o'ngdan qo'shiladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%93%D0%B0%D0%B2%D0%B0%D1%81%D0%B0%D0%B9",
+  "aliases": [
+   "govasoy",
+   "g'ovasoy",
+   "gavasay",
+   "gavasoy",
+   "ғовасой",
+   "гавасай"
+  ]
+ },
+ {
+  "id": "river-chodaksoy",
+  "nameUz": "Chodaksoy",
+  "shortUz": "Chodaksoy",
+  "kind": "line",
+  "coords": [
+   [
+    41.167,
+    70.707
+   ],
+   [
+    41.05,
+    70.74
+   ],
+   [
+    40.9,
+    70.78
+   ],
+   [
+    40.724,
+    70.816
+   ]
+  ],
+  "labelPos": [
+   40.96,
+   70.76
+  ],
+  "provinceId": "namangan",
+  "group": "Sirdaryo havzasi",
+  "tier": 3,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "55 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Namangan, Pop)"
+   ],
+   [
+    "Boshlanishi",
+    "Qurama tizmasi sharqiy yonbag'ri"
+   ],
+   [
+    "Quyilishi",
+    "Sirdaryo (Pop / Pungon janubi)"
+   ]
+  ],
+  "descUz": "Mashhur Chodak turizm qishlog'i va Pop tumani hududlaridan oqib o'tib, Sirdaryoga o'ngdan quyiluvchi tog' soyi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B0%D0%B4%D0%B0%D0%BA_(%D1%80%D0%B5%D0%BA%D0%B0)",
+  "aliases": [
+   "chodaksoy",
+   "chodak",
+   "chadaksay",
+   "chadak",
+   "чодаксой",
+   "чадак",
+   "чадаксай"
+  ]
+ },
+ {
+  "id": "river-isfara",
+  "nameUz": "Isfara",
+  "shortUz": "Isfara",
+  "kind": "line",
+  "coords": [
+   [
+    39.63,
+    70.56
+   ],
+   [
+    39.85,
+    70.58
+   ],
+   [
+    40.12,
+    70.63
+   ],
+   [
+    40.32,
+    70.62
+   ],
+   [
+    40.44,
+    70.61
+   ],
+   [
+    40.6,
+    70.68
+   ]
+  ],
+  "labelPos": [
+   40.12,
+   70.63
+  ],
+  "provinceId": "fergana",
+  "group": "Sirdaryo havzasi",
+  "tier": 3,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "130 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KG, TJ, UZ"
+   ],
+   [
+    "Boshlanishi",
+    "Turkiston tizmasi muzliklari"
+   ],
+   [
+    "Quyilishi",
+    "Beshariq / Sirdaryo havzasi"
+   ]
+  ],
+  "descUz": "Qirg'iziston, Tojikiston (Vorux va Isfara) hamda O'zbekistonning Beshariq tumanidan oqib o'tuvchi transchegaraviy tog' daryosi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Isfara_River",
+  "aliases": [
+   "isfara",
+   "isfara daryosi",
+   "isfara river",
+   "исфара"
+  ]
+ },
+ {
+  "id": "river-sox",
+  "nameUz": "So'x",
+  "shortUz": "So'x",
+  "kind": "line",
+  "coords": [
+   [
+    39.642,
+    70.967
+   ],
+   [
+    39.96,
+    71.12
+   ],
+   [
+    40.22,
+    71.06
+   ],
+   [
+    40.42,
+    70.98
+   ],
+   [
+    40.66,
+    70.92
+   ]
+  ],
+  "labelPos": [
+   40.22,
+   71.06
+  ],
+  "provinceId": "fergana",
+  "group": "Sirdaryo havzasi",
+  "tier": 3,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "124 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KG, UZ (Farg'ona)"
+   ],
+   [
+    "Boshlanishi",
+    "Oloy tizmasi muzliklari (Qirg'iziston)"
+   ],
+   [
+    "Quyilishi",
+    "Qo'qon vohasi / Sirdaryo havzasi"
+   ]
+  ],
+  "descUz": "Farg'ona vodiysining janubidagi eng sersuv tog' daryosi. So'x tumani va Qo'qon-Rishton vohasini sug'orib, Sirdaryo havzasiga kiradi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D1%85_(%D1%80%D0%B5%D0%BA%D0%B0)",
+  "aliases": [
+   "sox",
+   "so'x",
+   "sokh",
+   "sox daryosi",
+   "сўх",
+   "сох"
+  ]
+ },
+ {
+  "id": "river-shohimardonsoy",
+  "nameUz": "Shohimardonsoy",
+  "shortUz": "Shohimardonsoy",
+  "kind": "line",
+  "coords": [
+   [
+    39.991,
+    71.806
+   ],
+   [
+    40.13,
+    71.73
+   ],
+   [
+    40.18,
+    71.73
+   ],
+   [
+    40.38,
+    71.78
+   ],
+   [
+    40.47,
+    71.72
+   ],
+   [
+    40.65,
+    71.56
+   ]
+  ],
+  "labelPos": [
+   40.38,
+   71.78
+  ],
+  "provinceId": "fergana",
+  "group": "Sirdaryo havzasi",
+  "tier": 3,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "112 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ, KG (Farg'ona)"
+   ],
+   [
+    "Boshlanishi",
+    "Oloy tizmasi (Shohimardon — Oqsuv va Ko'ksuv)"
+   ],
+   [
+    "Quyilishi",
+    "Marg'ilon / Sirdaryo havzasi"
+   ]
+  ],
+  "descUz": "Shohimardon, Qadamjoy, Vodil, Farg'ona va Marg'ilon shaharlari (Marg'ilonsoy) orqali oqib o'tuvchi Farg'ona vodiysining mashhur daryosi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A8%D0%B0%D1%85%D0%B8%D0%BC%D0%B0%D1%80%D0%B4%D0%B0%D0%BD_(%D1%80%D0%B5%D0%BA%D0%B0)",
+  "aliases": [
+   "shohimardonsoy",
+   "shohimardon",
+   "shaximardan",
+   "shakhimardan",
+   "margilonsoy",
+   "шоҳимардонсой",
+   "шахимардан"
+  ]
+ },
+ {
+  "id": "river-isfaramsoy",
+  "nameUz": "Isfaramsoy",
+  "shortUz": "Isfaramsoy",
+  "kind": "line",
+  "coords": [
+   [
+    39.703,
+    72.013
+   ],
+   [
+    39.95,
+    72.08
+   ],
+   [
+    40.22,
+    72.05
+   ],
+   [
+    40.3,
+    71.97
+   ],
+   [
+    40.454,
+    71.811
+   ]
+  ],
+  "labelPos": [
+   40.12,
+   72.06
+  ],
+  "provinceId": "fergana",
+  "group": "Sirdaryo havzasi",
+  "tier": 3,
+  "parentId": "river-sirdaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "122 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KG, UZ (Farg'ona)"
+   ],
+   [
+    "Boshlanishi",
+    "Oloy tizmasi shimoliy yonbag'ri"
+   ],
+   [
+    "Quyilishi",
+    "Quvasoy / Farg'ona (Sirdaryo havzasi)"
+   ]
+  ],
+  "descUz": "Oloy tog'larining muzliklaridan boshlanib, Uchqo'rg'on (KG), Quvasoy va Farg'ona vohasini suv bilan ta'minlovchi daryo.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%98%D1%81%D1%84%D0%B0%D0%B9%D1%80%D0%B0%D0%BC%D1%81%D0%B0%D0%B9",
+  "aliases": [
+   "isfaramsoy",
+   "isfayramsoy",
+   "isfayramsay",
+   "isfayram",
+   "исфарамсой",
+   "исфайрамсай"
+  ]
+ },
+ {
+  "id": "river-oqboyra",
+  "nameUz": "Oqbo'yra",
+  "shortUz": "Oqbo'yra",
+  "kind": "line",
+  "coords": [
+   [
+    39.979,
+    73.004
+   ],
+   [
+    40.3,
+    72.92
+   ],
+   [
+    40.53,
+    72.8
+   ],
+   [
+    40.67,
+    72.61
+   ],
+   [
+    40.76,
+    72.42
+   ]
+  ],
+  "labelPos": [
+   40.3,
+   72.92
+  ],
+  "provinceId": "andijan",
+  "group": "Zarafshon va boshqa havzalar",
+  "tier": 3,
+  "parentId": "river-qoradaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "148 km"
+   ],
+   [
+    "Mamlakatlar",
+    "KG, UZ (Andijon)"
+   ],
+   [
+    "Boshlanishi",
+    "Oloy tizmasi shimoliy yonbag'ri (Qirg'iziston)"
+   ],
+   [
+    "Quyilishi",
+    "Shahrixonsoy / Qoradaryo havzasi"
+   ]
+  ],
+  "descUz": "Papan suv ombori va O'sh shahri orqali oqib o'tib, O'zbekistonning Andijon viloyati hududiga kirib keluvchi transchegaraviy daryo.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BA-%D0%91%D1%83%D1%83%D1%80%D0%B0_(%D1%80%D0%B5%D0%BA%D0%B0)",
+  "aliases": [
+   "oqboyra",
+   "oqbo'yra",
+   "oqburasoy",
+   "akbuura",
+   "ak-buura",
+   "akbura",
+   "оқбўйра",
+   "ак-буура"
+  ]
+ },
+ {
+  "id": "river-topalangdaryo",
+  "nameUz": "To'palangdaryo",
+  "shortUz": "To'palangdaryo",
+  "kind": "line",
+  "coords": [
+   [
+    38.978,
+    67.57
+   ],
+   [
+    38.75,
+    67.74
+   ],
+   [
+    38.55,
+    67.85
+   ],
+   [
+    38.41,
+    67.95
+   ],
+   [
+    38.311,
+    68.012
+   ]
+  ],
+  "labelPos": [
+   38.68,
+   67.78
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Amudaryo havzasi",
+  "tier": 3,
+  "parentId": "river-surxondaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "112 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Surxondaryo)"
+   ],
+   [
+    "Boshlanishi",
+    "Hisor tizmasi janubiy yonbag'ri"
+   ],
+   [
+    "Quyilishi",
+    "Surxondaryo (Denov shimoli)"
+   ]
+  ],
+  "descUz": "Hisor tog'lari qor-muzliklaridan to'yinadigan sersuv daryo. Unda To'palang suv ombori va GES qurilgan; Qoratog'daryo bilan qo'shilib Surxondaryoni hosil qiladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A2%D1%83%D0%BF%D0%B0%D0%BB%D0%B0%D0%BD%D0%B3%D0%B4%D0%B0%D1%80%D1%8C%D1%8F",
+  "aliases": [
+   "topalangdaryo",
+   "to'palangdaryo",
+   "topalang",
+   "tupalang",
+   "tupalangdarya",
+   "тупаланг",
+   "тупалангдарья"
+  ]
+ },
+ {
+  "id": "river-oqdaryo",
+  "nameUz": "Oqdaryo",
+  "shortUz": "Oqdaryo",
+  "kind": "line",
+  "coords": [
+   [
+    39.027,
+    67.661
+   ],
+   [
+    39.04,
+    67.32
+   ],
+   [
+    39.06,
+    67
+   ],
+   [
+    39.097,
+    66.749
+   ]
+  ],
+  "labelPos": [
+   39.04,
+   67.32
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Amudaryo havzasi",
+  "tier": 3,
+  "parentId": "river-qashqadaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "154 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Qashqadaryo)"
+   ],
+   [
+    "Boshlanishi",
+    "Hisor tizmasi (Severtsov muzligi)"
+   ],
+   [
+    "Quyilishi",
+    "Qashqadaryo (Shahrisabz g'arbi)"
+   ]
+  ],
+  "descUz": "Qashqadaryoning eng sersuv chap irmog'i (Oqsuv / Oqdaryo). Hisorak suv ombori va Shahrisabz orqali Qashqadaryoga quyiladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BA%D0%B4%D0%B0%D1%80%D1%8C%D1%8F_(%D0%BF%D1%80%D0%B8%D1%82%D0%BE%D0%BA_%D0%9A%D0%B0%D1%88%D0%BA%D0%B0%D0%B4%D0%B0%D1%80%D1%8C%D0%B8)",
+  "aliases": [
+   "oqdaryo",
+   "oqsuv",
+   "akdarya",
+   "aksu",
+   "оқдарё",
+   "акдарья",
+   "оксув"
+  ]
+ },
+ {
+  "id": "river-jinnidaryo",
+  "nameUz": "Jinnidaryo",
+  "shortUz": "Jinnidaryo",
+  "kind": "line",
+  "coords": [
+   [
+    39.177,
+    67.477
+   ],
+   [
+    39.17,
+    67.22
+   ],
+   [
+    39.184,
+    66.986
+   ]
+  ],
+  "labelPos": [
+   39.17,
+   67.22
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Amudaryo havzasi",
+  "tier": 3,
+  "parentId": "river-qashqadaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "57 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Qashqadaryo)"
+   ],
+   [
+    "Boshlanishi",
+    "Hisor va Zarafshon tizmalari tutashuvi"
+   ],
+   [
+    "Quyilishi",
+    "Qashqadaryo (Kitob sharqi)"
+   ]
+  ],
+  "descUz": "Jo'shqin oqimi sababli 'Jinnidaryo' (Jindidaryo) deb nomlangan tog' daryosi; Kitob qo'riqxonasi yaqinidan oqib Qashqadaryoga quyiladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%B8%D0%BD%D0%B4%D1%8B%D0%B4%D0%B0%D1%80%D1%8C%D1%8F",
+  "aliases": [
+   "jinnidaryo",
+   "jindidaryo",
+   "djindydarya",
+   "dzhindydarya",
+   "жиннидарё",
+   "джиндыдарья"
+  ]
+ },
+ {
+  "id": "river-yakkabog",
+  "nameUz": "Yakkabog' daryo",
+  "shortUz": "Yakkabog' d.",
+  "kind": "line",
+  "coords": [
+   [
+    38.753,
+    67.534
+   ],
+   [
+    38.86,
+    67.18
+   ],
+   [
+    38.94,
+    66.92
+   ],
+   [
+    38.97,
+    66.81
+   ]
+  ],
+  "labelPos": [
+   38.86,
+   67.18
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Amudaryo havzasi",
+  "tier": 3,
+  "parentId": "river-tanxozdaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "99 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Qashqadaryo)"
+   ],
+   [
+    "Boshlanishi",
+    "Hisor tizmasi g'arbiy yonbag'ri"
+   ],
+   [
+    "Quyilishi",
+    "Tanxozdaryo (Yakkabog' shimoli-g'arbi)"
+   ]
+  ],
+  "descUz": "Yuqori oqimida Qizildaryo deb ataladi; Yakkabog' tumani bog'larini sug'orib, quyi qismida Tanxozdaryoga quyiladi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Yakkabag-darya",
+  "aliases": [
+   "yakkabog",
+   "yakkabog'",
+   "yakkabog daryo",
+   "yakkabogdaryo",
+   "yakkabagdarya",
+   "яккабоғ",
+   "яккабагдарья"
+  ]
+ },
+ {
+  "id": "river-katta_oradaryo",
+  "nameUz": "Katta O'radaryo",
+  "shortUz": "Katta O'radaryo",
+  "kind": "line",
+  "coords": [
+   [
+    38.665,
+    67.321
+   ],
+   [
+    38.62,
+    66.95
+   ],
+   [
+    38.58,
+    66.65
+   ],
+   [
+    38.528,
+    66.419
+   ]
+  ],
+  "labelPos": [
+   38.62,
+   66.95
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Amudaryo havzasi",
+  "tier": 3,
+  "parentId": "river-guzordaryo",
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "113 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Qashqadaryo)"
+   ],
+   [
+    "Boshlanishi",
+    "Hisor tizmasi (Xarkush dovoni)"
+   ],
+   [
+    "Quyilishi",
+    "G'uzordaryo (Pachkamar suv ombori)"
+   ]
+  ],
+  "descUz": "Dehqonobod va Qamashi tog'laridan oqib tushib, Pachkamar hududida Kichik O'radaryo bilan qo'shilib G'uzordaryoni hosil qiladi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D1%82%D0%B0-%D0%A3%D1%80%D0%B0%D0%B4%D0%B0%D1%80%D1%8C%D1%8F",
+  "aliases": [
+   "katta oradaryo",
+   "katta o'radaryo",
+   "katta uradarya",
+   "oradaryo",
+   "катта ўрадарё",
+   "катта-урадарья"
+  ]
+ },
+ {
+  "id": "river-zominsuv",
+  "nameUz": "Zominsuv",
+  "shortUz": "Zominsuv",
+  "kind": "line",
+  "coords": [
+   [
+    39.66,
+    68.5
+   ],
+   [
+    39.84,
+    68.42
+   ],
+   [
+    39.96,
+    68.4
+   ],
+   [
+    40.027,
+    68.433
+   ]
+  ],
+  "labelPos": [
+   39.84,
+   68.42
+  ],
+  "provinceId": "jizzakh",
+  "group": "Zarafshon va boshqa havzalar",
+  "tier": 3,
+  "parentId": null,
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "58 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Jizzax)"
+   ],
+   [
+    "Boshlanishi",
+    "Turkiston tizmasi shimoliy yonbag'ri"
+   ],
+   [
+    "Quyilishi",
+    "Mirzacho'l tekisligi (Zomin)"
+   ]
+  ],
+  "descUz": "Zomin milliy tabiat bog'ining archazor daralaridan boshlanib, Duoba, Zomin suv ombori va Zomin shaharchasi orqali oqadi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B0%D0%BC%D0%B8%D0%BD%D1%81%D1%83",
+  "aliases": [
+   "zominsuv",
+   "zomin",
+   "zaaminsu",
+   "zaminsu",
+   "зоминсув",
+   "зааминсу"
+  ]
+ },
+ {
+  "id": "river-qalamjarsoy",
+  "nameUz": "Qalamjarsoy",
+  "shortUz": "Qalamjarsoy",
+  "kind": "line",
+  "coords": [
+   [
+    40.412,
+    66.503
+   ],
+   [
+    40.48,
+    66.15
+   ],
+   [
+    40.7,
+    65.65
+   ],
+   [
+    40.924,
+    65.226
+   ]
+  ],
+  "labelPos": [
+   40.7,
+   65.65
+  ],
+  "provinceId": "navoi",
+  "group": "Zarafshon va boshqa havzalar",
+  "tier": 3,
+  "parentId": null,
+  "info": [
+   [
+    "Turi",
+    "Tog' irmog'i / soy"
+   ],
+   [
+    "Uzunligi",
+    "121 km"
+   ],
+   [
+    "Mamlakatlar",
+    "UZ (Samarqand, Navoiy)"
+   ],
+   [
+    "Boshlanishi",
+    "Nurota tog'lari (Qo'shrabot / Jo'sh)"
+   ],
+   [
+    "Quyilishi",
+    "Qizilqum etagi (Navoiy viloyati)"
+   ]
+  ],
+  "descUz": "Nurota tog'laridan shimoli-g'arbga tomon Qizilqum etaklarigacha cho'zilgan eng uzun tog'oldi soylaridan biri.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D0%B6%D0%B0%D1%80",
+  "aliases": [
+   "qalamjarsoy",
+   "qalamjar",
+   "kalamdzhar",
+   "kalamjar",
+   "қаламжарсой",
+   "каламджар"
+  ]
+ }
 ]

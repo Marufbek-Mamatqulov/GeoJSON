@@ -1,17 +1,1729 @@
 [
-  { "id":"chimgan",      "nameUz":"Chimgan tog'i",           "nameRu":"Горы Чимган",             "nameEn":"Chimgan Mountains",       "provinceId":"tashkent",      "lat":41.555,"lng":70.003, "descUz":"G'arbiy Tyan-Shan, 3309 m. Mashhur tog'-kurort hududi." },
-  { "id":"beldersoy",    "nameUz":"Beldersoy tog'i",         "nameRu":"Горы Белдерсай",          "nameEn":"Beldersoy Mountains",     "provinceId":"tashkent",      "lat":41.580,"lng":70.060, "descUz":"Chimgan yaqinida, 2834 m. Qishki sport markazi." },
-  { "id":"ugam",         "nameUz":"Ugam tog' tizimi",        "nameRu":"Хребет Угам",             "nameEn":"Ugam Range",              "provinceId":"tashkent",      "lat":41.630,"lng":69.600, "descUz":"G'arbiy Tyan-Shan tizimining bir qismi." },
-  { "id":"pskem",        "nameUz":"Pskem tog' tizimi",       "nameRu":"Хребет Пскем",            "nameEn":"Pskem Range",             "provinceId":"tashkent",      "lat":41.840,"lng":70.100, "descUz":"Pskem daryosi havzasidagi baland tog' tizmasi." },
-  { "id":"chatkal",      "nameUz":"Chatkal tog' tizimi",     "nameRu":"Чаткальский хребет",      "nameEn":"Chatkal Range",           "provinceId":"tashkent",      "lat":41.350,"lng":70.400, "descUz":"Milliy bog' hududi. Qirg'iziston chegarasi bo'ylab cho'zilgan." },
-  { "id":"qurama",       "nameUz":"Qurama tog' tizimi",      "nameRu":"Хребет Кураминский",      "nameEn":"Kurama Range",            "provinceId":"tashkent",      "lat":40.800,"lng":69.900, "descUz":"Toshkent va Namangan viloyatlari chegarasida joylashgan." },
-  { "id":"nurotau",      "nameUz":"Nurotau tog'lari",        "nameRu":"Горы Нуратау",            "nameEn":"Nuratau Mountains",       "provinceId":"navoi",         "lat":40.560,"lng":65.700, "descUz":"O'rta Osiyodagi eng izolyatsiyalangan tog' tizimi. Biosfera zaxirasi." },
-  { "id":"zarafshon-r",  "nameUz":"Zarafshon tog' tizimi",  "nameRu":"Зарафшанский хребет",     "nameEn":"Zerafshan Range",         "provinceId":"samarkand",     "lat":39.700,"lng":67.200, "descUz":"Zarafshon daryosining manbai. Tojikiston bilan chegarada." },
-  { "id":"turkiston-r",  "nameUz":"Turkiston tog' tizimi",  "nameRu":"Туркестанский хребет",    "nameEn":"Turkistan Range",         "provinceId":"samarkand",     "lat":39.500,"lng":67.500, "descUz":"Janubiy O'zbekistondagi yirik tog' tizmasi." },
-  { "id":"hisor-r",      "nameUz":"Hisor tog' tizimi",      "nameRu":"Гиссарский хребет",       "nameEn":"Hissar Range",            "provinceId":"kashkadarya",   "lat":38.800,"lng":66.800, "descUz":"O'zbekiston va Tojikiston chegarasidagi baland tog' tizmasi." },
-  { "id":"kuhitang",     "nameUz":"Ko'hitang tog'lari",     "nameRu":"Горы Кугитанг",           "nameEn":"Kugitang Mountains",      "provinceId":"surkhandarya",  "lat":38.100,"lng":66.800, "descUz":"3139 m. Surxondaryo viloyatidagi eng baland nuqta. Turkmaniston chegarasida." },
-  { "id":"bobotog",      "nameUz":"Bobotog' tog'lari",      "nameRu":"Горы Бабатаг",            "nameEn":"Babatag Mountains",       "provinceId":"surkhandarya",  "lat":38.000,"lng":67.500, "descUz":"Surxondaryo janubidagi o'rta balandlikdagi tog' tizmasi." },
-  { "id":"baysun-r",     "nameUz":"Boysung tog'lari",       "nameRu":"Байсунские горы",         "nameEn":"Baysun Mountains",        "provinceId":"surkhandarya",  "lat":38.200,"lng":67.200, "descUz":"Boysung tuman atrofidagi tog'li hudud. Qadimiy madaniyat maskani." },
-  { "id":"aktosh",       "nameUz":"Aktosh cho'qqisi",       "nameRu":"Пик Актош",               "nameEn":"Aktosh Peak",             "provinceId":"namangan",      "lat":41.100,"lng":71.800, "descUz":"Namangan viloyatidagi tog' cho'qqisi." },
-  { "id":"molguzar",     "nameUz":"Molguzar tog'lari",      "nameRu":"Горы Малгузар",           "nameEn":"Malguzar Mountains",      "provinceId":"jizzakh",       "lat":40.300,"lng":67.500, "descUz":"Jizzax viloyatidagi tog' tizmasi. Nurotau bilan tutashadi." }
+ {
+  "id": "range-talas",
+  "nameUz": "Talas Olatovi",
+  "shortUz": "Talas",
+  "kind": "line",
+  "coords": [
+   [
+    42.54,
+    70.72
+   ],
+   [
+    42.44,
+    71.05
+   ],
+   [
+    42.36,
+    71.45
+   ],
+   [
+    42.31,
+    71.85
+   ],
+   [
+    42.26,
+    72.3
+   ],
+   [
+    42.2,
+    72.75
+   ],
+   [
+    42.16,
+    73.15
+   ]
+  ],
+  "labelPos": [
+   42.31,
+   71.85
+  ],
+  "provinceId": null,
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "G'arbiy Tyan-Shan"
+   ],
+   [
+    "Uzunligi",
+    "270 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "4 482 m (Manas)"
+   ],
+   [
+    "Hudud",
+    "KG / KZ / UZ"
+   ]
+  ],
+  "descUz": "G'arbiy Tyan-Shandagi yirik tizma. Maydontol tarmog'i orqali O'zbekiston chegarasiga tutashadi; undan Piskom va Talas daryolari boshlanadi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B0%D0%BB%D0%B0%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%90%D0%BB%D0%B0%D1%82%D0%B0%D1%83",
+  "aliases": [
+   "talas",
+   "talas olatovi",
+   "talas alatau",
+   "talasskiy alatau",
+   "талас",
+   "таласский алатау"
+  ]
+ },
+ {
+  "id": "range-ugom_r",
+  "nameUz": "Ugom tizmasi",
+  "shortUz": "Ugom",
+  "kind": "line",
+  "coords": [
+   [
+    42.28,
+    70.64
+   ],
+   [
+    42.16,
+    70.48
+   ],
+   [
+    42.06,
+    70.35
+   ],
+   [
+    41.94,
+    70.18
+   ],
+   [
+    41.82,
+    70.06
+   ],
+   [
+    41.7,
+    69.98
+   ]
+  ],
+  "labelPos": [
+   42.06,
+   70.35
+  ],
+  "provinceId": "tashkent",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "G'arbiy Tyan-Shan"
+   ],
+   [
+    "Uzunligi",
+    "115 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "4 299 m (Sayram)"
+   ],
+   [
+    "Hudud",
+    "UZ / KZ"
+   ]
+  ],
+  "descUz": "Toshkent viloyati shimoli-sharqida, Qorjontov va Piskom tizmalari oralig'ida joylashgan; Chorvoq suv ombori ustida viqor bilan turadi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Ugam_mountains",
+  "aliases": [
+   "ugom",
+   "ugam",
+   "ugom tizmasi",
+   "ugam range",
+   "ugam mountains",
+   "угам",
+   "угамский хребет"
+  ]
+ },
+ {
+  "id": "range-qorjontov",
+  "nameUz": "Qorjontov tizmasi",
+  "shortUz": "Qorjontov",
+  "kind": "line",
+  "coords": [
+   [
+    42.05,
+    70.06
+   ],
+   [
+    41.91,
+    69.96
+   ],
+   [
+    41.78,
+    69.87
+   ],
+   [
+    41.68,
+    69.78
+   ],
+   [
+    41.57,
+    69.68
+   ],
+   [
+    41.48,
+    69.59
+   ]
+  ],
+  "labelPos": [
+   41.78,
+   69.87
+  ],
+  "provinceId": "tashkent",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "G'arbiy Tyan-Shan"
+   ],
+   [
+    "Uzunligi",
+    "90 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "2 823 m (Mingbuloq)"
+   ],
+   [
+    "Hudud",
+    "UZ / KZ"
+   ]
+  ],
+  "descUz": "Ugom tizmasining g'arbiy qanotida, Toshkentdan shimoli-sharqda cho'zilgan tizma. Eng baland nuqtasi — Mingbuloq cho'qqisi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Karjantau_mountains",
+  "aliases": [
+   "qorjontov",
+   "qorjontov tizmasi",
+   "karjantau",
+   "karzhantau",
+   "қоржонтов",
+   "каржантау"
+  ]
+ },
+ {
+  "id": "range-pskom_r",
+  "nameUz": "Piskom tizmasi",
+  "shortUz": "Piskom",
+  "kind": "line",
+  "coords": [
+   [
+    42.24,
+    71.12
+   ],
+   [
+    42.14,
+    70.98
+   ],
+   [
+    42.02,
+    70.82
+   ],
+   [
+    41.9,
+    70.64
+   ],
+   [
+    41.78,
+    70.45
+   ],
+   [
+    41.68,
+    70.28
+   ],
+   [
+    41.58,
+    70.12
+   ]
+  ],
+  "labelPos": [
+   41.9,
+   70.64
+  ],
+  "provinceId": "tashkent",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "G'arbiy Tyan-Shan"
+   ],
+   [
+    "Uzunligi",
+    "160 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "4 301 m (Adelunga)"
+   ],
+   [
+    "Hudud",
+    "UZ / KG"
+   ]
+  ],
+  "descUz": "Toshkent viloyatining eng baland tog' tizmasi. Piskom vodiysini janubi-sharqdan chegaralaydi; unda Adelunga va Beshtor cho'qqilari joylashgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9F%D1%81%D0%BA%D0%B5%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B5%D0%B1%D0%B5%D1%82",
+  "aliases": [
+   "pskom",
+   "piskom",
+   "piskom tizmasi",
+   "pskom tizmasi",
+   "pskem",
+   "pskem range",
+   "пскем",
+   "пскемский хребет"
+  ]
+ },
+ {
+  "id": "range-chatqol_r",
+  "nameUz": "Chatqol tizmasi",
+  "shortUz": "Chatqol",
+  "kind": "line",
+  "coords": [
+   [
+    42.05,
+    71.68
+   ],
+   [
+    41.92,
+    71.38
+   ],
+   [
+    41.77,
+    71.05
+   ],
+   [
+    41.63,
+    70.72
+   ],
+   [
+    41.48,
+    70.38
+   ],
+   [
+    41.36,
+    70.12
+   ],
+   [
+    41.22,
+    69.92
+   ]
+  ],
+  "labelPos": [
+   41.77,
+   71.05
+  ],
+  "provinceId": "tashkent",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "G'arbiy Tyan-Shan"
+   ],
+   [
+    "Uzunligi",
+    "225 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "4 503 m (Chatqol)"
+   ],
+   [
+    "Hudud",
+    "UZ / KG"
+   ]
+  ],
+  "descUz": "Farg'ona vodiysini shimoli-g'arbdan o'rab turuvchi tizma. Unda Katta Chimyon, Po'latxon platosi, Qizilnura va Chatqol qo'riqxonasi joylashgan.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Chatkal_Range",
+  "aliases": [
+   "chatqol",
+   "chotqol",
+   "chatqol tizmasi",
+   "chotqol tizmasi",
+   "chatkal",
+   "chatkal range",
+   "чаткал",
+   "чаткальский хребет"
+  ]
+ },
+ {
+  "id": "range-qurama",
+  "nameUz": "Qurama tizmasi",
+  "shortUz": "Qurama",
+  "kind": "line",
+  "coords": [
+   [
+    41.18,
+    70.82
+   ],
+   [
+    41.05,
+    70.56
+   ],
+   [
+    40.92,
+    70.3
+   ],
+   [
+    40.79,
+    70.05
+   ],
+   [
+    40.66,
+    69.8
+   ],
+   [
+    40.54,
+    69.56
+   ]
+  ],
+  "labelPos": [
+   40.79,
+   70.05
+  ],
+  "provinceId": "namangan",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "G'arbiy Tyan-Shan"
+   ],
+   [
+    "Uzunligi",
+    "170 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "3 769 m (Boboiob)"
+   ],
+   [
+    "Hudud",
+    "UZ / TJ"
+   ]
+  ],
+  "descUz": "Ohangaron va Farg'ona vodiylari oralig'idagi tizma. Strategik Qamchiq dovoni aynan Qurama tizmasi orqali o'tadi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Qurama_Mountains",
+  "aliases": [
+   "qurama",
+   "qurama tizmasi",
+   "kurama",
+   "qurama mountains",
+   "курама",
+   "кураминский хребет"
+  ]
+ },
+ {
+  "id": "range-turkiston",
+  "nameUz": "Turkiston tizmasi",
+  "shortUz": "Turkiston",
+  "kind": "line",
+  "coords": [
+   [
+    39.56,
+    70.92
+   ],
+   [
+    39.58,
+    70.48
+   ],
+   [
+    39.61,
+    70.02
+   ],
+   [
+    39.63,
+    69.56
+   ],
+   [
+    39.65,
+    69.08
+   ],
+   [
+    39.68,
+    68.62
+   ],
+   [
+    39.72,
+    68.28
+   ]
+  ],
+  "labelPos": [
+   39.63,
+   69.56
+  ],
+  "provinceId": "jizzakh",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Pomir-Oloy"
+   ],
+   [
+    "Uzunligi",
+    "340 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "5 621 m (Skalistiy)"
+   ],
+   [
+    "Hudud",
+    "UZ / KG / TJ"
+   ]
+  ],
+  "descUz": "Pomir-Oloy tizimidagi eng uzun tizmalardan biri. Shimoliy yonbag'rida mashhur Zomin milliy tabiat bog'i joylashgan.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Turkestan_Range",
+  "aliases": [
+   "turkiston",
+   "turkiston tizmasi",
+   "turkestan",
+   "turkestan range",
+   "туркестан",
+   "туркестанский хребет"
+  ]
+ },
+ {
+  "id": "range-molguzar",
+  "nameUz": "Molguzar tizmasi",
+  "shortUz": "Molguzar",
+  "kind": "line",
+  "coords": [
+   [
+    39.74,
+    68.26
+   ],
+   [
+    39.8,
+    68.06
+   ],
+   [
+    39.88,
+    67.85
+   ],
+   [
+    39.96,
+    67.64
+   ],
+   [
+    40.04,
+    67.44
+   ]
+  ],
+  "labelPos": [
+   39.88,
+   67.85
+  ],
+  "provinceId": "jizzakh",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Hisor-Oloy"
+   ],
+   [
+    "Uzunligi",
+    "75 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "2 621 m"
+   ],
+   [
+    "Hudud",
+    "UZ (Jizzax)"
+   ]
+  ],
+  "descUz": "Turkiston tizmasining shimoli-g'arbiy tarmog'i. Nurota tog'laridan Ilono'tti (Temurlang darvozasi) darasi orqali ajralib turadi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D0%BB%D1%8C%D0%B3%D1%83%D0%B7%D0%B0%D1%80",
+  "aliases": [
+   "molguzar",
+   "morguzar",
+   "molguzar tizmasi",
+   "malguzar",
+   "мальгузар",
+   "молгузар"
+  ]
+ },
+ {
+  "id": "range-nurota",
+  "nameUz": "Nurota tizmasi",
+  "shortUz": "Nurota",
+  "kind": "line",
+  "coords": [
+   [
+    40.16,
+    67.35
+   ],
+   [
+    40.28,
+    67.08
+   ],
+   [
+    40.42,
+    66.78
+   ],
+   [
+    40.54,
+    66.48
+   ],
+   [
+    40.66,
+    66.16
+   ],
+   [
+    40.76,
+    65.84
+   ],
+   [
+    40.86,
+    65.54
+   ]
+  ],
+  "labelPos": [
+   40.54,
+   66.48
+  ],
+  "provinceId": "navoi",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Shimoliy Nurota"
+   ],
+   [
+    "Uzunligi",
+    "170 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "2 169 m (Hayotboshi)"
+   ],
+   [
+    "Hudud",
+    "UZ (Jizzax / Navoiy / Samarqand)"
+   ]
+  ],
+  "descUz": "Qizilqum cho'li va Aydarko'l janubida yastanib yotgan tizma. Nurota davlat qo'riqxonasi va noyob Severtsov arxari maskani.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Nuratau_mountains",
+  "aliases": [
+   "nurota",
+   "nurota tizmasi",
+   "shimoliy nurota",
+   "nuratau",
+   "нуратау",
+   "нуратинский хребет"
+  ]
+ },
+ {
+  "id": "range-zarafshon_r",
+  "nameUz": "Zarafshon tizmasi",
+  "shortUz": "Zarafshon t.",
+  "kind": "line",
+  "coords": [
+   [
+    39.32,
+    70.4
+   ],
+   [
+    39.3,
+    69.85
+   ],
+   [
+    39.32,
+    69.25
+   ],
+   [
+    39.35,
+    68.65
+   ],
+   [
+    39.38,
+    68.05
+   ],
+   [
+    39.34,
+    67.45
+   ],
+   [
+    39.36,
+    66.85
+   ],
+   [
+    39.42,
+    66.3
+   ]
+  ],
+  "labelPos": [
+   39.35,
+   68.65
+  ],
+  "provinceId": "samarkand",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Pomir-Oloy"
+   ],
+   [
+    "Uzunligi",
+    "370 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "5 489 m (Chimtarga)"
+   ],
+   [
+    "Hudud",
+    "UZ / TJ"
+   ]
+  ],
+  "descUz": "Zarafshon va Qashqadaryo vodiylarini ajratib turuvchi ulkan tizma. O'zbekistondagi qismidan mashhur Taxtaqoracha dovoni o'tadi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Zarafshan_Range",
+  "aliases": [
+   "zarafshon",
+   "zarafshon tizmasi",
+   "zeravshan range",
+   "zarafshan",
+   "зеравшан",
+   "зеравшанский хребет"
+  ]
+ },
+ {
+  "id": "range-hisor",
+  "nameUz": "Hisor tizmasi",
+  "shortUz": "Hisor",
+  "kind": "line",
+  "coords": [
+   [
+    39.04,
+    69.48
+   ],
+   [
+    38.98,
+    69.05
+   ],
+   [
+    38.96,
+    68.6
+   ],
+   [
+    38.95,
+    68.17
+   ],
+   [
+    38.96,
+    67.82
+   ],
+   [
+    38.92,
+    67.48
+   ]
+  ],
+  "labelPos": [
+   38.96,
+   68.6
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Pomir-Oloy"
+   ],
+   [
+    "Uzunligi",
+    "200 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "4 643 m (Hazrati Sulton)"
+   ],
+   [
+    "Hudud",
+    "UZ / TJ"
+   ]
+  ],
+  "descUz": "Zarafshon va Amudaryo havzalari oralig'ida joylashgan. O'zbekistonning eng baland cho'qqisi — Hazrati Sulton shu tizmada.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D1%81%D1%81%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B5%D0%B1%D0%B5%D1%82",
+  "aliases": [
+   "hisor",
+   "hisor tizmasi",
+   "gissar",
+   "hissar",
+   "гиссар",
+   "гиссарский хребет"
+  ]
+ },
+ {
+  "id": "range-boysuntog",
+  "nameUz": "Boysuntog' tizmasi",
+  "shortUz": "Boysuntog'",
+  "kind": "line",
+  "coords": [
+   [
+    38.92,
+    67.48
+   ],
+   [
+    38.76,
+    67.38
+   ],
+   [
+    38.58,
+    67.26
+   ],
+   [
+    38.4,
+    67.14
+   ],
+   [
+    38.22,
+    67
+   ],
+   [
+    38.06,
+    66.88
+   ]
+  ],
+  "labelPos": [
+   38.48,
+   67.2
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Pomir-Oloy"
+   ],
+   [
+    "Uzunligi",
+    "150 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "4 425 m (Xo'japiryax)"
+   ],
+   [
+    "Hudud",
+    "UZ (Surxondaryo / Qashqadaryo)"
+   ]
+  ],
+  "descUz": "Hisor tizmasining janubi-g'arbiy tarmog'i. Unda Teshiktosh g'ori, Boybuloq g'ori va Temir darvoza darasi joylashgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B9%D1%81%D1%83%D0%BD%D1%82%D0%B0%D1%83",
+  "aliases": [
+   "boysuntog",
+   "boysuntog'",
+   "boysuntov",
+   "boysuntog tizmasi",
+   "baysuntau",
+   "байсунтау"
+  ]
+ },
+ {
+  "id": "range-kohitangtog",
+  "nameUz": "Ko'hitangtog' tizmasi",
+  "shortUz": "Ko'hitangtog'",
+  "kind": "line",
+  "coords": [
+   [
+    38.04,
+    66.84
+   ],
+   [
+    37.88,
+    66.72
+   ],
+   [
+    37.72,
+    66.62
+   ],
+   [
+    37.56,
+    66.52
+   ],
+   [
+    37.4,
+    66.44
+   ]
+  ],
+  "labelPos": [
+   37.72,
+   66.62
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Pomir-Oloy"
+   ],
+   [
+    "Uzunligi",
+    "100 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "3 139 m (Ayribobo)"
+   ],
+   [
+    "Hudud",
+    "UZ / TM"
+   ]
+  ],
+  "descUz": "Boysuntog'ning janubiy davomi bo'lib, Sherobod darasidan Amudaryogacha cho'zilgan. Surxon qo'riqxonasi va dinozavr izlari bilan mashhur.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D0%B3%D0%B8%D1%82%D0%B0%D0%BD%D0%B3%D1%82%D0%B0%D1%83",
+  "aliases": [
+   "kohitangtog",
+   "ko'hitangtog'",
+   "kohitang",
+   "kugitangtau",
+   "koytendag",
+   "кугитангтау"
+  ]
+ },
+ {
+  "id": "range-bobotog_r",
+  "nameUz": "Bobotog' tizmasi",
+  "shortUz": "Bobotog' t.",
+  "kind": "line",
+  "coords": [
+   [
+    38.48,
+    68.26
+   ],
+   [
+    38.3,
+    68.2
+   ],
+   [
+    38.12,
+    68.17
+   ],
+   [
+    37.94,
+    68.12
+   ],
+   [
+    37.76,
+    68.04
+   ],
+   [
+    37.56,
+    67.96
+   ]
+  ],
+  "labelPos": [
+   38.02,
+   68.15
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Pomir-Oloy"
+   ],
+   [
+    "Uzunligi",
+    "125 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "2 292 m (Zarkosa)"
+   ],
+   [
+    "Hudud",
+    "UZ / TJ"
+   ]
+  ],
+  "descUz": "Surxondaryo va Kofarnihon daryolari oralig'ida joylashgan tizma. Tabiiy pistazor o'rmonlari va noyob morxo'r yashash maskani.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B1%D0%BE%D0%BA%D1%83%D1%85",
+  "aliases": [
+   "bobotog",
+   "bobotog'",
+   "bobotog tizmasi",
+   "babatag",
+   "bobokuh",
+   "бабатаг",
+   "бобокух"
+  ]
+ },
+ {
+  "id": "range-sulton_uvays",
+  "nameUz": "Sulton Uvays tizmasi",
+  "shortUz": "Sulton Uvays",
+  "kind": "line",
+  "coords": [
+   [
+    42.2,
+    60.38
+   ],
+   [
+    42.14,
+    60.52
+   ],
+   [
+    42.08,
+    60.67
+   ],
+   [
+    42.04,
+    60.84
+   ],
+   [
+    42.02,
+    60.98
+   ]
+  ],
+  "labelPos": [
+   42.08,
+   60.67
+  ],
+  "provinceId": "karakalpakstan",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Qizilqum janubi-g'arbi"
+   ],
+   [
+    "Uzunligi",
+    "50 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "473 m (Achchitov)"
+   ],
+   [
+    "Hudud",
+    "UZ (Qoraqalpog'iston)"
+   ]
+  ],
+  "descUz": "Amudaryoning o'ng sohilida qad ko'targan qadimiy qoldiq tog' tizmasi. Marmar, granit va foydali qazilmalarga boy.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D1%83%D0%B8%D0%B7%D0%B4%D0%B0%D0%B3",
+  "aliases": [
+   "sulton uvays",
+   "sulton uvays tizmasi",
+   "sultonuizdag",
+   "sultanuvays",
+   "султануиздаг"
+  ]
+ },
+ {
+  "id": "range-bokantov",
+  "nameUz": "Bo'kantov tog'lari",
+  "shortUz": "Bo'kantov",
+  "kind": "line",
+  "coords": [
+   [
+    42.72,
+    62.82
+   ],
+   [
+    42.65,
+    63.1
+   ],
+   [
+    42.58,
+    63.42
+   ],
+   [
+    42.54,
+    63.72
+   ],
+   [
+    42.45,
+    64.02
+   ]
+  ],
+  "labelPos": [
+   42.58,
+   63.42
+  ],
+  "provinceId": "navoi",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Shimoliy Qizilqum"
+   ],
+   [
+    "Uzunligi",
+    "100 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "764 m (Irlir)"
+   ],
+   [
+    "Hudud",
+    "UZ (Navoiy)"
+   ]
+  ],
+  "descUz": "Shimoliy Qizilqumda joylashgan qoldiq tog' massivi. Paleozoy jinslari va foydali qazilmalarga boy.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%91%D1%83%D0%BA%D0%B0%D0%BD%D1%82%D0%B0%D1%83",
+  "aliases": [
+   "bokantov",
+   "bo'kantov",
+   "bokantov toglari",
+   "bukantau",
+   "букантау"
+  ]
+ },
+ {
+  "id": "range-tomditov",
+  "nameUz": "Tomditov tog'lari",
+  "shortUz": "Tomditov",
+  "kind": "line",
+  "coords": [
+   [
+    41.67,
+    64.12
+   ],
+   [
+    41.62,
+    64.32
+   ],
+   [
+    41.58,
+    64.52
+   ],
+   [
+    41.53,
+    64.74
+   ],
+   [
+    41.48,
+    64.94
+   ]
+  ],
+  "labelPos": [
+   41.58,
+   64.52
+  ],
+  "provinceId": "navoi",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Markaziy Qizilqum"
+   ],
+   [
+    "Uzunligi",
+    "60 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "922 m (Oqtog')"
+   ],
+   [
+    "Hudud",
+    "UZ (Navoiy, Tomdi)"
+   ]
+  ],
+  "descUz": "Markaziy Qizilqumning eng baland qoldiq tog'laridan biri (922 m). Yaqinida jahonga mashhur Muruntov oltin koni joylashgan.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Tamdytau_mountains",
+  "aliases": [
+   "tomditov",
+   "tomditov toglari",
+   "tamditov",
+   "tamdytau",
+   "тамдытау"
+  ]
+ },
+ {
+  "id": "range-oqtov",
+  "nameUz": "Oqtov tizmasi",
+  "shortUz": "Oqtov",
+  "kind": "line",
+  "coords": [
+   [
+    40.15,
+    66.58
+   ],
+   [
+    40.25,
+    66.34
+   ],
+   [
+    40.35,
+    66.08
+   ],
+   [
+    40.44,
+    65.82
+   ],
+   [
+    40.53,
+    65.54
+   ],
+   [
+    40.6,
+    65.3
+   ]
+  ],
+  "labelPos": [
+   40.35,
+   66.08
+  ],
+  "provinceId": "navoi",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Janubiy Nurota"
+   ],
+   [
+    "Uzunligi",
+    "116 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "2 004 m (Taxku)"
+   ],
+   [
+    "Hudud",
+    "UZ (Navoiy / Samarqand)"
+   ]
+  ],
+  "descUz": "Janubiy Nurota tog'larining eng baland tizmasi. Qadimiy Sarmishsoy qoyatosh suratlari va oq marmar konlari shu tog' yonbag'irlarida joylashgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BA%D1%82%D0%B0%D1%83_(%D0%9D%D1%83%D1%80%D0%B0%D1%82%D0%B0%D1%83)",
+  "aliases": [
+   "oqtov",
+   "aktau",
+   "oqtov tizmasi",
+   "janubiy nurota",
+   "актау"
+  ]
+ },
+ {
+  "id": "range-quljuqtov",
+  "nameUz": "Quljuqtov tog'lari",
+  "shortUz": "Quljuqtov",
+  "kind": "line",
+  "coords": [
+   [
+    40.82,
+    63.26
+   ],
+   [
+    40.78,
+    63.55
+   ],
+   [
+    40.75,
+    63.83
+   ],
+   [
+    40.72,
+    64.12
+   ],
+   [
+    40.69,
+    64.38
+   ]
+  ],
+  "labelPos": [
+   40.75,
+   63.83
+  ],
+  "provinceId": "bukhara",
+  "group": "Tog' tizmalari",
+  "info": [
+   [
+    "Turi",
+    "Tog' tizmasi"
+   ],
+   [
+    "Tog' tizimi",
+    "Janubiy Qizilqum"
+   ],
+   [
+    "Uzunligi",
+    "100 km"
+   ],
+   [
+    "Eng baland nuqtasi",
+    "785 m"
+   ],
+   [
+    "Hudud",
+    "UZ (Buxoro / Navoiy)"
+   ]
+  ],
+  "descUz": "Janubiy Qizilqumda kenglik bo'ylab cho'zilgan qoldiq tog'lar. Janubiy yonbag'ri tik va qoyali, shimoliy qismi qumli cho'lga tutashadi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D0%BB%D1%8C%D0%B4%D0%B6%D1%83%D0%BA%D1%82%D0%B0%D1%83",
+  "aliases": [
+   "quljuqtov",
+   "quljuqtov toglari",
+   "kuljuktau",
+   "kuldzhuktau",
+   "кульджуктау"
+  ]
+ },
+ {
+  "id": "peak-adelunga",
+  "nameUz": "Adelunga cho'qqisi",
+  "shortUz": "Adelunga",
+  "kind": "peak",
+  "coords": [
+   42.165,
+   71.035
+  ],
+  "provinceId": "tashkent",
+  "group": "Cho'qqilar",
+  "info": [
+   [
+    "Turi",
+    "Cho'qqi"
+   ],
+   [
+    "Tizma",
+    "Piskom tizmasi"
+   ],
+   [
+    "Balandligi",
+    "4 301 m"
+   ],
+   [
+    "Izoh",
+    "Toshkent viloyatining eng baland nuqtasi"
+   ],
+   [
+    "Hudud",
+    "UZ (Toshkent vil.)"
+   ]
+  ],
+  "descUz": "Piskom tizmasining eng baland cho'qqisi (4 301 m). Doimiy qor va muzliklar bilan qoplangan, Beshtordan shimoli-sharqda joylashgan.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Mount_Adelung",
+  "aliases": [
+   "adelunga",
+   "adelung",
+   "mount adelung",
+   "adelunga choqqisi",
+   "аделунга",
+   "пик аделунга"
+  ]
+ },
+ {
+  "id": "peak-beshtor",
+  "nameUz": "Beshtor cho'qqisi",
+  "shortUz": "Beshtor",
+  "kind": "peak",
+  "coords": [
+   42.095,
+   70.935
+  ],
+  "provinceId": "tashkent",
+  "group": "Cho'qqilar",
+  "info": [
+   [
+    "Turi",
+    "Cho'qqi"
+   ],
+   [
+    "Tizma",
+    "Piskom tizmasi"
+   ],
+   [
+    "Balandligi",
+    "4 299 m"
+   ],
+   [
+    "Izoh",
+    "Adelungadan atigi 2 m past"
+   ],
+   [
+    "Hudud",
+    "UZ (Toshkent vil.)"
+   ]
+  ],
+  "descUz": "Piskom tizmasining mashhur baland cho'qqisi (4 299 m) va Toshkent viloyatining ikkinchi eng baland nuqtasi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D1%88%D1%82%D0%BE%D1%80",
+  "aliases": [
+   "beshtor",
+   "beshtor choqqisi",
+   "бештор",
+   "пик бештор"
+  ]
+ },
+ {
+  "id": "peak-oqtosh",
+  "nameUz": "Oqtosh cho'qqisi",
+  "shortUz": "Oqtosh",
+  "kind": "peak",
+  "coords": [
+   41.722,
+   70.476
+  ],
+  "provinceId": null,
+  "group": "Cho'qqilar",
+  "info": [
+   [
+    "Turi",
+    "Cho'qqi"
+   ],
+   [
+    "Tizma",
+    "Ko'ksuv tizmasi"
+   ],
+   [
+    "Balandligi",
+    "3 462 m"
+   ],
+   [
+    "Izoh",
+    "Ko'ksuv tizmasining eng baland cho'qqisi"
+   ],
+   [
+    "Hudud",
+    "UZ (Toshkent vil.)"
+   ]
+  ],
+  "descUz": "G'arbiy Tyan-Shandagi Ko'ksuv tizmasining eng baland nuqtasi (3 462 m), Chorvoq va Piskom havzasining go'zal alp manzaralari bilan ajralib turadi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BA%D1%82%D0%B0%D1%88_(%D0%B3%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%B2%D0%B5%D1%80%D1%88%D0%B8%D0%BD%D0%B0)",
+  "aliases": [
+   "oqtosh",
+   "oqtosh choqqisi",
+   "aktash",
+   "акташ"
+  ]
+ },
+ {
+  "id": "peak-bobotog_p",
+  "nameUz": "Bobotog' cho'qqisi",
+  "shortUz": "Bobotog' (3555m)",
+  "kind": "peak",
+  "coords": [
+   41.157,
+   70.229
+  ],
+  "provinceId": "tashkent",
+  "group": "Cho'qqilar",
+  "info": [
+   [
+    "Turi",
+    "Cho'qqi"
+   ],
+   [
+    "Tizma",
+    "Chatqol tizmasi"
+   ],
+   [
+    "Balandligi",
+    "3 555 m"
+   ],
+   [
+    "Izoh",
+    "Boboytog' / Babaytag cho'qqisi"
+   ],
+   [
+    "Hudud",
+    "UZ (Angren – Yangiobod)"
+   ]
+  ],
+  "descUz": "Chatqol tizmasining g'arbiy tarmog'ida, Angren va Yangiobod yaqinida qad ko'targan mashhur cho'qqi (3 555 m).",
+  "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B1%D0%B0%D0%B9%D1%82%D0%B0%D0%B3",
+  "aliases": [
+   "bobotog",
+   "bobotog'",
+   "bobotog choqqisi",
+   "boboytog",
+   "bobaytog",
+   "babaytag",
+   "бабайтаг"
+  ]
+ },
+ {
+  "id": "peak-katta_chimyon",
+  "nameUz": "Katta Chimyon",
+  "shortUz": "Katta Chimyon",
+  "kind": "peak",
+  "coords": [
+   41.494,
+   70.058
+  ],
+  "provinceId": "tashkent",
+  "group": "Cho'qqilar",
+  "info": [
+   [
+    "Turi",
+    "Cho'qqi"
+   ],
+   [
+    "Tizma",
+    "Chatqol tizmasi"
+   ],
+   [
+    "Balandligi",
+    "3 309 m"
+   ],
+   [
+    "Izoh",
+    "Bo'stonliq tumani, Chimyon massivi"
+   ],
+   [
+    "Hudud",
+    "UZ (Toshkent vil.)"
+   ]
+  ],
+  "descUz": "Chatqol tizmasining g'arbiy qismidagi eng mashhur cho'qqi va O'zbekistonning yetakchi tog' turizmi hamda chang'i sporti markazi.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Greater_Chimgan",
+  "aliases": [
+   "katta chimyon",
+   "chimyon",
+   "greater chimgan",
+   "chimgan",
+   "большой чимган",
+   "чимган"
+  ]
+ },
+ {
+  "id": "peak-qizilnura",
+  "nameUz": "Qizilnura cho'qqisi",
+  "shortUz": "Qizilnura",
+  "kind": "peak",
+  "coords": [
+   41.267,
+   69.967
+  ],
+  "provinceId": "tashkent",
+  "group": "Cho'qqilar",
+  "info": [
+   [
+    "Turi",
+    "Cho'qqi"
+   ],
+   [
+    "Tizma",
+    "Chatqol tizmasi"
+   ],
+   [
+    "Balandligi",
+    "3 267 m"
+   ],
+   [
+    "Izoh",
+    "Chatqol qo'riqxonasi chegarasi"
+   ],
+   [
+    "Hudud",
+    "UZ (Toshkent vil.)"
+   ]
+  ],
+  "descUz": "Chatqol biosfera qo'riqxonasi chegarasida joylashgan qizg'ish qoyali cho'qqi (3 267 m). Ochiq kunlarda Toshkentdan ham yaqqol ko'rinadi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9A%D1%8B%D0%B7%D1%8B%D0%BB%D0%BD%D1%83%D1%80%D0%B0",
+  "aliases": [
+   "qizilnura",
+   "qizil nura",
+   "qizilnura choqqisi",
+   "kizilnura",
+   "kyzylnura",
+   "кызылнура"
+  ]
+ },
+ {
+  "id": "peak-mingbuloq",
+  "nameUz": "Mingbuloq cho'qqisi",
+  "shortUz": "Mingbuloq",
+  "kind": "peak",
+  "coords": [
+   41.716,
+   69.828
+  ],
+  "provinceId": null,
+  "group": "Cho'qqilar",
+  "info": [
+   [
+    "Turi",
+    "Cho'qqi"
+   ],
+   [
+    "Tizma",
+    "Qorjontov tizmasi"
+   ],
+   [
+    "Balandligi",
+    "2 823 m"
+   ],
+   [
+    "Izoh",
+    "Qorjontov tizmasining eng baland nuqtasi"
+   ],
+   [
+    "Hudud",
+    "UZ / KZ chegarasi"
+   ]
+  ],
+  "descUz": "Qorjontov tizmasining eng baland cho'qqisi (2 823 m). Yonbag'irlarida ko'plab tog' buloqlari oqib chiqqani uchun shunday nomlangan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D0%BD%D0%B3%D0%B1%D1%83%D0%BB%D0%B0%D0%BA_(%D0%B3%D0%BE%D1%80%D0%B0)",
+  "aliases": [
+   "mingbuloq",
+   "mingbuloq choqqisi",
+   "mingbulak",
+   "мингбулак"
+  ]
+ },
+ {
+  "id": "peak-polatxon",
+  "nameUz": "Po'latxon platosi",
+  "shortUz": "Po'latxon",
+  "kind": "peak",
+  "coords": [
+   41.441,
+   70.173
+  ],
+  "provinceId": "tashkent",
+  "group": "Cho'qqilar",
+  "info": [
+   [
+    "Turi",
+    "Cho'qqi"
+   ],
+   [
+    "Tizma",
+    "Chatqol tizmasi"
+   ],
+   [
+    "Balandligi",
+    "2 823 m"
+   ],
+   [
+    "Izoh",
+    "Yassi baland tog' platosi (~8 km²)"
+   ],
+   [
+    "Hudud",
+    "UZ (Toshkent vil.)"
+   ]
+  ],
+  "descUz": "Katta Chimyondan janubi-sharqda joylashgan tik qoyalar bilan o'ralgan sirli yassi tog' platosi (2 823 m).",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D0%BB%D0%B0%D1%82%D1%85%D0%B0%D0%BD",
+  "aliases": [
+   "polatxon",
+   "po'latxon",
+   "polatxon platosi",
+   "pulatxan",
+   "pulathan",
+   "pulatkhan",
+   "пулатхан"
+  ]
+ },
+ {
+  "id": "peak-hazrati_sulton",
+  "nameUz": "Hazrati Sulton cho'qqisi",
+  "shortUz": "Hazrati Sulton",
+  "kind": "peak",
+  "coords": [
+   38.948,
+   68.172
+  ],
+  "provinceId": null,
+  "group": "Cho'qqilar",
+  "info": [
+   [
+    "Turi",
+    "Cho'qqi"
+   ],
+   [
+    "Tizma",
+    "Hisor tizmasi"
+   ],
+   [
+    "Balandligi",
+    "4 643 m"
+   ],
+   [
+    "Izoh",
+    "O'zbekistonning eng baland nuqtasi"
+   ],
+   [
+    "Hudud",
+    "UZ (Surxondaryo) / TJ"
+   ]
+  ],
+  "descUz": "O'zbekiston Respublikasining eng baland cho'qqisi (4 643 m)! Hisor tizmasida joylashgan bo'lib, atrofi muzliklar va alp ko'llari bilan o'ralgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D0%B7%D1%80%D0%B5%D1%82-%D0%A1%D1%83%D0%BB%D1%82%D0%B0%D0%BD_(%D0%BF%D0%B8%D0%BA)",
+  "aliases": [
+   "hazrati sulton",
+   "hazrat sulton",
+   "hazrati sulton choqqisi",
+   "hazret sultan",
+   "хазрет султан",
+   "хазрет-султан"
+  ]
+ }
 ]

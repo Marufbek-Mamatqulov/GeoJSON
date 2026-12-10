@@ -1,7 +1,8 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useMemo, lazy, Suspense } from 'react';
 import { Map } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
 import { useGameStore } from './store/gameStore';
+import type { Challenge } from './store/gameStore';
 import { useSettingsStore } from './store/settingsStore';
 import { Header } from './components/Layout/Header';
 import { LandingPage } from './components/Landing/LandingPage';
@@ -13,61 +14,97 @@ import { DemographicsView } from './components/Demographics/DemographicsView';
 import { EncyclopediaView } from './components/Encyclopedia/EncyclopediaView';
 import { Tour360View } from './components/Tour360/Tour360View';
 import { ChatBot } from './components/Chat/ChatBot';
+import { WorldMenu } from './components/World/WorldMenu';
 import {
   buildProvinceQuestions, buildDistrictQuestions,
   buildCapitalQuestions, buildCityQuestions,
-  buildGeoFeatureQuestions,
+  buildGeoFeatureQuestions, buildMapFeatureQuestions, buildWorldQuestions,
+  featuresInScope, newSeed,
 } from './utils/gameLogic';
-import type { Province, District, City, GeoDistrictCollection, GeoProvinceCollection, GeoFeature, GameMode } from './types';
+import { parseGameLink, clearGameLinkFromUrl } from './utils/share';
+import { parseMethodicLink } from './utils/methodicShare';
+import { FEATURE_MODES, isFeatureMode, isWorldMode } from './config/modes';
+import type {
+  Province, District, City, GeoDistrictCollection, GeoProvinceCollection,
+  GeoFeature, MapFeature, FeatureMode, GameConfig, Question, WorldData,
+} from './types';
 
-export type AppView = 'landing' | 'game' | 'demographics' | 'encyclopedia' | 'tour360';
+// Heavy sections are code-split: the world map geometry (~0.5 MB) and the
+// methodical games only download when the player opens them.
+const WorldMap = lazy(() => import('./components/World/WorldMap'));
+const MethodicView = lazy(() => import('./components/Methodic/MethodicView'));
+
+export type AppView = 'landing' | 'game' | 'world' | 'methodic' | 'demographics' | 'encyclopedia' | 'tour360';
+
+type FeatureData = Record<FeatureMode, MapFeature[]>;
+const EMPTY_FEATURES = Object.fromEntries(FEATURE_MODES.map(m => [m, []])) as unknown as FeatureData;
+
+function Spinner({ label }: { label: string }) {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-[#050814]">
+      <div className="text-center space-y-4">
+        <div className="relative w-16 h-16 mx-auto">
+          <div className="absolute inset-0 rounded-full border-2 border-indigo-500/20" />
+          <div className="absolute inset-0 rounded-full border-t-2 border-indigo-500 animate-spin" />
+          <div className="absolute inset-3 rounded-full bg-indigo-500/10 flex items-center justify-center">
+            <Map size={18} className="text-indigo-400" strokeWidth={1.5} />
+          </div>
+        </div>
+        <p className="text-slate-500 text-sm font-medium tracking-wide">{label}</p>
+      </div>
+    </div>
+  );
+}
+
+// A game link opened from someone else: ?play=… (map games) or #m=… (methodical)
+const initialLink = typeof window !== 'undefined' ? parseGameLink() : null;
+const initialMethodic = typeof window !== 'undefined' ? parseMethodicLink() : null;
 
 export default function App() {
-  const { status, startGame, mode, goToMenu } = useGameStore();
-  const { theme } = useSettingsStore();
+  const { status, startGame, goToMenu, mode } = useGameStore();
+  const { theme, setGameStrategy, setShowLabels, setShowFoundNames } = useSettingsStore();
 
-  const [view, setView] = useState<AppView>('landing');
+  const [view, setViewRaw] = useState<AppView>(
+    initialMethodic ? 'methodic' : initialLink ? (isWorldMode(initialLink.config.mode) ? 'world' : 'game') : 'landing',
+  );
   const [provinces, setProvinces] = useState<Province[]>([]);
   const [districts, setDistricts] = useState<District[]>([]);
   const [cities, setCities] = useState<City[]>([]);
   const [geoData, setGeoData] = useState<GeoDistrictCollection | null>(null);
   const [provinceGeoData, setProvinceGeoData] = useState<GeoProvinceCollection | null>(null);
+  const [historical, setHistorical] = useState<GeoFeature[]>([]);
+  const [attractions, setAttractions] = useState<GeoFeature[]>([]);
+  const [features, setFeatures] = useState<FeatureData>(EMPTY_FEATURES);
+  const [world, setWorld] = useState<WorldData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [pendingLink, setPendingLink] = useState(initialLink);
 
-  // Extra geo-feature data
-  const [mountains,    setMountains]    = useState<GeoFeature[]>([]);
-  const [rivers,       setRivers]       = useState<GeoFeature[]>([]);
-  const [historical,   setHistorical]   = useState<GeoFeature[]>([]);
-  const [attractions,  setAttractions]  = useState<GeoFeature[]>([]);
-  const [reservoirs,   setReservoirs]   = useState<GeoFeature[]>([]);
-  const [forests,      setForests]      = useState<GeoFeature[]>([]);
-  const [powerplants,  setPowerplants]  = useState<GeoFeature[]>([]);
-  const [lakes,        setLakes]        = useState<GeoFeature[]>([]);
+  // Leaving a section in the middle of a game returns the shared game state
+  // to its menu, so the next section never opens on a stale map.
+  const setView = useCallback((v: AppView) => {
+    if (useGameStore.getState().status !== 'menu') goToMenu();
+    setViewRaw(v);
+  }, [goToMenu]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', theme === 'dark');
+    document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
   useEffect(() => {
+    const get = (f: string) => fetch(`data/${f}`).then(r => r.json());
     Promise.all([
-      fetch('data/provinces.json').then(r => r.json()),
-      fetch('data/districts.geojson').then(r => r.json()),
-      fetch('data/provinces-geo.geojson').then(r => r.json()),
-      fetch('data/cities.json').then(r => r.json()),
-      fetch('data/mountains.json').then(r => r.json()),
-      fetch('data/rivers.json').then(r => r.json()),
-      fetch('data/historical.json').then(r => r.json()),
-      fetch('data/attractions.json').then(r => r.json()),
-      fetch('data/reservoirs.json').then(r => r.json()),
-      fetch('data/forests.json').then(r => r.json()),
-      fetch('data/powerplants.json').then(r => r.json()),
-      fetch('data/lakes.json').then(r => r.json()),
-    ]).then(([prov, geo, provGeo, city, mtn, riv, hist, attr, res, for_, pwr, lks]) => {
+      get('provinces.json'),
+      get('districts.geojson'),
+      get('provinces-geo.geojson'),
+      get('cities.json'),
+      get('historical.json'),
+      get('attractions.json'),
+      Promise.all(FEATURE_MODES.map(m => get(`${m}.json`))),
+    ]).then(([prov, geo, provGeo, city, hist, attr, feats]) => {
       setProvinces(prov);
       setGeoData(geo);
       setProvinceGeoData(provGeo);
-      const dists: District[] = (geo as GeoDistrictCollection).features.map(f => ({
+      setDistricts((geo as GeoDistrictCollection).features.map(f => ({
         id:         f.properties.id,
         nameUz:     f.properties.nameUz,
         nameRu:     f.properties.nameRu,
@@ -75,79 +112,99 @@ export default function App() {
         provinceId: f.properties.provinceId,
         kind:       f.properties.kind,
         center:     f.properties.center,
-      }));
-      setDistricts(dists);
+      })));
       setCities(city);
-      setMountains(mtn);
-      setRivers(riv);
       setHistorical(hist);
       setAttractions(attr);
-      setReservoirs(res);
-      setForests(for_);
-      setPowerplants(pwr);
-      setLakes(lks);
+      setFeatures(Object.fromEntries(FEATURE_MODES.map((m, i) => [m, feats[i]])) as FeatureData);
       setLoading(false);
     }).catch(() => setLoading(false));
   }, []);
 
-  const buildQuestions = useCallback((m: GameMode, scopeProvinceId?: string | null, countLimit?: number | null) => {
-    if (m === 'provinces')   return buildProvinceQuestions(provinces);
-    if (m === 'districts')   return buildDistrictQuestions(districts, provinces, scopeProvinceId, countLimit);
-    if (m === 'capitals')    return buildCapitalQuestions(provinces);
-    if (m === 'cities')      return buildCityQuestions(cities, scopeProvinceId, countLimit);
-    if (m === 'mountains')   return buildGeoFeatureQuestions(mountains, m);
-    if (m === 'rivers')      return buildGeoFeatureQuestions(rivers, m);
-    if (m === 'historical')  return buildGeoFeatureQuestions(historical, m);
-    if (m === 'attractions') return buildGeoFeatureQuestions(attractions, m);
-    if (m === 'reservoirs')  return buildGeoFeatureQuestions(reservoirs, m);
-    if (m === 'forests')     return buildGeoFeatureQuestions(forests, m);
-    if (m === 'powerplants') return buildGeoFeatureQuestions(powerplants, m);
-    if (m === 'lakes')       return buildGeoFeatureQuestions(lakes, m);
-    return buildProvinceQuestions(provinces);
-  }, [provinces, districts, cities, mountains, rivers, historical, attractions, reservoirs, forests, powerplants, lakes]);
+  // World data is only needed for "Dunyo geografiyasi"
+  const needWorld = view === 'world';
+  useEffect(() => {
+    if (!needWorld || world) return;
+    fetch('data/world.json').then(r => r.json()).then(setWorld).catch(() => {});
+  }, [needWorld, world]);
+
+  const buildQuestions = useCallback((c: GameConfig): Question[] => {
+    const o = { scope: c.scope, count: c.count, seed: c.seed };
+    const m = c.mode;
+    if (m === 'provinces')   return buildProvinceQuestions(provinces, o);
+    if (m === 'districts')   return buildDistrictQuestions(districts, o);
+    if (m === 'capitals')    return buildCapitalQuestions(provinces, o);
+    if (m === 'cities')      return buildCityQuestions(cities, o);
+    if (m === 'historical')  return buildGeoFeatureQuestions(historical, m, o);
+    if (m === 'attractions') return buildGeoFeatureQuestions(attractions, m, o);
+    if (isFeatureMode(m))    return buildMapFeatureQuestions(features[m], m, o);
+    if (isWorldMode(m))      return world ? buildWorldQuestions(world.countries, m, o) : [];
+    return buildProvinceQuestions(provinces, o);
+  }, [provinces, districts, cities, historical, attractions, features, world]);
+
+  const startFromConfig = useCallback((c: GameConfig, challenge: Challenge | null = null) => {
+    setGameStrategy(c.strategy);
+    setShowLabels(c.labels);
+    setShowFoundNames(c.foundNames);
+    let qs = buildQuestions(c);
+    // A link with an unknown region/group must still open a game: fall back to the whole map.
+    if (!qs.length && c.scope) { c = { ...c, scope: null }; qs = buildQuestions(c); }
+    if (!qs.length) return;
+    startGame(c.mode, qs, c.scope, c, challenge);
+  }, [buildQuestions, setGameStrategy, setShowLabels, setShowFoundNames, startGame]);
+
+  // Shared link: start the game as soon as the data it needs is loaded.
+  useEffect(() => {
+    if (!pendingLink || loading) return;
+    if (isWorldMode(pendingLink.config.mode) && !world) return;
+    startFromConfig(pendingLink.config, pendingLink.challenge);
+    setPendingLink(null);
+    clearGameLinkFromUrl();
+  }, [pendingLink, loading, world, startFromConfig]);
 
   const handlePlayAgain = useCallback(() => {
-    if (!provinces.length) return;
-    const { scopeProvinceId } = useGameStore.getState();
-    startGame(mode, buildQuestions(mode, scopeProvinceId), scopeProvinceId);
-  }, [mode, buildQuestions, provinces, startGame]);
+    const { config } = useGameStore.getState();
+    if (!config) return;
+    // Fresh order of questions; same settings.
+    startFromConfig({ ...config, seed: newSeed() });
+  }, [startFromConfig]);
 
-  const handleGoToMenu = () => { goToMenu(); setView('game'); };
+  const handleGoToMenu = () => { goToMenu(); };
 
   const handleRetryWrong = useCallback(() => {
-    const { answers, questions, mode: m, scopeProvinceId } = useGameStore.getState();
+    const { answers, questions, mode: m, scopeProvinceId, config } = useGameStore.getState();
     const wrongIds = new Set(answers.filter(a => !a.correct).map(a => a.questionId));
     const wrongQuestions = questions
       .filter(q => wrongIds.has(q.id))
       .map((q, i) => ({ ...q, id: `retry-${i}` }));
     if (wrongQuestions.length === 0) return;
-    startGame(m, wrongQuestions, scopeProvinceId);
+    startGame(m, wrongQuestions, scopeProvinceId, config);
   }, [startGame]);
 
   const handlePlayProvinceFromEncyclopedia = useCallback(() => {
     if (!provinces.length) return;
-    startGame('provinces', buildQuestions('provinces'));
-    setView('game');
-  }, [provinces, buildQuestions, startGame]);
+    const { gameStrategy, showLabels, showFoundNames } = useSettingsStore.getState();
+    startFromConfig({ mode: 'provinces', strategy: gameStrategy, scope: null, count: 15, labels: showLabels, foundNames: showFoundNames, seed: newSeed() });
+    setViewRaw('game');
+  }, [provinces, startFromConfig]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#050814]">
-        <div className="text-center space-y-4">
-          <div className="relative w-16 h-16 mx-auto">
-            <div className="absolute inset-0 rounded-full border-2 border-indigo-500/20" />
-            <div className="absolute inset-0 rounded-full border-t-2 border-indigo-500 animate-spin" />
-            <div className="absolute inset-3 rounded-full bg-indigo-500/10 flex items-center justify-center">
-              <Map size={18} className="text-indigo-400" strokeWidth={1.5} />
-            </div>
-          </div>
-          <p className="text-slate-500 text-sm font-medium tracking-wide">
-            Ma'lumotlar yuklanmoqda…
-          </p>
-        </div>
-      </div>
-    );
-  }
+  // Objects shown on the map for the current feature mode (group filter)
+  const scope = useGameStore(s => s.scopeProvinceId);
+  const currentFeatures = useMemo(
+    () => (isFeatureMode(mode) ? featuresInScope(features[mode], scope) : []),
+    [mode, features, scope],
+  );
+
+  if (loading) return <Spinner label="Ma'lumotlar yuklanmoqda…" />;
+
+  const chrome = (children: React.ReactNode) => (
+    <div className="min-h-screen bg-[#050814] text-slate-100">
+      <Header view={view} onViewChange={setView} />
+      {children}
+      <ChatBot />
+      <Analytics />
+    </div>
+  );
 
   if (view === 'landing') {
     return (
@@ -155,6 +212,8 @@ export default function App() {
         <Header view={view} onViewChange={setView} />
         <LandingPage
           onPlay={() => setView('game')}
+          onWorld={() => setView('world')}
+          onMethodic={() => setView('methodic')}
           onDemographics={() => setView('demographics')}
           onEncyclopedia={() => setView('encyclopedia')}
         />
@@ -165,86 +224,89 @@ export default function App() {
   }
 
   if (view === 'demographics' && geoData) {
-    return (
-      <div className="min-h-screen bg-[#050814] text-slate-100">
-        <Header view={view} onViewChange={setView} />
-        <DemographicsView geoData={geoData} provinces={provinces} />
-        <ChatBot />
-        <Analytics />
-      </div>
-    );
+    return chrome(<DemographicsView geoData={geoData} provinces={provinces} />);
   }
 
   if (view === 'encyclopedia') {
-    return (
-      <div className="min-h-screen bg-[#050814] text-slate-100">
-        <Header view={view} onViewChange={setView} />
-        <EncyclopediaView
-          provinces={provinces}
-          onPlayProvince={handlePlayProvinceFromEncyclopedia}
-        />
-        <ChatBot />
-        <Analytics />
-      </div>
+    return chrome(<EncyclopediaView provinces={provinces} onPlayProvince={handlePlayProvinceFromEncyclopedia} />);
+  }
+
+  if (view === 'tour360') return chrome(<Tour360View />);
+
+  if (view === 'methodic') {
+    return chrome(
+      <Suspense fallback={<Spinner label="Yuklanmoqda…" />}>
+        <MethodicView initialShared={initialMethodic} />
+      </Suspense>,
     );
   }
 
-  if (view === 'tour360') {
-    return (
-      <div className="min-h-screen bg-[#050814] text-slate-100">
-        <Header view={view} onViewChange={setView} />
-        <Tour360View />
-        <ChatBot />
-        <Analytics />
-      </div>
+  const results = status === 'results' && (
+    <ResultModal
+      onPlayAgain={handlePlayAgain}
+      onGoToMenu={handleGoToMenu}
+      onRetryWrong={handleRetryWrong}
+      provinces={provinces}
+      features={isFeatureMode(mode) ? features[mode] : []}
+    />
+  );
+
+  if (view === 'world') {
+    if (!world) return chrome(<Spinner label="Dunyo xaritasi yuklanmoqda…" />);
+    return chrome(
+      <>
+        {status === 'menu' && (
+          <WorldMenu world={world} onStart={c => startFromConfig(c)} onBackToLanding={() => setView('landing')} />
+        )}
+        {status === 'playing' && isWorldMode(mode) && (
+          <div className="flex flex-col md:flex-row h-screen pt-16">
+            <aside className="w-full md:w-72 lg:w-80 flex-shrink-0 border-b md:border-b-0 md:border-r border-slate-800/60 game-panel md:h-full overflow-hidden">
+              <GamePanel provinces={provinces} />
+            </aside>
+            <main className="flex-1 relative">
+              <Suspense fallback={<Spinner label="Xarita yuklanmoqda…" />}>
+                <WorldMap world={world} />
+              </Suspense>
+            </main>
+          </div>
+        )}
+        {results}
+      </>,
     );
   }
 
-  return (
-    <div className="min-h-screen bg-[#050814] text-slate-100">
-      <Header view={view} onViewChange={setView} />
-
+  return chrome(
+    <>
       {status === 'menu' && (
         <MainMenu
           provinces={provinces}
-          districts={districts}
-          cities={cities}
-          mountains={mountains}
-          rivers={rivers}
-          historical={historical}
-          attractions={attractions}
-          reservoirs={reservoirs}
-          forests={forests}
-          buildQuestions={buildQuestions}
+          features={features}
+          districtCount={districts.length}
+          cityCount={cities.length}
+          onStart={c => startFromConfig(c)}
           onBackToLanding={() => setView('landing')}
         />
       )}
 
-      {status === 'playing' && geoData && provinceGeoData && (
+      {status === 'playing' && geoData && provinceGeoData && !isWorldMode(mode) && (
         <div className="flex flex-col md:flex-row h-screen pt-16">
           <aside className="w-full md:w-72 lg:w-80 flex-shrink-0 border-b md:border-b-0 md:border-r
             border-slate-800/60 game-panel md:h-full overflow-hidden">
             <GamePanel provinces={provinces} />
           </aside>
           <main className="flex-1 relative">
-            <GameMap geoData={geoData} provinceGeoData={provinceGeoData} provinces={provinces} cities={cities} />
+            <GameMap
+              geoData={geoData}
+              provinceGeoData={provinceGeoData}
+              provinces={provinces}
+              cities={cities}
+              features={currentFeatures}
+            />
           </main>
         </div>
       )}
 
-      {status === 'results' && (
-        <ResultModal
-          onPlayAgain={handlePlayAgain}
-          onGoToMenu={handleGoToMenu}
-          onRetryWrong={handleRetryWrong}
-          provinces={provinces}
-          districts={districts}
-          cities={cities}
-        />
-      )}
-
-      <ChatBot />
-      <Analytics />
-    </div>
+      {results}
+    </>,
   );
 }

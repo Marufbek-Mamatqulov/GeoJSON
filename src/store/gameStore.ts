@@ -1,7 +1,16 @@
 import { create } from 'zustand';
 import type {
-  GameMode, GameStatus, Question, AnswerResult, AnswerFeedback,
+  GameMode, GameStatus, Question, AnswerResult, AnswerFeedback, GameConfig,
 } from '../types';
+import { computeFinalScore } from '../utils/gameLogic';
+
+/** A friend's result carried in a shared link ("beat my score"). */
+export interface Challenge {
+  score: number;
+  time: number;
+  correct: number;
+  total: number;
+}
 
 interface GameState {
   status: GameStatus;
@@ -26,7 +35,11 @@ interface GameState {
   // Skip: question ids that have already used their one skip-and-requeue
   skippedIds: Set<string>;
 
-  startGame: (mode: GameMode, questions: Question[], scopeProvinceId?: string | null) => void;
+  /** The exact settings this game was started with — used for share links. */
+  config: GameConfig | null;
+  challenge: Challenge | null;
+
+  startGame: (mode: GameMode, questions: Question[], scopeProvinceId?: string | null, config?: GameConfig | null, challenge?: Challenge | null) => void;
   nextQuestion: () => void;
   skipQuestion: () => void;
   addAnswer: (result: AnswerResult) => void;
@@ -59,8 +72,12 @@ export const useGameStore = create<GameState>((set, get) => ({
   questionAttempts: 0,
   revealedMap: {},
   skippedIds: new Set(),
+  config: null,
+  challenge: null,
 
-  startGame: (mode, questions, scopeProvinceId = null) => set({
+  startGame: (mode, questions, scopeProvinceId = null, config = null, challenge = null) => set({
+    config,
+    challenge,
     status: 'playing',
     mode,
     scopeProvinceId,
@@ -82,7 +99,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   nextQuestion: () => {
     const { currentIndex, questions } = get();
     if (currentIndex + 1 >= questions.length) {
-      set({ status: 'results' });
+      get().endGame();
     } else {
       set({
         currentIndex: currentIndex + 1,
@@ -115,11 +132,16 @@ export const useGameStore = create<GameState>((set, get) => ({
     });
   },
 
-  addAnswer: (result) => set((s) => ({
-    answers: [...s.answers, result],
-    score: Math.max(0, s.score + result.pointsEarned),
-    currentStreak: result.correct ? s.currentStreak + 1 : 0,
-  })),
+  // The score shown everywhere is the final-score formula (accuracy +
+  // attempts + time), evaluated on the answers so far.
+  addAnswer: (result) => set((s) => {
+    const answers = [...s.answers, result];
+    return {
+      answers,
+      score: computeFinalScore(answers, s.elapsedSeconds, s.questions.length).score,
+      currentStreak: result.correct ? s.currentStreak + 1 : 0,
+    };
+  }),
 
   setFeedback: (feedback, correctId, wrongId) => set({
     feedback,
@@ -137,9 +159,15 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   loseLife: () => {},
 
-  endGame: () => set({ status: 'results' }),
+  // Recompute with the final elapsed time so the result screen, the stats
+  // and the share card all show the same number.
+  endGame: () => set((s) => ({
+    status: 'results',
+    score: computeFinalScore(s.answers, s.elapsedSeconds, s.questions.length).score,
+  })),
   goToMenu: () => set({
     status: 'menu',
+    challenge: null,
     scopeProvinceId: null,
     feedback: null,
     highlightCorrectId: null,

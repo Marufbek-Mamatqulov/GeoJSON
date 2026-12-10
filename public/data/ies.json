@@ -1,0 +1,978 @@
+[
+ {
+  "id": "ies-sirdaryo_ies",
+  "nameUz": "Sirdaryo IES",
+  "shortUz": "Sirdaryo IES",
+  "kind": "point",
+  "coords": [
+   40.2286,
+   69.1031
+  ],
+  "provinceId": "syrdarya",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IES (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Sirdaryo viloyati (Shirin sh.)"
+   ],
+   [
+    "Quvvati",
+    "3 215 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Tabiiy gaz, mazut"
+   ],
+   [
+    "Ishga tushgan",
+    "1972-yil"
+   ]
+  ],
+  "descUz": "O'zbekiston va Markaziy Osiyodagi eng yirik issiqlik elektr stansiyasi; mamlakatda ishlab chiqariladigan elektr energiyasining katta qismini ta'minlaydi.",
+  "url": "https://uz.wikipedia.org/wiki/Sirdaryo_IES",
+  "aliases": [
+   "sirdaryo",
+   "sirdaryo ies",
+   "syrdarya",
+   "syrdarya ies",
+   "сырдарьинская тэс",
+   "сырдарьинская грэс",
+   "сирдарё иэс"
+  ]
+ },
+ {
+  "id": "ies-tolimarjon_ies",
+  "nameUz": "Tolimarjon IES",
+  "shortUz": "Tolimarjon IES",
+  "kind": "point",
+  "coords": [
+   38.6361,
+   65.5889
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IES (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Qashqadaryo viloyati (Nishon t.)"
+   ],
+   [
+    "Quvvati",
+    "2 765 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Tabiiy gaz (bug'-gaz)"
+   ],
+   [
+    "Ishga tushgan",
+    "2004 / 2025-yil"
+   ]
+  ],
+  "descUz": "Qashqadaryo, Surxondaryo va Buxoro viloyatlari iste'molchilari hamda Qarshi magistral kanali nasos stansiyalarini ta'minlovchi yirik bug'-gaz IES.",
+  "url": "https://uz.wikipedia.org/wiki/Tolimarjon_IES",
+  "aliases": [
+   "tolimarjon",
+   "talimarjon",
+   "talimarjan",
+   "tolimarjon ies",
+   "талимарджанская тэс",
+   "толимаржон иэс"
+  ]
+ },
+ {
+  "id": "ies-yangi_angren_ies",
+  "nameUz": "Yangi Angren IES",
+  "shortUz": "Yangi Angren IES",
+  "kind": "point",
+  "coords": [
+   41.0139,
+   70.1114
+  ],
+  "provinceId": "tashkent",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IES (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Ohangaron t.)"
+   ],
+   [
+    "Quvvati",
+    "2 100 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Ko'mir, tabiiy gaz"
+   ],
+   [
+    "Ishga tushgan",
+    "1985-yil"
+   ]
+  ],
+  "descUz": "Angren ko'mir havzasi negizida barpo etilgan qudratli issiqlik elektr stansiyasi; Toshkent viloyati va Farg'ona vodiysini energiya bilan ta'minlaydi.",
+  "url": "https://uz.wikipedia.org/wiki/Yangi_Angren_IES",
+  "aliases": [
+   "yangi angren",
+   "yangi angren ies",
+   "novoangren",
+   "новоангренская тэс",
+   "новоангренская грэс",
+   "янги ангрен иэс"
+  ]
+ },
+ {
+  "id": "ies-navoiy_ies",
+  "nameUz": "Navoiy IES",
+  "shortUz": "Navoiy IES",
+  "kind": "point",
+  "coords": [
+   40.1181,
+   65.3447
+  ],
+  "provinceId": "navoi",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IES (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Navoiy viloyati (Karmana t.)"
+   ],
+   [
+    "Quvvati",
+    "1 618 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Tabiiy gaz (bug'-gaz)"
+   ],
+   [
+    "Ishga tushgan",
+    "1963-yil"
+   ]
+  ],
+  "descUz": "Navoiy kon-metallurgiya kombinati, Buxoro va Samarqand viloyatlarini elektr hamda issiqlik energiyasi bilan ta'minlovchi zamonaviy bug'-gaz stansiyasi.",
+  "url": "https://uz.wikipedia.org/wiki/Navoiy_IES",
+  "aliases": [
+   "navoiy",
+   "navoi",
+   "navoiy ies",
+   "навоийская тэс",
+   "навоийская грэс",
+   "навоий иэс"
+  ]
+ },
+ {
+  "id": "ies-toshkent_ies",
+  "nameUz": "Toshkent IES",
+  "shortUz": "Toshkent IES",
+  "kind": "point",
+  "coords": [
+   41.3686,
+   69.3694
+  ],
+  "provinceId": "tashkent",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IES (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Qibray t.)"
+   ],
+   [
+    "Quvvati",
+    "1 230 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Tabiiy gaz (bug'-gaz)"
+   ],
+   [
+    "Ishga tushgan",
+    "1963-yil"
+   ]
+  ],
+  "descUz": "Toshkent shahri va Toshkent viloyatini elektr energiyasi bilan ta'minlovchi eng yirik energetika korxonalaridan biri; zamonaviy bug'-gaz qurilmasiga ega.",
+  "url": "https://uz.wikipedia.org/wiki/Toshkent_IES",
+  "aliases": [
+   "toshkent ies",
+   "tashkent ies",
+   "toshkent",
+   "ташкентская тэс",
+   "ташкентская грэс",
+   "тошкент иэс"
+  ]
+ },
+ {
+  "id": "ies-toraqorgon_ies",
+  "nameUz": "To'raqo'rg'on IES",
+  "shortUz": "To'raqo'rg'on IES",
+  "kind": "point",
+  "coords": [
+   40.9853,
+   71.4828
+  ],
+  "provinceId": "namangan",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IES (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Namangan viloyati (To'raqo'rg'on t.)"
+   ],
+   [
+    "Quvvati",
+    "900 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Tabiiy gaz (bug'-gaz)"
+   ],
+   [
+    "Ishga tushgan",
+    "2019-yil"
+   ]
+  ],
+  "descUz": "Farg'ona vodiysini barqaror elektr energiyasi bilan ta'minlash maqsadida Yaponiya texnologiyalari asosida qurilgan zamonaviy bug'-gaz IES.",
+  "url": "https://uz.wikipedia.org/wiki/To%CA%BBraqo%CA%BBrg%CA%BBon_IES",
+  "aliases": [
+   "toraqorgon",
+   "to'raqo'rg'on",
+   "turakurgan",
+   "toraqorgon ies",
+   "туракурганская тэс",
+   "тўрақўрғон иэс"
+  ]
+ },
+ {
+  "id": "ies-taxiatosh_ies",
+  "nameUz": "Taxiatosh IES",
+  "shortUz": "Taxiatosh IES",
+  "kind": "point",
+  "coords": [
+   42.3264,
+   59.5469
+  ],
+  "provinceId": "karakalpakstan",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IES (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Qoraqalpog'iston Resp. (Taxiatosh)"
+   ],
+   [
+    "Quvvati",
+    "730 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Tabiiy gaz (bug'-gaz)"
+   ],
+   [
+    "Ishga tushgan",
+    "1956-yil"
+   ]
+  ],
+  "descUz": "Qoraqalpog'iston Respublikasi va Xorazm viloyatining asosiy elektr energiya manbai; zamonaviy bug'-gaz qurilmalari bilan modernizatsiya qilingan.",
+  "url": "https://uz.wikipedia.org/wiki/Taxiatosh_IES",
+  "aliases": [
+   "taxiatosh",
+   "takhiatash",
+   "taxiatosh ies",
+   "тахиаташская тэс",
+   "тахиаташская грэс",
+   "тахиатош иэс"
+  ]
+ },
+ {
+  "id": "ies-angren_ies",
+  "nameUz": "Angren IES",
+  "shortUz": "Angren IES",
+  "kind": "point",
+  "coords": [
+   41.0319,
+   70.1292
+  ],
+  "provinceId": "tashkent",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IES (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Angren sh.)"
+   ],
+   [
+    "Quvvati",
+    "393 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Ko'mir"
+   ],
+   [
+    "Ishga tushgan",
+    "1957-yil"
+   ]
+  ],
+  "descUz": "Angren qo'ng'ir ko'mir koni yoqilg'isida ishlovchi tarixiy issiqlik elektr stansiyasi (Angren GRES); yuqori kulli ko'mir yoquvchi zamonaviy energoblokka ega.",
+  "url": "https://uz.wikipedia.org/wiki/Angren_IES",
+  "aliases": [
+   "angren",
+   "angren ies",
+   "angren gres",
+   "ангренская тэс",
+   "ангренская грэс",
+   "ангрен иэс"
+  ]
+ },
+ {
+  "id": "ies-muborak_iem",
+  "nameUz": "Muborak IEM",
+  "shortUz": "Muborak IEM",
+  "kind": "point",
+  "coords": [
+   39.2683,
+   65.1714
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IEM (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Qashqadaryo viloyati (Muborak t.)"
+   ],
+   [
+    "Quvvati",
+    "335 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Tabiiy gaz"
+   ],
+   [
+    "Ishga tushgan",
+    "1985-yil"
+   ]
+  ],
+  "descUz": "Muborak gazni qayta ishlash zavodi va Muborak shahrini texnologik bug', issiqlik hamda elektr energiyasi bilan ta'minlovchi kogeneratsiya markazi.",
+  "url": "https://uz.wikipedia.org/wiki/Muborak_IEM",
+  "aliases": [
+   "muborak",
+   "mubarek",
+   "muborak iem",
+   "мубарекская тэц",
+   "муборак иэм"
+  ]
+ },
+ {
+  "id": "ies-fargona_iem",
+  "nameUz": "Farg'ona IEM",
+  "shortUz": "Farg'ona IEM",
+  "kind": "point",
+  "coords": [
+   40.4222,
+   71.7711
+  ],
+  "provinceId": "fergana",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IEM (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Farg'ona viloyati (Farg'ona sh.)"
+   ],
+   [
+    "Quvvati",
+    "330 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Tabiiy gaz, mazut"
+   ],
+   [
+    "Ishga tushgan",
+    "1956-yil"
+   ]
+  ],
+  "descUz": "Farg'ona shahridagi yirik sanoat korxonalari va turar joylarni ham elektr, ham issiqlik energiyasi bilan ta'minlovchi kogeneratsiya markazi.",
+  "url": "https://uz.wikipedia.org/wiki/Farg%CA%BBona_IEM",
+  "aliases": [
+   "fargona iem",
+   "farg'ona iem",
+   "fergana iem",
+   "ферганская тэц",
+   "фарғона иэм"
+  ]
+ },
+ {
+  "id": "ies-toshkent_iem",
+  "nameUz": "Toshkent IEM",
+  "shortUz": "Toshkent IEM",
+  "kind": "point",
+  "coords": [
+   41.2858,
+   69.2869
+  ],
+  "provinceId": "tashkent-city",
+  "group": "Davlat tizimidagi IES va IEMlar",
+  "info": [
+   [
+    "Turi",
+    "Davlat IEM (an’anaviy)"
+   ],
+   [
+    "Hudud",
+    "Toshkent shahri (Mirobod t.)"
+   ],
+   [
+    "Quvvati",
+    "79 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Tabiiy gaz (kogeneratsiya)"
+   ],
+   [
+    "Ishga tushgan",
+    "1939-yil"
+   ]
+  ],
+  "descUz": "Poytaxtning markaziy tumanlarini issiqlik va elektr energiyasi bilan ta'minlovchi, zamonaviy gaz-turbinali kogeneratsiya qurilmalariga ega markaz.",
+  "url": "https://uz.wikipedia.org/wiki/Toshkent_IEM",
+  "aliases": [
+   "toshkent iem",
+   "tashkent iem",
+   "ташкентская тэц",
+   "тошкент иэм"
+  ]
+ },
+ {
+  "id": "ies-sirdaryo_ies_2_acwa",
+  "nameUz": "Sirdaryo IES-2 (ACWA Power)",
+  "shortUz": "Sirdaryo IES-2 (ACWA)",
+  "kind": "point",
+  "coords": [
+   40.2339,
+   69.0925
+  ],
+  "provinceId": "syrdarya",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh IES (ACWA Power)"
+   ],
+   [
+    "Hudud",
+    "Sirdaryo viloyati (Boyovut t.)"
+   ],
+   [
+    "Quvvati",
+    "1 573 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Bug'-gaz qurilmasi"
+   ],
+   [
+    "Ishga tushgan",
+    "2025–2026-yil"
+   ]
+  ],
+  "descUz": "Saudiya Arabistonining ACWA Power kompaniyasi ishtirokida Boyovut tumanida barpo etilgan, 1 573 MVt quvvatli zamonaviy bug'-gaz issiqlik elektr stansiyasi.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "sirdaryo ies 2",
+   "sirdaryo 2",
+   "acwa power sirdaryo 2",
+   "sirdaryo 2 acwa",
+   "сырдарья тэс 2",
+   "сирдарё иэс 2"
+  ]
+ },
+ {
+  "id": "ies-shirin_boyovut_acwa",
+  "nameUz": "Shirin–Boyovut IES (ACWA Power)",
+  "shortUz": "Shirin–Boyovut IES",
+  "kind": "point",
+  "coords": [
+   40.2415,
+   69.078
+  ],
+  "provinceId": "syrdarya",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh IES (ACWA Power)"
+   ],
+   [
+    "Hudud",
+    "Sirdaryo viloyati (Shirin/Boyovut)"
+   ],
+   [
+    "Quvvati",
+    "1 500 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Bug'-gaz qurilmasi"
+   ],
+   [
+    "Ishga tushgan",
+    "2023-yil"
+   ]
+  ],
+  "descUz": "ACWA Power tomonidan DXSh asosida Shirin shahri va Boyovut tumani tutash hududida qurilgan 1 500 MVt quvvatli yuqori samarali bug'-gaz stansiyasi.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "shirin boyovut",
+   "shirin",
+   "boyovut",
+   "acwa power sirdaryo",
+   "shirin boyovut ies",
+   "ширин боёвут",
+   "ширин баяут"
+  ]
+ },
+ {
+  "id": "ies-nishon_stone_city",
+  "nameUz": "Nishon IES (Stone City Energy)",
+  "shortUz": "Nishon IES",
+  "kind": "point",
+  "coords": [
+   38.641,
+   65.5815
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh IES (Stone City Energy)"
+   ],
+   [
+    "Hudud",
+    "Qashqadaryo viloyati (Nishon t.)"
+   ],
+   [
+    "Quvvati",
+    "400 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Bug'-gaz qurilmasi"
+   ],
+   [
+    "Ishga tushgan",
+    "2025-yil"
+   ]
+  ],
+  "descUz": "Qashqadaryo viloyatining Nishon tumanida Stone City Energy konsorsiumi tomonidan DXSh asosida qurilgan 400 MVt quvvatli bug'-gaz elektr stansiyasi.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "nishon",
+   "nishon ies",
+   "stone city",
+   "stone city energy",
+   "нишан",
+   "нишанская тэс",
+   "нишон иэс"
+  ]
+ },
+ {
+  "id": "ies-buxoro_aksa_ies",
+  "nameUz": "Buxoro IES (Aksa Enerji)",
+  "shortUz": "Buxoro IES (Aksa)",
+  "kind": "point",
+  "coords": [
+   39.7186,
+   64.4892
+  ],
+  "provinceId": "bukhara",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh IES (Aksa Enerji)"
+   ],
+   [
+    "Hudud",
+    "Buxoro viloyati (Buxoro t.)"
+   ],
+   [
+    "Quvvati",
+    "270 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Gaz-porshenli"
+   ],
+   [
+    "Ishga tushgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Turkiyaning Aksa Enerji kompaniyasi tomonidan Buxoro tumanida DXSh asosida ishga tushirilgan 270 MVt quvvatli zamonaviy gaz-porshenli IES.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "buxoro",
+   "buxoro ies",
+   "bukhara ies",
+   "aksa buxoro",
+   "aksa enerji buxoro",
+   "бухарская тэс",
+   "бухоро иэс"
+  ]
+ },
+ {
+  "id": "ies-toshkent_qibray_ies_1_aksa",
+  "nameUz": "Toshkent (Qibray) IES-1 (Aksa Enerji)",
+  "shortUz": "Qibray IES-1 (Aksa)",
+  "kind": "point",
+  "coords": [
+   41.3742,
+   69.3765
+  ],
+  "provinceId": "tashkent",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh IES (Aksa Enerji)"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Qibray t.)"
+   ],
+   [
+    "Quvvati",
+    "240 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Gaz-porshenli"
+   ],
+   [
+    "Ishga tushgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Aksa Enerji tomonidan Toshkent viloyatining Qibray tumanida barpo etilgan 240 MVt quvvatli birinchi gaz-porshenli issiqlik elektr stansiyasi.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "toshkent qibray ies 1",
+   "qibray ies 1",
+   "aksa toshkent 1",
+   "toshkent ies 1",
+   "акса ташкент 1",
+   "қибрай иэс 1"
+  ]
+ },
+ {
+  "id": "ies-qibray_cengiz_ies",
+  "nameUz": "Qibray IES (Cengiz Enerji)",
+  "shortUz": "Qibray IES (Cengiz)",
+  "kind": "point",
+  "coords": [
+   41.376,
+   69.3812
+  ],
+  "provinceId": "tashkent",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh IES (Cengiz Enerji)"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Qibray t.)"
+   ],
+   [
+    "Quvvati",
+    "240 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Bug'-gaz qurilmasi"
+   ],
+   [
+    "Ishga tushgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Turkiyaning Cengiz Enerji kompaniyasi tomonidan Qibray tumanida DXSh asosida qurilgan 240 MVt quvvatli yuqori samarali bug'-gaz elektr stansiyasi.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "qibray cengiz",
+   "cengiz toshkent",
+   "cengiz qibray",
+   "qibray ies",
+   "дженгиз ташкент",
+   "қибрай иэс"
+  ]
+ },
+ {
+  "id": "ies-toshkent_qibray_ies_2_aksa",
+  "nameUz": "Toshkent (Qibray) IES-2 (Aksa Enerji)",
+  "shortUz": "Qibray IES-2 (Aksa)",
+  "kind": "point",
+  "coords": [
+   41.3725,
+   69.374
+  ],
+  "provinceId": "tashkent",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh IES (Aksa Enerji)"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Qibray t.)"
+   ],
+   [
+    "Quvvati",
+    "230 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Gaz-porshenli"
+   ],
+   [
+    "Ishga tushgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Aksa Enerji kompaniyasi tomonidan Qibray tumanida ishga tushirilgan 230 MVt quvvatli ikkinchi gaz-porshenli issiqlik elektr stansiyasi.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "toshkent qibray ies 2",
+   "qibray ies 2",
+   "aksa toshkent 2",
+   "toshkent ies 2",
+   "акса ташкент 2",
+   "қибрай иэс 2"
+  ]
+ },
+ {
+  "id": "ies-xovos_cengiz_ies",
+  "nameUz": "Xovos IES (Cengiz Enerji)",
+  "shortUz": "Xovos IES (Cengiz)",
+  "kind": "point",
+  "coords": [
+   40.2114,
+   68.8136
+  ],
+  "provinceId": "syrdarya",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh IES (Cengiz Enerji)"
+   ],
+   [
+    "Hudud",
+    "Sirdaryo viloyati (Xovos t.)"
+   ],
+   [
+    "Quvvati",
+    "220 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Gaz-porshenli"
+   ],
+   [
+    "Ishga tushgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Sirdaryo viloyatining Xovos tumanida Cengiz Enerji kompaniyasi tomonidan qurilgan 220 MVt quvvatli tezkor ishga tushuvchi gaz-porshenli elektr stansiyasi.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "xovos",
+   "xovos ies",
+   "havas",
+   "cengiz sirdaryo",
+   "cengiz xovos",
+   "хавас тэс",
+   "ховос иэс"
+  ]
+ },
+ {
+  "id": "ies-sirdaryo_hyper_partners",
+  "nameUz": "Sirdaryo gaz-porshenli IES (Hyper Partners)",
+  "shortUz": "Sirdaryo GP-IES",
+  "kind": "point",
+  "coords": [
+   40.2245,
+   69.111
+  ],
+  "provinceId": "syrdarya",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh IES (Hyper Partners)"
+   ],
+   [
+    "Hudud",
+    "Sirdaryo viloyati (Shirin sh.)"
+   ],
+   [
+    "Quvvati",
+    "200 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Gaz-porshenli"
+   ],
+   [
+    "Ishga tushgan",
+    "2024-yil"
+   ]
+  ],
+  "descUz": "Shirin shahrida Hyper Partners ishtirokida DXSh loyihasi doirasida qurilgan, energetika tizimidagi yuklamalarni tezkor muvozanatlovchi 200 MVtli gaz-porshenli IES.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "hyper partners",
+   "sirdaryo gaz porshenli",
+   "sirdaryo gp ies",
+   "гипер партнерс",
+   "сирдарё газ поршенли"
+  ]
+ },
+ {
+  "id": "ies-yangiariq_odas_ies",
+  "nameUz": "Yangiariq IES (Odaş Enerji)",
+  "shortUz": "Yangiariq IES",
+  "kind": "point",
+  "coords": [
+   41.3728,
+   60.5986
+  ],
+  "provinceId": "khorezm",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh IES (Odaş Enerji)"
+   ],
+   [
+    "Hudud",
+    "Xorazm viloyati (Yangiariq t.)"
+   ],
+   [
+    "Quvvati",
+    "174 MVt"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Gaz-porshenli"
+   ],
+   [
+    "Ishga tushgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Turkiyaning Odaş Enerji kompaniyasi tomonidan Xorazm viloyatining Yangiariq tumanida qurilgan 174 MVt quvvatli zamonaviy gaz-porshenli elektr stansiyasi.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "yangiariq",
+   "yangiariq ies",
+   "odas",
+   "odaj xorazm",
+   "xorazm ies",
+   "янгиарык",
+   "одаш хорезм",
+   "янгиариқ иэс"
+  ]
+ },
+ {
+  "id": "ies-toshkent_4im_gt",
+  "nameUz": "Toshkent 4-IM gaz-turbina majmuasi",
+  "shortUz": "Toshkent 4-IM (GT)",
+  "kind": "point",
+  "coords": [
+   41.2664,
+   69.2119
+  ],
+  "provinceId": "tashkent-city",
+  "group": "Davlat-xususiy sheriklikdagi yangi IESlar",
+  "info": [
+   [
+    "Turi",
+    "DXSh Kogeneratsiya (4-IM)"
+   ],
+   [
+    "Hudud",
+    "Toshkent shahri (Chilonzor t.)"
+   ],
+   [
+    "Quvvati",
+    "100 MVt"
+   ],
+   [
+    "Turi",
+    "DXSh Kogeneratsiya"
+   ],
+   [
+    "Yoqilg‘i / texnologiya",
+    "Kogeneratsiya (gaz-turbina)"
+   ],
+   [
+    "Ishga tushgan",
+    "2025-yil"
+   ]
+  ],
+  "descUz": "Toshkent shahrining Chilonzor tumanidagi 4-issiqlik markazi hududida barpo etilgan, bir vaqtning o'zida elektr va issiqlik energiyasi ishlab chiqaruvchi 100 MVtli gaz-turbina majmuasi.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "toshkent 4 im",
+   "4 im",
+   "toshkent 4",
+   "4 issiqlik markazi",
+   "chilonzor 4 im",
+   "тц 4",
+   "ташкент 4 им",
+   "тошкент 4 им"
+  ]
+ }
+]

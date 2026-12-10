@@ -428,3 +428,22 @@ html:not(.dark) .leaflet-control-attribution {
   background: rgba(255,255,255,.85) !important;
   color: #64748b !important;
 }
+
+/* ── Map-feature modes: Seterra "here it was" blink after the 3rd miss ── */
+@keyframes featurePulseRed {
+  0%, 100% { stroke: #ef4444; stroke-opacity: 1; }
+  50%      { stroke: #fecaca; stroke-opacity: .35; }
+}
+.feature-pulse-line { animation: featurePulseRed .7s ease-in-out infinite; }
+.feature-pulse-dot  { animation: featurePulseRed .7s ease-in-out infinite; fill: #ef4444 !important; }
+@keyframes featurePulsePeak {
+  0%, 100% { transform: scale(1.05); }
+  50%      { transform: scale(1.45); }
+}
+.feature-pulse { animation: featurePulsePeak .7s ease-in-out infinite; transform-origin: center; }
+.leaflet-tooltip.geo-tooltip-permanent { pointer-events: none; }
+
+/* ── Live map background (satellite / terrain / street) ─────────────────────
+   Game shapes are multiplied onto the tiles: white lets the map show through,
+   colours (found / missed / provinces) tint it like a highlighter. */
+.map-live .leaflet-overlay-pane { mix-blend-mode: multiply; }

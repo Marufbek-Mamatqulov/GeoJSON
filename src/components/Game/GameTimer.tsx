@@ -1,6 +1,6 @@
 import { Timer } from 'lucide-react';
 import { useSettingsStore } from '../../store/settingsStore';
-import { formatTime } from '../../utils/gameLogic';
+import { formatClock } from '../../utils/gameLogic';
 import { t } from '../../i18n';
 
 interface Props { elapsedSeconds: number }
@@ -15,7 +15,7 @@ export function GameTimer({ elapsedSeconds }: Props) {
         <span>{t(language, 'timer')}</span>
       </span>
       <span className="text-xl font-black tabular-nums text-indigo-400">
-        {formatTime(elapsedSeconds, language)}
+        {formatClock(elapsedSeconds)}
       </span>
     </div>
   );

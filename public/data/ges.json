@@ -1,0 +1,1587 @@
+[
+ {
+  "id": "ges-chorvoq_ges",
+  "nameUz": "Chorvoq GES (GES-6 / GES-24)",
+  "shortUz": "Chorvoq GES",
+  "kind": "point",
+  "coords": [
+   41.6264,
+   69.9692
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "O'rta Chirchiq GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Bo'stonliq tumani)"
+   ],
+   [
+    "Quvvati",
+    "666 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Chirchiq daryosi"
+   ],
+   [
+    "Ishga tushgan",
+    "1970-yil"
+   ]
+  ],
+  "descUz": "O'zbekistondagi eng yirik gidroelektr stansiya; Chirchiq-Bo'zsuv kaskadining bosh pog'onasi bo'lib, energetika tizimida tig'iz yuklamalarni qoplaydi.",
+  "url": "https://uz.wikipedia.org/wiki/Chorvoq_GES",
+  "aliases": [
+   "chorvoq",
+   "charvak",
+   "chorvoq ges",
+   "ges 6",
+   "ges 24",
+   "чарвакская гэс",
+   "чорвоқ гэс"
+  ]
+ },
+ {
+  "id": "ges-xojakent_ges",
+  "nameUz": "Xo'jakent GES (GES-27)",
+  "shortUz": "Xo'jakent GES",
+  "kind": "point",
+  "coords": [
+   41.6,
+   69.8644
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "O'rta Chirchiq GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Bo'stonliq tumani)"
+   ],
+   [
+    "Quvvati",
+    "165 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Chirchiq daryosi"
+   ],
+   [
+    "Ishga tushgan",
+    "1975-yil"
+   ]
+  ],
+  "descUz": "Chorvoq GES dan quyida joylashgan kontr-tartibga soluvchi yirik gidroelektr stansiya; O'rta Chirchiq GESlari kaskadining ikkinchi pog'onasi.",
+  "url": "https://uz.wikipedia.org/wiki/Xo%CA%BBjakent_GES",
+  "aliases": [
+   "xojakent",
+   "xo'jakent",
+   "hojakent",
+   "khodjikent",
+   "xojakent ges",
+   "ges 27",
+   "ходжикентская гэс",
+   "хўжакент гэс"
+  ]
+ },
+ {
+  "id": "ges-gazalkent_ges",
+  "nameUz": "G'azalkent GES (GES-28)",
+  "shortUz": "G'azalkent GES",
+  "kind": "point",
+  "coords": [
+   41.5806,
+   69.8011
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "O'rta Chirchiq GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Bo'stonliq tumani)"
+   ],
+   [
+    "Quvvati",
+    "120 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Chirchiq daryosi"
+   ],
+   [
+    "Ishga tushgan",
+    "1980-yil"
+   ]
+  ],
+  "descUz": "O'rta Chirchiq kaskadining yakuniy pog'onasi; 3 ta 40 MVtli gidroagregatga ega bo'lib, Chirchiq derivatsiya kanaliga suv taqsimlaydi.",
+  "url": "https://uz.wikipedia.org/wiki/G%CA%BBazalkent_GES",
+  "aliases": [
+   "gazalkent",
+   "g'azalkent",
+   "gazalkent ges",
+   "ges 28",
+   "газалкентская гэс",
+   "ғазалкент гэс"
+  ]
+ },
+ {
+  "id": "ges-tovoqsoy_ges",
+  "nameUz": "Tovoqsoy GES (GES-8)",
+  "shortUz": "Tovoqsoy GES",
+  "kind": "point",
+  "coords": [
+   41.5506,
+   69.6675
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Chirchiq GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Bo'stonliq tumani)"
+   ],
+   [
+    "Quvvati",
+    "72 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Chirchiq derivatsiya kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1941-yil"
+   ]
+  ],
+  "descUz": "Chirchiq GESlari kaskadining yuqori pog'onasi; Chirchiq derivatsiya kanalida 30 m bosim ostida ishlovchi 4 ta gidroagregatdan iborat.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B0%D0%B2%D0%B0%D0%BA%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "tovoqsoy",
+   "tavaksoy",
+   "tavak",
+   "tovoqsoy ges",
+   "ges 8",
+   "таваксайская гэс",
+   "тавакская гэс",
+   "товоқсой гэс"
+  ]
+ },
+ {
+  "id": "ges-chirchiq_ges",
+  "nameUz": "Chirchiq GES (GES-7)",
+  "shortUz": "Chirchiq GES",
+  "kind": "point",
+  "coords": [
+   41.5036,
+   69.6108
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Chirchiq GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Chirchiq shahri)"
+   ],
+   [
+    "Quvvati",
+    "84 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Chirchiq derivatsiya kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1940-yil"
+   ]
+  ],
+  "descUz": "Chirchiq shahrida joylashgan tarixiy derivatsion gidroelektr stansiya; Chirchiq kimyo sanoati va mintaqani elektr energiyasi bilan ta'minlaydi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%80%D1%87%D0%B8%D0%BA%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "chirchiq",
+   "chirchik",
+   "chirchiq ges",
+   "ges 7",
+   "чирчикская гэс",
+   "чирчиқ гэс"
+  ]
+ },
+ {
+  "id": "ges-kamolot_ges",
+  "nameUz": "Kamolot GES",
+  "shortUz": "Kamolot GES",
+  "kind": "point",
+  "coords": [
+   41.4956,
+   69.6122
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Chirchiq GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Chirchiq shahri)"
+   ],
+   [
+    "Quvvati",
+    "8,5 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Chirchiq derivatsiya kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "2022-yil"
+   ]
+  ],
+  "descUz": "Chirchiq GES chiqish kanalida yangi zamonaviy 4 ta kapsulali gorizontal gidroagregat asosida barpo etilgan kichik gidroelektr stansiya.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "kamolot",
+   "kamolot ges",
+   "камолот гэс",
+   "камолот"
+  ]
+ },
+ {
+  "id": "ges-oqqovoq_ges_1",
+  "nameUz": "Oqqovoq GES-1 (GES-10)",
+  "shortUz": "Oqqovoq GES-1",
+  "kind": "point",
+  "coords": [
+   41.4478,
+   69.5572
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Chirchiq GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Qibray tumani)"
+   ],
+   [
+    "Quvvati",
+    "39,7 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Chirchiq derivatsiya kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1943-yil"
+   ]
+  ],
+  "descUz": "Chirchiq derivatsiya kanalining quyi qismida barpo etilgan yirik derivatsion stansiya; suvni Bo'zsuv kanaliga uzatadi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BA-%D0%9A%D0%B0%D0%B2%D0%B0%D0%BA%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1-1",
+  "aliases": [
+   "oqqovoq 1",
+   "oqqovoq ges 1",
+   "akkavak 1",
+   "ak kavak 1",
+   "ges 10",
+   "аккавак 1",
+   "аккавакская гэс 1",
+   "оққовоқ гэс 1"
+  ]
+ },
+ {
+  "id": "ges-oqqovoq_ges_2",
+  "nameUz": "Oqqovoq GES-2 (GES-15)",
+  "shortUz": "Oqqovoq GES-2",
+  "kind": "point",
+  "coords": [
+   41.4225,
+   69.5244
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Qodiriya GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Qibray tumani)"
+   ],
+   [
+    "Quvvati",
+    "9 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Bo'zsuv kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1946-yil"
+   ]
+  ],
+  "descUz": "Qodiriya GESlari kaskadining birinchi pog'onasi; Bo'zsuv kanali oqimida 12 m bosim bilan ishlovchi 2 ta gidroagregatdan iborat.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%80%D1%87%D0%B8%D0%BA-%D0%91%D0%BE%D0%B7%D1%81%D1%83%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D1%81%D0%BA%D0%B0%D0%B4_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "oqqovoq 2",
+   "oqqovoq ges 2",
+   "akkavak 2",
+   "ak kavak 2",
+   "ges 15",
+   "аккавак 2",
+   "аккавакская гэс 2",
+   "оққовоқ гэс 2"
+  ]
+ },
+ {
+  "id": "ges-qibray_ges",
+  "nameUz": "Qibray GES (GES-11)",
+  "shortUz": "Qibray GES",
+  "kind": "point",
+  "coords": [
+   41.3994,
+   69.4589
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Qodiriya GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Qibray tumani)"
+   ],
+   [
+    "Quvvati",
+    "11,2 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Bo'zsuv kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1943-yil"
+   ]
+  ],
+  "descUz": "Bo'zsuv kanalida joylashgan Qodiriya kaskadining ikkinchi pog'onasi; ilgari Oqqovoq-3 nomi bilan ham tanilgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D0%B1%D1%80%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "qibray",
+   "kibray",
+   "qibray ges",
+   "akkavak 3",
+   "ges 11",
+   "кибрайская гэс",
+   "қибрай гэс"
+  ]
+ },
+ {
+  "id": "ges-qodiriya_ges",
+  "nameUz": "Qodiriya GES (GES-3)",
+  "shortUz": "Qodiriya GES",
+  "kind": "point",
+  "coords": [
+   41.3894,
+   69.3964
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Qodiriya GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Qibray tumani)"
+   ],
+   [
+    "Quvvati",
+    "15,34 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Bo'zsuv kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1933-yil"
+   ]
+  ],
+  "descUz": "O'zbekistondagi eng qadimiy yirik gidroelektr stansiyalardan biri; 36,4 m bosimda ishlovchi Qodiriya kaskadining markaziy inshooti.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%B4%D1%8B%D1%80%D1%8C%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "qodiriya",
+   "kadyrya",
+   "qodiriya ges",
+   "ges 3",
+   "кадырьинская гэс",
+   "кадыринская гэс",
+   "қодирия гэс"
+  ]
+ },
+ {
+  "id": "ges-salor_ges",
+  "nameUz": "Salor GES (GES-12)",
+  "shortUz": "Salor GES",
+  "kind": "point",
+  "coords": [
+   41.3772,
+   69.3547
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Qodiriya GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Qibray tumani)"
+   ],
+   [
+    "Quvvati",
+    "11,2 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Bo'zsuv kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1944-yil"
+   ]
+  ],
+  "descUz": "Qodiriya GESlari kaskadining yakuniy pog'onasi; Bo'zsuv kanalining Toshkent shahriga kirish qismida joylashgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BB%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "salor",
+   "salar",
+   "salor ges",
+   "ges 12",
+   "саларская гэс",
+   "салор гэс"
+  ]
+ },
+ {
+  "id": "ges-bozsuv_ges",
+  "nameUz": "Bo'zsuv GES (GES-1)",
+  "shortUz": "Bo'zsuv GES",
+  "kind": "point",
+  "coords": [
+   41.3464,
+   69.3075
+  ],
+  "provinceId": "tashkent-city",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Toshkent GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent shahri (Yunusobod tumani)"
+   ],
+   [
+    "Quvvati",
+    "6 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Bo'zsuv kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1926-yil"
+   ]
+  ],
+  "descUz": "O'zbekiston va Markaziy Osiyoda qurilgan birinchi gidroelektr stansiya (GES-1); Toshkent GESlari kaskadining tarixiy bosh inshooti.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B7%D1%81%D1%83%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "bozsuv",
+   "bo'zsuv",
+   "bozsu",
+   "bozsuv ges",
+   "ges 1",
+   "бозсуйская гэс",
+   "бўзсув гэс"
+  ]
+ },
+ {
+  "id": "ges-shayxontohur_ges",
+  "nameUz": "Shayxontohur GES (GES-21)",
+  "shortUz": "Shayxontohur GES",
+  "kind": "point",
+  "coords": [
+   41.3272,
+   69.2703
+  ],
+  "provinceId": "tashkent-city",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Toshkent GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent shahri (Shayxontohur tumani)"
+   ],
+   [
+    "Quvvati",
+    "3,6 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Anhor kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1954-yil"
+   ]
+  ],
+  "descUz": "Toshkent shahri markazidagi Anhor kanalida qurilgan, 3 ta gidroagregatdan iborat poytaxt kaskadi gidroelektr stansiyasi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A8%D0%B5%D0%B9%D1%85%D0%B0%D0%BD%D1%82%D0%B0%D1%83%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "shayxontohur",
+   "shayxontoxur",
+   "sheyxantaur",
+   "shayxontohur ges",
+   "ges 21",
+   "шейхантаурская гэс",
+   "шайхонтоҳур гэс"
+  ]
+ },
+ {
+  "id": "ges-borijar_ges",
+  "nameUz": "Bo'rijar GES (GES-4)",
+  "shortUz": "Bo'rijar GES",
+  "kind": "point",
+  "coords": [
+   41.3053,
+   69.2536
+  ],
+  "provinceId": "tashkent-city",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Toshkent GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent shahri (Chilonzor / Yakkasaroy)"
+   ],
+   [
+    "Quvvati",
+    "6,4 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Bo'rijar kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1936-yil"
+   ]
+  ],
+  "descUz": "Anhor tarmog'i bo'lgan Bo'rijar kanalida barpo etilgan, Milliy bog' yonidagi 18,5 m bosimli tarixiy gidroelektr stansiya.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%91%D1%83%D1%80%D0%B4%D0%B6%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "borijar",
+   "bo'rijar",
+   "bo'rjar",
+   "borjar",
+   "burjar",
+   "burdzhar",
+   "borijar ges",
+   "ges 4",
+   "бурджарская гэс",
+   "бўрижар гэс"
+  ]
+ },
+ {
+  "id": "ges-oqtepa_ges",
+  "nameUz": "Oqtepa GES (GES-9)",
+  "shortUz": "Oqtepa GES",
+  "kind": "point",
+  "coords": [
+   41.3011,
+   69.1983
+  ],
+  "provinceId": "tashkent-city",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Toshkent GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent shahri (Chilonzor / Uchtepa)"
+   ],
+   [
+    "Quvvati",
+    "16,6 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Oqtepa kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1943-yil"
+   ]
+  ],
+  "descUz": "Toshkent GESlari kaskadining eng quvvatli stansiyasi; 36 m bosim ostida Oqtepa kanalidan suv olib Quyi Bo'zsuvga quyadi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BA%D1%82%D0%B5%D0%BF%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "oqtepa",
+   "aktepa",
+   "oktepa",
+   "oqtepa ges",
+   "ges 9",
+   "актепинская гэс",
+   "оқтепа гэс"
+  ]
+ },
+ {
+  "id": "ges-quyi_bozsuv_ges_1",
+  "nameUz": "Quyi Bo'zsuv GES-1 (GES-14)",
+  "shortUz": "Quyi Bo'zsuv GES-1",
+  "kind": "point",
+  "coords": [
+   41.2383,
+   69.1147
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Quyi Bo'zsuv GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Zangiota tumani)"
+   ],
+   [
+    "Quvvati",
+    "15 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Quyi Bo'zsuv kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1944-yil"
+   ]
+  ],
+  "descUz": "Quyi Bo'zsuv GESlari kaskadining birinchi pog'onasi; 28 m bosimda ishlovchi 2 ta gidroagregatdan iborat.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5-%D0%91%D0%BE%D0%B7%D1%81%D1%83%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1-1",
+  "aliases": [
+   "quyi bozsuv 1",
+   "quyi bo'zsuv 1",
+   "quyi bozsuv ges 1",
+   "ges 14",
+   "нижне бозсуйская гэс 1",
+   "нижнебозсуйская 1",
+   "қуйи бўзсув гэс 1"
+  ]
+ },
+ {
+  "id": "ges-quyi_bozsuv_ges_2",
+  "nameUz": "Quyi Bo'zsuv GES-2 (GES-18)",
+  "shortUz": "Quyi Bo'zsuv GES-2",
+  "kind": "point",
+  "coords": [
+   41.2092,
+   69.0969
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Quyi Bo'zsuv GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Zangiota tumani)"
+   ],
+   [
+    "Quvvati",
+    "7 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Quyi Bo'zsuv kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1950-yil"
+   ]
+  ],
+  "descUz": "Quyi Bo'zsuv kanalining ikkinchi energetik pog'onasi; 3 ta gidroagregat bilan jihozlangan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%80%D1%87%D0%B8%D0%BA-%D0%91%D0%BE%D0%B7%D1%81%D1%83%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D1%81%D0%BA%D0%B0%D0%B4_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "quyi bozsuv 2",
+   "quyi bo'zsuv 2",
+   "quyi bozsuv ges 2",
+   "ges 18",
+   "нижне бозсуйская гэс 2",
+   "нижнебозсуйская 2",
+   "қуйи бўзсув гэс 2"
+  ]
+ },
+ {
+  "id": "ges-quyi_bozsuv_ges_3",
+  "nameUz": "Quyi Bo'zsuv GES-3 (GES-19)",
+  "shortUz": "Quyi Bo'zsuv GES-3",
+  "kind": "point",
+  "coords": [
+   41.1539,
+   69.0211
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Quyi Bo'zsuv GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Yangiyo'l tumani)"
+   ],
+   [
+    "Quvvati",
+    "11,2 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Quyi Bo'zsuv kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1950-yil"
+   ]
+  ],
+  "descUz": "Yangiyo'l hududida Quyi Bo'zsuv kanali suv energiyasidan foydalanuvchi 17,5 m bosimli gidroelektr stansiya.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%80%D1%87%D0%B8%D0%BA-%D0%91%D0%BE%D0%B7%D1%81%D1%83%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D1%81%D0%BA%D0%B0%D0%B4_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "quyi bozsuv 3",
+   "quyi bo'zsuv 3",
+   "quyi bozsuv ges 3",
+   "ges 19",
+   "нижне бозсуйская гэс 3",
+   "нижнебозсуйская 3",
+   "қуйи бўзсув гэс 3"
+  ]
+ },
+ {
+  "id": "ges-quyi_bozsuv_ges_4",
+  "nameUz": "Quyi Bo'zsuv GES-4 (GES-23)",
+  "shortUz": "Quyi Bo'zsuv GES-4",
+  "kind": "point",
+  "coords": [
+   41.0878,
+   68.8928
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Quyi Bo'zsuv GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Yangiyo'l / Chinoz)"
+   ],
+   [
+    "Quvvati",
+    "17,6 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Quyi Bo'zsuv kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1954-yil"
+   ]
+  ],
+  "descUz": "Quyi Bo'zsuv GESlari kaskadidagi eng quvvatli stansiya (17,6 MVt, 35 m bosim); 2 ta radial-o'qli gidroagregatga ega.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%80%D1%87%D0%B8%D0%BA-%D0%91%D0%BE%D0%B7%D1%81%D1%83%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D1%81%D0%BA%D0%B0%D0%B4_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "quyi bozsuv 4",
+   "quyi bo'zsuv 4",
+   "quyi bozsuv ges 4",
+   "ges 23",
+   "нижне бозсуйская гэс 4",
+   "нижнебозсуйская 4",
+   "қуйи бўзсув гэс 4"
+  ]
+ },
+ {
+  "id": "ges-quyi_bozsuv_ges_6",
+  "nameUz": "Quyi Bo'zsuv GES-6 (GES-22)",
+  "shortUz": "Quyi Bo'zsuv GES-6",
+  "kind": "point",
+  "coords": [
+   40.9575,
+   68.7281
+  ],
+  "provinceId": "tashkent",
+  "group": "Chirchiq–Bo'zsuv kaskadi",
+  "info": [
+   [
+    "Turi",
+    "Quyi Bo'zsuv GESlari"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Chinoz tumani)"
+   ],
+   [
+    "Quvvati",
+    "4,4 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Quyi Bo'zsuv kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "1954-yil"
+   ]
+  ],
+  "descUz": "Chirchiq-Bo'zsuv kaskadining eng quyi va yakuniy pog'onasi; Quyi Bo'zsuv kanali Sirdaryoga quyilishidan oldin joylashgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%80%D1%87%D0%B8%D0%BA-%D0%91%D0%BE%D0%B7%D1%81%D1%83%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D1%81%D0%BA%D0%B0%D0%B4_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "quyi bozsuv 6",
+   "quyi bo'zsuv 6",
+   "quyi bozsuv ges 6",
+   "ges 22",
+   "нижне бозсуйская гэс 6",
+   "нижнебозсуйская 6",
+   "қуйи бўзсув гэс 6"
+  ]
+ },
+ {
+  "id": "ges-topolang_ges",
+  "nameUz": "To'palang GES",
+  "shortUz": "To'palang GES",
+  "kind": "point",
+  "coords": [
+   38.5786,
+   67.8008
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Surxondaryo viloyati (Sariosiyo tumani)"
+   ],
+   [
+    "Quvvati",
+    "175 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "To'palangdaryo"
+   ],
+   [
+    "Ishga tushgan",
+    "2006 / 2023-yil"
+   ]
+  ],
+  "descUz": "Quvvati bo'yicha O'zbekistondagi ikkinchi eng yirik GES; modernizatsiyadan so'ng quvvati 175 MVt ga yetkazilgan va Surxondaryo viloyatini elektr energiyasi bilan ta'minlaydi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A2%D1%83%D0%BF%D0%B0%D0%BB%D0%B0%D0%BD%D0%B3%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "topalang",
+   "to'palang",
+   "topolang",
+   "to'polang",
+   "topolon",
+   "to'polon",
+   "tupolang",
+   "tupalang",
+   "topalang ges",
+   "topolang ges",
+   "тупалангская гэс",
+   "туполангская гэс",
+   "тўпаланг гэс"
+  ]
+ },
+ {
+  "id": "ges-tuyamoyin_ges",
+  "nameUz": "Tuyamo'yin GES",
+  "shortUz": "Tuyamo'yin GES",
+  "kind": "point",
+  "coords": [
+   41.2132,
+   61.4054
+  ],
+  "provinceId": null,
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Xorazm viloyati (Tuproqqal'a tumani)"
+   ],
+   [
+    "Quvvati",
+    "150 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Amudaryo"
+   ],
+   [
+    "Ishga tushgan",
+    "1983-yil"
+   ]
+  ],
+  "descUz": "Amudaryoning quyi oqimidagi Tuyamo'yin gidrouzeli tarkibida barpo etilgan, Xorazm vohasi va Qoraqalpog'istonni elektr energiyasi bilan ta'minlovchi GES.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A2%D1%83%D1%8F%D0%BC%D1%83%D1%8E%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "tuyamoyin",
+   "tuyamo'yin",
+   "tuyamuyun",
+   "tuyamoyin ges",
+   "туямуюнская гэс",
+   "туямўйин гэс"
+  ]
+ },
+ {
+  "id": "ges-andijon_ges",
+  "nameUz": "Andijon GES",
+  "shortUz": "Andijon GES",
+  "kind": "point",
+  "coords": [
+   40.7695,
+   73.0626
+  ],
+  "provinceId": "andijan",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Andijon viloyati (Xonobod shahri)"
+   ],
+   [
+    "Quvvati",
+    "140 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Qoradaryo"
+   ],
+   [
+    "Ishga tushgan",
+    "1983-yil"
+   ]
+  ],
+  "descUz": "Andijon suv ombori to'g'oni etagida qurilgan yirik gidroelektr stansiya (4 × 35 MVt); Farg'ona vodiysining sharqiy qismini ekologik toza elektr energiyasi bilan ta'minlaydi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "andijon",
+   "andijan",
+   "andijon ges",
+   "andijon ges 1",
+   "андижанская гэс",
+   "андижон гэс"
+  ]
+ },
+ {
+  "id": "ges-farhod_ges",
+  "nameUz": "Farhod GES (GES-16)",
+  "shortUz": "Farhod GES",
+  "kind": "point",
+  "coords": [
+   40.2208,
+   69.1608
+  ],
+  "provinceId": "tashkent",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Sirdaryo viloyati (Shirin shahri)"
+   ],
+   [
+    "Quvvati",
+    "128,24 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Sirdaryo"
+   ],
+   [
+    "Ishga tushgan",
+    "1948-yil"
+   ]
+  ],
+  "descUz": "Sirdaryo daryosining Mirzacho'lga chiqish qismida xalq hashari yo'li bilan bunyod etilgan tarixiy va strategik gidroelektr stansiya (GES-16); zamonaviy modernizatsiyadan o'tgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D1%80%D1%85%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "farhod",
+   "farxod",
+   "farkhad",
+   "farhod ges",
+   "ges 16",
+   "фархадская гэс",
+   "фарҳод гэс"
+  ]
+ },
+ {
+  "id": "ges-quyi_chotqol_ges",
+  "nameUz": "Quyi Chotqol GES",
+  "shortUz": "Quyi Chotqol GES",
+  "kind": "point",
+  "coords": [
+   41.5453,
+   70.1318
+  ],
+  "provinceId": "tashkent",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Bo'stonliq tumani)"
+   ],
+   [
+    "Quvvati",
+    "90 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Chotqol daryosi"
+   ],
+   [
+    "Ishga tushgan",
+    "2025-yil"
+   ]
+  ],
+  "descUz": "Chotqol daryosining quyi oqimida, Chorvoq suv omboridan yuqorida barpo etilgan 90 MVt quvvatli yirik zamonaviy to'g'onli gidroelektr stansiya.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D1%87%D0%B0%D1%82%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "quyi chotqol",
+   "quyi chatqol",
+   "quyi chotqol ges",
+   "lower chatkal",
+   "нижнечаткальская гэс",
+   "нижне чаткальская гэс",
+   "қуйи чотқол гэс"
+  ]
+ },
+ {
+  "id": "ges-andijon_ges_2",
+  "nameUz": "Andijon GES-2",
+  "shortUz": "Andijon GES-2",
+  "kind": "point",
+  "coords": [
+   40.7745,
+   73.0665
+  ],
+  "provinceId": "andijan",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Andijon viloyati (Xonobod shahri)"
+   ],
+   [
+    "Quvvati",
+    "50 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Qoradaryo"
+   ],
+   [
+    "Ishga tushgan",
+    "2010-yil"
+   ]
+  ],
+  "descUz": "Andijon suv ombori to'g'oni yonida ortiqcha suv tashlamalaridan unumli foydalanish maqsadida qurilgan, 2 × 25 MVt quvvatli zamonaviy GES (GES-36).",
+  "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "andijon 2",
+   "andijon ges 2",
+   "andijan 2",
+   "ges 36",
+   "андижанская гэс 2",
+   "андижон гэс 2"
+  ]
+ },
+ {
+  "id": "ges-hisorak_ges",
+  "nameUz": "Hisorak GES",
+  "shortUz": "Hisorak GES",
+  "kind": "point",
+  "coords": [
+   39.0258,
+   67.1486
+  ],
+  "provinceId": "kashkadarya",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Qashqadaryo viloyati (Shahrisabz tumani)"
+   ],
+   [
+    "Quvvati",
+    "45 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Oqsuv daryosi"
+   ],
+   [
+    "Ishga tushgan",
+    "2011-yil"
+   ]
+  ],
+  "descUz": "Hisorak suv omborining 140 m balandlikdagi to'g'oni etagida qurilgan, 115 m hisobiy bosim va 2 × 22,5 MVt agregatlarga ega yirik GES.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D1%81%D1%81%D0%B0%D1%80%D0%B0%D0%BA%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "hisorak",
+   "xisorak",
+   "gissarak",
+   "hisorak ges",
+   "гиссаракская гэс",
+   "ҳисорак гэс"
+  ]
+ },
+ {
+  "id": "ges-zarchob_ges_2",
+  "nameUz": "Zarchob GES-2",
+  "shortUz": "Zarchob GES-2",
+  "kind": "point",
+  "coords": [
+   38.5324,
+   67.8394
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Surxondaryo viloyati (Sariosiyo tumani)"
+   ],
+   [
+    "Quvvati",
+    "38,2 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "To'palangdaryo"
+   ],
+   [
+    "Ishga tushgan",
+    "2021-yil"
+   ]
+  ],
+  "descUz": "To'palangdaryo kaskadining Zarchob GES-1 dan quyida joylashgan ikkinchi pog'onasi; Surxondaryo viloyatining shimoliy tumanlarini elektr bilan ta'minlaydi.",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "zarchob 2",
+   "zarchob ges 2",
+   "zarchob ii",
+   "зарчоб 2",
+   "зарчобская гэс 2",
+   "зарчоб гэс 2"
+  ]
+ },
+ {
+  "id": "ges-norin_ges_1",
+  "nameUz": "Norin GES-1",
+  "shortUz": "Norin GES-1",
+  "kind": "point",
+  "coords": [
+   41.0265,
+   71.8496
+  ],
+  "provinceId": "namangan",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Namangan viloyati (Uychi tumani)"
+   ],
+   [
+    "Quvvati",
+    "38 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Norin daryosi"
+   ],
+   [
+    "Ishga tushgan",
+    "2025-yil"
+   ]
+  ],
+  "descUz": "Namangan viloyatining Uychi tumanida Norin daryosida barpo etilayotgan 6 pog'onali Norin GESlar kaskadining birinchi (38 MVt) milliy stansiyasi.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B9_%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D0%B0",
+  "aliases": [
+   "norin 1",
+   "norin ges 1",
+   "naryn 1",
+   "нарынская гэс 1",
+   "норин гэс 1"
+  ]
+ },
+ {
+  "id": "ges-zarchob_ges_1",
+  "nameUz": "Zarchob GES-1",
+  "shortUz": "Zarchob GES-1",
+  "kind": "point",
+  "coords": [
+   38.5578,
+   67.8147
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Surxondaryo viloyati (Sariosiyo tumani)"
+   ],
+   [
+    "Quvvati",
+    "37,4 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "To'palangdaryo"
+   ],
+   [
+    "Ishga tushgan",
+    "2021-yil"
+   ]
+  ],
+  "descUz": "To'palang suv omboridan chiqayotgan suv oqimida barpo etilgan Zarchob kaskadining birinchi yirik stansiyasi (2 × 18,7 MVt).",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "zarchob 1",
+   "zarchob ges 1",
+   "zarchob i",
+   "зарчоб 1",
+   "зарчобская гэс 1",
+   "зарчоб гэс 1"
+  ]
+ },
+ {
+  "id": "ges-xishrav_ges",
+  "nameUz": "Xishrav GES (GES-2B)",
+  "shortUz": "Xishrav GES",
+  "kind": "point",
+  "coords": [
+   39.6303,
+   66.8861
+  ],
+  "provinceId": "samarkand",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Samarqand viloyati (Xishrav shaharchasi)"
+   ],
+   [
+    "Quvvati",
+    "26,6 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Zarafshon (Darg'om kanali)"
+   ],
+   [
+    "Ishga tushgan",
+    "1956 / 2023-yil"
+   ]
+  ],
+  "descUz": "Samarqand GESlar kaskadining eng quvvatli stansiyasi (GES-2B); Darg'om kanalida joylashgan va modernizatsiyadan so'ng quvvati 26,6 MVt ga yetkazilgan.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A5%D0%B8%D1%88%D1%80%D0%B0%D1%83_%D0%93%D0%AD%D0%A1",
+  "aliases": [
+   "xishrav",
+   "hishrav",
+   "xishrau",
+   "khishrau",
+   "xishrav ges",
+   "ges 2b",
+   "хишрау гэс",
+   "хишрауская гэс",
+   "хишрав гэс"
+  ]
+ },
+ {
+  "id": "ges-qamchiq_kichik_ges",
+  "nameUz": "Qamchiq kichik GES",
+  "shortUz": "Qamchiq kichik GES",
+  "kind": "point",
+  "coords": [
+   41.1746,
+   70.4809
+  ],
+  "provinceId": "namangan",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Kichik gidroelektr stansiyasi (KGES)"
+   ],
+   [
+    "Hudud",
+    "Namangan viloyati (Pop tumani, Saridala)"
+   ],
+   [
+    "Quvvati",
+    "26,5 MVt"
+   ],
+   [
+    "Kaskad / guruh",
+    "Kichik GES (GES-42)"
+   ],
+   [
+    "Suv havzasi",
+    "Ohangaron daryosi"
+   ],
+   [
+    "Ishga tushgan",
+    "2020-yil"
+   ]
+  ],
+  "descUz": "Ohangaron daryosining yuqori tog' qismida (Qamchiq dovoni yaqinida) barpo etilgan, yiliga 86,4 mln kVt·soat elektr ishlab chiqaruvchi zamonaviy kichik GES.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B9_%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D0%B0",
+  "aliases": [
+   "qamchiq",
+   "kamchik",
+   "qamchiq ges",
+   "qamchiq kichik ges",
+   "ges 42",
+   "камчикская мгэс",
+   "камчик гэс",
+   "қамчиқ кичик гэс"
+  ]
+ },
+ {
+  "id": "ges-ohangaron_ges",
+  "nameUz": "Ohangaron GES",
+  "shortUz": "Ohangaron GES",
+  "kind": "point",
+  "coords": [
+   41.0401,
+   70.2107
+  ],
+  "provinceId": "tashkent",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Toshkent viloyati (Ohangaron / Angren)"
+   ],
+   [
+    "Quvvati",
+    "21 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "Ohangaron daryosi"
+   ],
+   [
+    "Ishga tushgan",
+    "2010-yil"
+   ]
+  ],
+  "descUz": "Ohangaron suv ombori to'g'oni etagida qurilgan, 2 × 10,5 MVt quvvatli gidroagregatlarga ega gidroelektr stansiya.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B9_%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D0%B0",
+  "aliases": [
+   "ohangaron",
+   "oxangaron",
+   "akhangaran",
+   "ohangaron ges",
+   "ахангаранская гэс",
+   "оҳангарон гэс"
+  ]
+ },
+ {
+  "id": "ges-zarchob_ges_3",
+  "nameUz": "Zarchob GES-3",
+  "shortUz": "Zarchob GES-3",
+  "kind": "point",
+  "coords": [
+   38.5081,
+   67.8548
+  ],
+  "provinceId": "surkhandarya",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Gidroelektr stansiyasi (GES)"
+   ],
+   [
+    "Hudud",
+    "Surxondaryo viloyati (Sariosiyo tumani)"
+   ],
+   [
+    "Quvvati",
+    "16 MVt"
+   ],
+   [
+    "Suv havzasi",
+    "To'palangdaryo"
+   ],
+   [
+    "Ishga tushgan",
+    "2025-yil"
+   ]
+  ],
+  "descUz": "To'palangdaryoning quyi oqimida Zarchob GES-1 va GES-2 ning mantiqiy davomi sifatida barpo etilgan uchinchi pog'ona (16 MVt).",
+  "url": "https://uz.wikipedia.org/wiki/O%CA%BBzbekiston_elektr_stansiyalari_ro%CA%BByxati",
+  "aliases": [
+   "zarchob 3",
+   "zarchob ges 3",
+   "zarchob iii",
+   "зарчоб 3",
+   "зарчобская гэс 3",
+   "зарчоб гэс 3"
+  ]
+ },
+ {
+  "id": "ges-qogay_kichik_ges_1",
+  "nameUz": "Qo'g'ay kichik GES-1",
+  "shortUz": "Qo'g'ay KGES-1",
+  "kind": "point",
+  "coords": [
+   41.0543,
+   72.0851
+  ],
+  "provinceId": "namangan",
+  "group": "Boshqa hududiy GESlar",
+  "info": [
+   [
+    "Turi",
+    "Kichik gidroelektr stansiyasi (KGES)"
+   ],
+   [
+    "Hudud",
+    "Namangan viloyati (Uchqo'rg'on tumani)"
+   ],
+   [
+    "Quvvati",
+    "12 MVt"
+   ],
+   [
+    "Kaskad / guruh",
+    "Kichik GES (KGES)"
+   ],
+   [
+    "Suv havzasi",
+    "Katta Andijon kanali"
+   ],
+   [
+    "Ishga tushgan",
+    "2023-yil"
+   ]
+  ],
+  "descUz": "Uchqo'rg'on tumani hududida Katta Andijon kanali bo'yida qurilgan kaskadning bosh pog'onasi — 12 MVt quvvatli Qo'g'ay kichik GES-1.",
+  "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B9_%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D0%B0",
+  "aliases": [
+   "qogay 1",
+   "qo'g'ay 1",
+   "qogay ges 1",
+   "qo'g'ay kichik ges 1",
+   "qogay kges 1",
+   "kugay 1",
+   "кугайская мгэс 1",
+   "кугай 1",
+   "қўғай кичик гэс 1"
+  ]
+ }
+]

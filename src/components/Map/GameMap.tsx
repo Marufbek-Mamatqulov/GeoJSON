@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback, useMemo } from 'react';
-import { MapContainer, TileLayer, GeoJSON, Marker, Circle, Tooltip, Pane, useMap } from 'react-leaflet';
+import { MapContainer, GeoJSON, Marker, Circle, Tooltip, Pane, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import type { Layer, PathOptions, LeafletMouseEvent } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -7,11 +7,14 @@ import { useGameStore } from '../../store/gameStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { useGame } from '../../hooks/useGame';
 import { isCityUnit } from '../../utils/geo';
-import { basemapUrl, BASEMAP_ATTR } from '../../utils/basemap';
+import { basemapUrl } from '../../utils/basemap';
+import { BasemapTiles, MapFrame } from './Basemap';
+import { MODES } from '../../config/modes';
+import { FeatureLayer } from './FeatureLayer';
 import type {
   GeoDistrictCollection, GeoDistrictFeature,
   GeoProvinceCollection, GeoProvinceFeature,
-  Province, City, GameMode,
+  Province, City, MapFeature,
 } from '../../types';
 
 delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
@@ -50,13 +53,6 @@ const REVEALED_DISTRICT_BORDER = '#1e293b';
 const PROVINCE_BORDER = '#0f172a';
 const PROVINCE_BORDER_WEIGHT = 3;
 
-// Province-click modes use the dissolved province polygons (no district borders)
-const PROVINCE_CLICK_MODES: GameMode[] = [
-  'provinces', 'capitals',
-  'mountains', 'rivers', 'historical', 'attractions', 'reservoirs', 'forests',
-  'powerplants', 'lakes',
-];
-
 function isCityDistrictFeature(feature: GeoDistrictFeature): boolean {
   return isCityUnit(feature.properties.kind);
 }
@@ -66,6 +62,8 @@ interface Props {
   provinceGeoData: GeoProvinceCollection;
   provinces: Province[];
   cities: City[];
+  /** Objects of the current map-feature mode (group filter already applied) */
+  features: MapFeature[];
 }
 
 function MapInit() {
@@ -246,10 +244,9 @@ function DistrictLayer({
 
   const styleFeature = useCallback((f?: GeoDistrictFeature): PathOptions => {
     if (!f) return {};
-    // Cities of regional significance: shown as context, never quizzed or clicked.
-    if (isCityDistrictFeature(f))
-      return { fillColor: '#e2e8f0', color: '#cbd5e1', weight: 0.75, fillOpacity: 0.9, opacity: 1, interactive: false };
-
+    // Cities of regional significance (Nukus, Kogon, Xonobod…) are quizzed
+    // and clicked exactly like rural districts — they used to be grey,
+    // unclickable holes that confused players.
     const { id } = f.properties;
     // Found/missed districts keep the same dark outline as unfound ones, so
     // two neighbouring found districts never melt into one colored blob.
@@ -262,7 +259,10 @@ function DistrictLayer({
     if (highlightWrongId && id === highlightWrongId)
       return { fillColor: '#ef4444', color: REVEALED_DISTRICT_BORDER, weight: 1.5, fillOpacity: 0.65, opacity: 1 };
 
-    // Always white with visible borders for districts
+    // Always white with visible borders; city units get a faint blue tint so
+    // a learner can tell "Kogon shahri" from the surrounding district.
+    if (isCityDistrictFeature(f))
+      return { fillColor: '#e0e7ff', color: DISTRICT_BORDER, weight: 1, fillOpacity: 0.95, opacity: 1 };
     return { fillColor: '#f8fafc', color: DISTRICT_BORDER, weight: 1, fillOpacity: 0.92, opacity: 1 };
   }, [revealedMap, highlightCorrectId, highlightWrongId]);
 
@@ -271,7 +271,7 @@ function DistrictLayer({
     const nameKey = `name${lang[0].toUpperCase()}${lang.slice(1)}` as 'nameUz';
     geoRef.current.eachLayer(layer => {
       const f = (layer as L.GeoJSON & { feature?: GeoDistrictFeature }).feature;
-      if (!f || !('setStyle' in layer) || isCityDistrictFeature(f)) return;
+      if (!f || !('setStyle' in layer)) return;
       (layer as L.Path).setStyle(styleFeature(f as GeoDistrictFeature));
 
       const path = layer as L.Path & { getTooltip: () => L.Tooltip | undefined };
@@ -290,7 +290,6 @@ function DistrictLayer({
   }, [styleFeature, revealedMap, showFoundNames, lang]);
 
   const onEach = useCallback((feature: GeoDistrictFeature, layer: Layer) => {
-    if (isCityDistrictFeature(feature)) return;
     const path = layer as L.Path;
     path.on({
       mouseover: () => {
@@ -378,14 +377,14 @@ function CitiesBackgroundLayer({ data, provColors }: { data: GeoDistrictCollecti
 
 // ── Main GameMap ─────────────────────────────────────────────────────────────
 
-export function GameMap({ geoData, provinceGeoData, provinces, cities }: Props) {
+export function GameMap({ geoData, provinceGeoData, provinces, cities, features }: Props) {
   const {
     mode, questions, currentIndex,
     highlightCorrectId, highlightWrongId,
     feedback, status, revealedMap, questionAttempts,
   } = useGameStore();
   const { theme, gameStrategy, showFoundNames, language } = useSettingsStore();
-  const { handleProvinceClick, handleDistrictClick, handleLocationClick } = useGame(cities, provinces);
+  const { handleProvinceClick, handleDistrictClick, handleLocationClick, handleFeatureClick } = useGame(cities, provinces);
 
   const provColors = useMemo(
     () => Object.fromEntries(provinces.map(p => [p.id, p.color])),
@@ -404,7 +403,9 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities }: Props) 
     return { lat: q.coords[1], lng: q.coords[0] };
   }, [q]);
 
-  const isProvClickMode = PROVINCE_CLICK_MODES.includes(mode);
+  const modeKind = MODES[mode]?.kind;
+  const isProvClickMode = modeKind === 'province' || mode === 'capitals';
+  const isFeatureMode = modeKind === 'feature';
   const isLocationMode = mode === 'capitals' || mode === 'cities';
   // Seterra gave up: feedback is 'wrong' but the correct answer is highlighted.
   const targetRevealed = isLocationMode && feedback === 'wrong' && highlightCorrectId !== null;
@@ -441,13 +442,14 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities }: Props) 
   const tileUrl = basemapUrl(theme);
 
   return (
+    <MapFrame>
     <MapContainer
       center={[41.0, 64.0]}
       zoom={6}
       className="w-full h-full"
       style={{ background: theme === 'dark' ? '#050814' : '#e2e8f0' }}
     >
-      <TileLayer key={tileUrl} url={tileUrl} attribution={BASEMAP_ATTR} maxZoom={16} />
+      <BasemapTiles plainUrl={tileUrl} />
       <MapInit />
 
       <LocationClickHandler
@@ -497,6 +499,24 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities }: Props) 
         <ProvinceBorderLayer data={provinceGeoData} />
       )}
 
+      {/* Map-feature modes: rivers, mountains, reservoirs, lakes, protected
+          areas, IES, GES — the objects themselves are clicked */}
+      {isFeatureMode && (
+        <FeatureLayer
+          mode={mode}
+          features={features}
+          provinceGeoData={provinceGeoData}
+          provinces={provinces}
+          categoryHex={MODES[mode].style.hex}
+          revealedMap={revealedMap}
+          highlightWrongId={highlightWrongId}
+          targetId={q?.targetId ?? null}
+          revealTarget={feedback === 'wrong' && highlightCorrectId !== null}
+          interactive={status === 'playing' && !feedback}
+          onFeatureClick={handleFeatureClick}
+        />
+      )}
+
       {/* Target pin: only for location modes (capitals/cities), shown once the
           question is resolved — correct, or Seterra auto-revealing it after the
           3rd miss. A plain wrong click gives no hint. */}
@@ -521,5 +541,6 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities }: Props) 
 
       {cityMarkers}
     </MapContainer>
+    </MapFrame>
   );
 }
