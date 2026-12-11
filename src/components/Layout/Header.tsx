@@ -77,17 +77,6 @@ export function Header({ view, onViewChange }: Props) {
           <span className="hidden lg:inline">{t(language, 'nav_world')}</span>
         </button>
         <button
-          onClick={() => onViewChange('methodic')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold
-            transition-all duration-200
-            ${view === 'methodic'
-              ? 'bg-fuchsia-600/25 text-fuchsia-300 border border-fuchsia-500/25'
-              : 'text-slate-500 hover:text-slate-300 hover:bg-white/4'}`}
-        >
-          <Puzzle size={13} strokeWidth={2.5} />
-          <span className="hidden lg:inline">{t(language, 'nav_methodic')}</span>
-        </button>
-        <button
           onClick={() => onViewChange('encyclopedia')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold
             transition-all duration-200
@@ -119,6 +108,17 @@ export function Header({ view, onViewChange }: Props) {
         >
           <Globe size={13} strokeWidth={2.5} />
           <span className="hidden sm:inline">360°</span>
+        </button>
+        <button
+          onClick={() => onViewChange('methodic')}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold
+            transition-all duration-200
+            ${view === 'methodic'
+              ? 'bg-fuchsia-600/25 text-fuchsia-300 border border-fuchsia-500/25'
+              : 'text-slate-500 hover:text-slate-300 hover:bg-white/4'}`}
+        >
+          <Puzzle size={13} strokeWidth={2.5} />
+          <span className="hidden lg:inline">{t(language, 'nav_methodic')}</span>
         </button>
       </nav>
 

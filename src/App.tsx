@@ -15,6 +15,7 @@ import { EncyclopediaView } from './components/Encyclopedia/EncyclopediaView';
 import { Tour360View } from './components/Tour360/Tour360View';
 import { ChatBot } from './components/Chat/ChatBot';
 import { WorldMenu } from './components/World/WorldMenu';
+import { MethodicFrame } from './components/Methodic/MethodicFrame';
 import {
   buildProvinceQuestions, buildDistrictQuestions,
   buildCapitalQuestions, buildCityQuestions,
@@ -29,10 +30,9 @@ import type {
   GeoFeature, MapFeature, FeatureMode, GameConfig, Question, WorldData,
 } from './types';
 
-// Heavy sections are code-split: the world map geometry (~0.5 MB) and the
-// methodical games only download when the player opens them.
+// The world map geometry (~0.5 MB) is code-split and only downloads when opened.
+// The methodical games are a standalone HTML (public/metodik.html) shown in an iframe.
 const WorldMap = lazy(() => import('./components/World/WorldMap'));
-const MethodicView = lazy(() => import('./components/Methodic/MethodicView'));
 
 export type AppView = 'landing' | 'game' | 'world' | 'methodic' | 'demographics' | 'encyclopedia' | 'tour360';
 
@@ -59,13 +59,16 @@ function Spinner({ label }: { label: string }) {
 // A game link opened from someone else: ?play=… (map games) or #m=… (methodical)
 const initialLink = typeof window !== 'undefined' ? parseGameLink() : null;
 const initialMethodic = typeof window !== 'undefined' ? parseMethodicLink() : null;
+// The methodical HTML's own share link (#play=…) opened on the main site
+const initialPlayHash = typeof window !== 'undefined' && /[#&]play=/.test(window.location.hash)
+  ? window.location.hash : null;
 
 export default function App() {
   const { status, startGame, goToMenu, mode } = useGameStore();
   const { theme, setGameStrategy, setShowLabels, setShowFoundNames } = useSettingsStore();
 
   const [view, setViewRaw] = useState<AppView>(
-    initialMethodic ? 'methodic' : initialLink ? (isWorldMode(initialLink.config.mode) ? 'world' : 'game') : 'landing',
+    initialMethodic || initialPlayHash ? 'methodic' : initialLink ? (isWorldMode(initialLink.config.mode) ? 'world' : 'game') : 'landing',
   );
   const [provinces, setProvinces] = useState<Province[]>([]);
   const [districts, setDistricts] = useState<District[]>([]);
@@ -234,11 +237,7 @@ export default function App() {
   if (view === 'tour360') return chrome(<Tour360View />);
 
   if (view === 'methodic') {
-    return chrome(
-      <Suspense fallback={<Spinner label="Yuklanmoqda…" />}>
-        <MethodicView initialShared={initialMethodic} />
-      </Suspense>,
-    );
+    return chrome(<MethodicFrame playHash={initialPlayHash} />);
   }
 
   const results = status === 'results' && (
