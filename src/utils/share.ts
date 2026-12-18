@@ -18,6 +18,7 @@ export function buildGameLink(config: GameConfig, challenge?: Challenge | null):
   p.set('lb', config.labels ? '1' : '0');
   p.set('fn', config.foundNames ? '1' : '0');
   p.set('seed', String(config.seed));
+  if (config.typing) p.set('ty', '1');
   if (challenge) p.set('vs', [challenge.score, challenge.time, challenge.correct, challenge.total].join('.'));
   return `${window.location.origin}${window.location.pathname}?${p.toString()}`;
 }
@@ -46,6 +47,7 @@ export function parseGameLink(search: string = window.location.search):
       labels: p.get('lb') !== '0',
       foundNames: p.get('fn') !== '0',
       seed: Number.isFinite(seed) && seed > 0 ? seed : Math.floor(Math.random() * 2 ** 31),
+      typing: p.get('ty') === '1',
     },
     challenge,
   };

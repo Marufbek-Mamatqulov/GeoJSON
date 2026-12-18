@@ -3,7 +3,7 @@ import { useGameStore } from '../store/gameStore';
 import { useSettingsStore } from '../store/settingsStore';
 import {
   haversineKm, calcPolygonScore, calcProximityScore,
-  isProximityCorrect, findNearestCandidate, computeFinalScore,
+  isProximityCorrect, findNearestCandidate, computeFinalScore, answerMatches,
 } from '../utils/gameLogic';
 import { updateStats } from '../utils/storage';
 import { playCorrectSound, playWrongSound, playTimeoutSound } from '../utils/sound';
@@ -22,10 +22,15 @@ const WRONG_FLASH_DELAY = 350;      // brief flash while attempts remain
 
 type FoundType = 'found_1' | 'found_2' | 'found_3';
 
+// A typed world quiz always uses Seterra rules (3 tries, colour per try),
+// whatever click style is saved in the settings.
+const strategyNow = () =>
+  useGameStore.getState().config?.typing ? 'seterra' : useSettingsStore.getState().gameStrategy;
+
 // Seterra: the reveal color tracks how many tries it took (1st green, 2nd
 // blue, 3rd yellow). WorldGeo has unlimited tries, so a find is always green.
 function foundTypeFor(previousAttempts: number): FoundType {
-  if (useSettingsStore.getState().gameStrategy !== 'seterra') return 'found_1';
+  if (strategyNow() !== 'seterra') return 'found_1';
   return previousAttempts === 0 ? 'found_1' : previousAttempts === 1 ? 'found_2' : 'found_3';
 }
 
@@ -98,7 +103,7 @@ export function useGame(cities: City[], provinces: Province[]) {
   ) => {
     playWrongSound();
     const { questionAttempts } = useGameStore.getState();
-    const { gameStrategy } = useSettingsStore.getState();
+    const gameStrategy = strategyNow();
     const newAttempts = questionAttempts + 1;
     game.addAttempt();
 
@@ -232,5 +237,19 @@ export function useGame(cities: City[], provinces: Province[]) {
     handleWrongAttempt(q.id, q.targetId, clickedId, timeUsed);
   }, [game, advance, handleWrongAttempt]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  return { handleProvinceClick, handleDistrictClick, handleLocationClick, handleFeatureClick };
+  // World typing quiz: the typed text is checked against the target's name in
+  // the current language; right = same as clicking the right country.
+  const handleTypedAnswer = useCallback((text: string): boolean => {
+    if (waitingRef.current || feedbackRef.current || game.status !== 'playing') return true;
+    const { questions, currentIndex } = useGameStore.getState();
+    const q = questions[currentIndex];
+    if (!q || !text.trim()) return true;
+    const lang = useSettingsStore.getState().language;
+    const expected = lang === 'ru' ? q.targetNameRu : lang === 'en' ? q.targetNameEn : q.targetNameUz;
+    if (answerMatches(text, expected)) { handleFeatureClick(q.targetId); return true; }
+    handleWrongAttempt(q.id, q.targetId, undefined, timeUsedSec());
+    return false;
+  }, [game, handleFeatureClick, handleWrongAttempt]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return { handleProvinceClick, handleDistrictClick, handleLocationClick, handleFeatureClick, handleTypedAnswer };
 }

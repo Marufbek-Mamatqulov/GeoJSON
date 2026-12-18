@@ -31,6 +31,15 @@ interface Props {
     /** When true a chosen scope plays every item (no count selector) */
     scopedPlaysAll?: boolean;
   };
+  /** Scope chosen elsewhere (world section's step 1) — used when `scope` is absent */
+  scopeValue?: string;
+  scopeTitle?: string;
+  /** Extra settings carried into the game config (e.g. world typing quiz) */
+  extra?: Partial<GameConfig>;
+  /** Hide the Seterra / WorldGeo choice (world typing quiz plays by fixed rules) */
+  hideStrategy?: boolean;
+  /** Extra button under "Start" */
+  secondaryAction?: { label: string; onClick: () => void };
   count: CountOption;
   onCountChange: (c: CountOption) => void;
   /** Number of items available — used to show "Hammasi (N)" */
@@ -50,7 +59,10 @@ function Toggle({ on, color }: { on: boolean; color: string }) {
   );
 }
 
-export function GameOptions({ mode, modeTitle, scope, count, onCountChange, totalAvailable, onStart, onBack, backLabel }: Props) {
+export function GameOptions({
+  mode, modeTitle, scope, scopeValue, scopeTitle, extra, hideStrategy, secondaryAction,
+  count, onCountChange, totalAvailable, onStart, onBack, backLabel,
+}: Props) {
   const { setShowStats, showStats } = useGameStore();
   const { language, gameStrategy, setGameStrategy, showLabels, setShowLabels, showFoundNames, setShowFoundNames } = useSettingsStore();
   const [shareConfig, setShareConfig] = useState<GameConfig | null>(null);
@@ -61,14 +73,15 @@ export function GameOptions({ mode, modeTitle, scope, count, onCountChange, tota
   const makeConfig = (): GameConfig => ({
     mode,
     strategy: gameStrategy,
-    scope: scope?.value || null,
+    scope: scope?.value || scopeValue || null,
     count: showCount ? count : null,
     labels: showLabels,
     foundNames: showFoundNames,
     seed: newSeed(),
+    ...extra,
   });
 
-  const scopeName = scope?.value ? scope.options.find(o => o.value === scope.value)?.label : null;
+  const scopeName = scope?.value ? scope.options.find(o => o.value === scope.value)?.label : scopeTitle ?? null;
 
   return (
     <>
@@ -114,7 +127,7 @@ export function GameOptions({ mode, modeTitle, scope, count, onCountChange, tota
         </section>
       )}
 
-      <section>
+      {!hideStrategy && <section>
         <p className="section-label md:text-sm mb-2">{t(language, 'strategyLabel')}</p>
         <div className="grid grid-cols-2 gap-2 md:gap-3">
           {STRATEGIES.map(({ id, Icon, color, ring, bg }) => {
@@ -141,7 +154,7 @@ export function GameOptions({ mode, modeTitle, scope, count, onCountChange, tota
             );
           })}
         </div>
-      </section>
+      </section>}
 
       <section className="space-y-2">
         <button
@@ -187,6 +200,16 @@ export function GameOptions({ mode, modeTitle, scope, count, onCountChange, tota
           </span>
           <div className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-full transition-transform duration-700 skew-x-12" />
         </button>
+
+        {secondaryAction && (
+          <button
+            onClick={secondaryAction.onClick}
+            className="w-full py-3 md:py-3.5 rounded-2xl font-bold text-sm md:text-base text-violet-300 border border-violet-500/30 bg-violet-500/8
+              hover:bg-violet-500/15 hover:border-violet-500/50 transition-all duration-200"
+          >
+            {secondaryAction.label}
+          </button>
+        )}
 
         <div className="grid grid-cols-2 gap-2.5 md:gap-3">
           <button

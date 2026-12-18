@@ -7,18 +7,19 @@ import { useSettingsStore } from '../../store/settingsStore';
 import { useGame } from '../../hooks/useGame';
 import { REVEAL_FILL } from '../Map/FeatureLayer';
 import { BasemapTiles, MapFrame } from '../Map/Basemap';
+import { countriesInScope, isCustomScope } from '../../utils/gameLogic';
 import type { WorldData, WorldCountry } from '../../types';
 
 type Reveal = 'found_1' | 'found_2' | 'found_3' | 'missed';
 
 interface CountryProps { id: string; quiz: boolean }
-type WorldGeo = GeoJSON.FeatureCollection<GeoJSON.Geometry, CountryProps>;
+export type WorldGeo = GeoJSON.FeatureCollection<GeoJSON.Geometry, CountryProps>;
 
 // world.geojson is ~0.5 MB — fetched once per session.
 let geoCache: Promise<WorldGeo> | null = null;
-const loadWorldGeo = () => (geoCache ??= fetch('data/world.geojson').then(r => r.json()));
+export const loadWorldGeo = (): Promise<WorldGeo> => (geoCache ??= fetch('data/world.geojson').then(r => r.json()));
 
-const CONTINENT_VIEWS: Record<string, { center: [number, number]; zoom: number }> = {
+export const CONTINENT_VIEWS: Record<string, { center: [number, number]; zoom: number }> = {
   '':  { center: [25, 15],   zoom: 2 },
   AS: { center: [32, 88],    zoom: 3 },
   EU: { center: [52, 15],    zoom: 4 },
@@ -65,20 +66,34 @@ function WorldLayer({ world, geo }: Props & { geo: WorldGeo }) {
   const map = useMap();
   const { questions, currentIndex, revealedMap, highlightWrongId, highlightCorrectId, feedback, status, config } = useGameStore();
   const { language, showLabels, showFoundNames, gameStrategy } = useSettingsStore();
-  const { handleFeatureClick } = useGame([], []);
+  const { handleFeatureClick, handleTypedAnswer } = useGame([], []);
   const scope = config?.scope ?? '';
+  const typing = !!config?.typing;
 
   const byId = useMemo(() => new Map(world.countries.map(c => [c.id, c])), [world]);
   const inScope = useMemo(
-    () => new Set(world.countries.filter(c => !scope || c.continent === scope).map(c => c.id)),
+    () => new Set(countriesInScope(world.countries, scope).map(c => c.id)),
     [world, scope],
   );
 
+  // The side panel's answer box checks typed answers through this map's game hook.
+  // Registered once through a ref: the hook's callback changes on every store update.
+  const typedRef = useRef(handleTypedAnswer);
+  typedRef.current = handleTypedAnswer;
+  const setTypedAnswerHandler = useGameStore(s => s.setTypedAnswerHandler);
+  useEffect(() => {
+    setTypedAnswerHandler((text: string) => typedRef.current(text));
+    return () => setTypedAnswerHandler(null);
+  }, [setTypedAnswerHandler]);
+
   const layersRef = useRef(new Map<string, L.Path[]>());
   const handlerRef = useRef(handleFeatureClick);
+  const typingRef = useRef(typing);
+  typingRef.current = typing;
   handlerRef.current = handleFeatureClick;
-  const stateRef = useRef({ feedback, status, revealedMap, showLabels, language });
-  stateRef.current = { feedback, status, revealedMap, showLabels, language };
+  // Typing: hovering must not give the answer away.
+  const stateRef = useRef({ feedback, status, revealedMap, showLabels: showLabels && !typing, language });
+  stateRef.current = { feedback, status, revealedMap, showLabels: showLabels && !typing, language };
 
   const target = questions[currentIndex]?.targetId ?? null;
   const revealTarget = feedback === 'wrong' && highlightCorrectId !== null;
@@ -91,7 +106,9 @@ function WorldLayer({ world, geo }: Props & { geo: WorldGeo }) {
     if (highlightWrongId === id) return { fillColor: '#ef4444', color: '#7f1d1d', weight: 1.4, fillOpacity: 0.9 };
     if (revealTarget && target === id) return { fillColor: '#ef4444', color: '#ffffff', weight: 2.5, fillOpacity: 1 };
     if (r) return { fillColor: REVEAL_FILL[r], color: '#0f172a', weight: 1, fillOpacity: 0.95 };
-    return gameStrategy === 'seterra'
+    // Typing: the country to name is the pink one.
+    if (typing && target === id) return { fillColor: '#ec4899', color: '#ffffff', weight: 2.2, fillOpacity: 1 };
+    return gameStrategy === 'seterra' || typing
       ? { fillColor: NEUTRAL.fill, color: NEUTRAL.border, weight: 0.8, fillOpacity: 1 }
       : { fillColor: paletteFor(id), color: '#334155', weight: 0.8, fillOpacity: 0.95 };
   };
@@ -105,7 +122,7 @@ function WorldLayer({ world, geo }: Props & { geo: WorldGeo }) {
       const c = byId.get(id);
       path.on('mouseover', () => {
         const st = stateRef.current;
-        if (!inScope.has(id) || st.feedback || st.revealedMap[id]) return;
+        if (!inScope.has(id) || st.feedback || st.revealedMap[id] || typingRef.current) return;
         path.setStyle({ fillColor: '#cbd5e1', weight: 1.4 });
         if (st.showLabels && c) path.bindTooltip(nameOf(c, st.language), { sticky: true, className: 'geo-tooltip' }).openTooltip();
       });
@@ -117,7 +134,7 @@ function WorldLayer({ world, geo }: Props & { geo: WorldGeo }) {
       path.on('click', (e: L.LeafletMouseEvent) => {
         L.DomEvent.stopPropagation(e);
         const st = stateRef.current;
-        if (!inScope.has(id) || st.feedback || st.status !== 'playing') return;
+        if (!inScope.has(id) || st.feedback || st.status !== 'playing' || typingRef.current) return;
         handlerRef.current(id);
       });
       const arr = layers.get(id) ?? [];
@@ -187,11 +204,22 @@ function WorldLayer({ world, geo }: Props & { geo: WorldGeo }) {
     });
   }); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Fit to the chosen continent
+  // Fit to the chosen continent / hand-picked countries
   useEffect(() => {
+    if (isCustomScope(scope)) {
+      const pts = world.countries.filter(c => inScope.has(c.id)).map(c => c.center);
+      if (pts.length) { map.fitBounds(L.latLngBounds(pts).pad(0.25), { maxZoom: 5 }); return; }
+    }
     const v = CONTINENT_VIEWS[scope] ?? CONTINENT_VIEWS[''];
     map.setView(v.center, v.zoom);
-  }, [map, scope]);
+  }, [map, scope, world, inScope]);
+
+  // Typing: bring each highlighted country into view
+  useEffect(() => {
+    if (!typing || !target) return;
+    const c = byId.get(target);
+    if (c) map.setView(c.center, c.small ? 5 : 4, { animate: true });
+  }, [typing, target, byId, map]);
 
   // Seterra gave up → bring the answer into view
   useEffect(() => {

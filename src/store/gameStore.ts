@@ -39,6 +39,11 @@ interface GameState {
   config: GameConfig | null;
   challenge: Challenge | null;
 
+  /** World "typing" quiz: the map registers how a typed answer is checked;
+   *  the side panel's input calls it. Returns false for a wrong answer. */
+  typedAnswerHandler: ((text: string) => boolean) | null;
+  setTypedAnswerHandler: (h: ((text: string) => boolean) | null) => void;
+
   startGame: (mode: GameMode, questions: Question[], scopeProvinceId?: string | null, config?: GameConfig | null, challenge?: Challenge | null) => void;
   nextQuestion: () => void;
   skipQuestion: () => void;
@@ -74,6 +79,8 @@ export const useGameStore = create<GameState>((set, get) => ({
   skippedIds: new Set(),
   config: null,
   challenge: null,
+  typedAnswerHandler: null,
+  setTypedAnswerHandler: (typedAnswerHandler) => set({ typedAnswerHandler }),
 
   startGame: (mode, questions, scopeProvinceId = null, config = null, challenge = null) => set({
     config,

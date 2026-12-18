@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import {
-  MapPin, CheckCircle2, XCircle, X, Timer, SkipForward, Swords, Layers,
+  MapPin, CheckCircle2, XCircle, X, Timer, SkipForward, Swords, Layers, Keyboard,
 } from 'lucide-react';
 import { useGameStore } from '../../store/gameStore';
 import { useSettingsStore } from '../../store/settingsStore';
@@ -7,9 +8,48 @@ import { GameTimer } from './GameTimer';
 import { MODES } from '../../config/modes';
 import { formatClock } from '../../utils/gameLogic';
 import { t } from '../../i18n';
-import type { Province } from '../../types';
+import { wt } from '../World/worldText';
+import type { Province, Question, Language } from '../../types';
 
 interface Props { provinces: Province[] }
+
+// World map "typing" quiz: the country is highlighted on the map and its name
+// (or its capital's) is typed here. 3 tries, then the answer is shown.
+function TypingBox({ q, lang }: { q: Question; lang: Language }) {
+  const { mode, questionAttempts, typedAnswerHandler } = useGameStore();
+  const [text, setText] = useState('');
+  const submit = () => {
+    if (!text.trim() || !typedAnswerHandler) return;
+    if (!typedAnswerHandler(text)) setText('');
+  };
+  const left = 3 - questionAttempts;
+  return (
+    <div className="space-y-3 animate-fade-in">
+      <p className="text-[11px] text-pink-300 font-bold flex items-center gap-1.5">
+        <Keyboard size={13} strokeWidth={2.2} />
+        {wt(lang, mode === 'world_capitals' ? 'mapTypeCapital' : 'mapTypeCountry')}
+      </p>
+      {q.imageUrl && (
+        <img src={q.imageUrl} alt="?" className="w-full max-h-28 object-contain rounded-lg border border-white/10 bg-slate-900/40" />
+      )}
+      <form onSubmit={e => { e.preventDefault(); submit(); }} className="flex gap-2">
+        <input
+          autoFocus
+          value={text}
+          onChange={e => setText(e.target.value)}
+          placeholder={wt(lang, mode === 'world_capitals' ? 'typeCapital' : 'typeCountry')}
+          className="flex-1 min-w-0 rounded-xl border-2 border-slate-700 focus:border-pink-500 bg-slate-950 px-3 py-2 text-sm font-bold text-white outline-none"
+        />
+        <button type="submit" className="px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">
+          {wt(lang, 'check')}
+        </button>
+      </form>
+      {questionAttempts > 0 && left > 0 && (
+        <p className="text-xs font-bold text-rose-400 text-center">{wt(lang, 'attemptsLeft').replace('{n}', String(left))}</p>
+      )}
+    </div>
+  );
+}
 
 function LivesIndicator() {
   return (
@@ -22,7 +62,7 @@ function LivesIndicator() {
 export function GamePanel({ provinces }: Props) {
   const {
     mode, questions, currentIndex, score, elapsedSeconds,
-    feedback, answers, goToMenu, skippedIds, skipQuestion,
+    feedback, answers, goToMenu, skippedIds, skipQuestion, config, highlightCorrectId,
   } = useGameStore();
   const { language } = useSettingsStore();
 
@@ -116,7 +156,23 @@ export function GamePanel({ provinces }: Props) {
 
       {/* Question / Feedback */}
       <div className="p-4 flex-1" role="status" aria-live="polite" aria-atomic="true">
-        {!feedback ? (
+        {config?.typing && (!feedback || (feedback === 'wrong' && !highlightCorrectId)) ? (
+          <div className="space-y-3">
+            <TypingBox key={q.id} q={q} lang={language} />
+            {canSkip && !feedback && (
+              <button
+                onClick={skipQuestion}
+                className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl
+                  text-xs font-bold text-slate-500 border border-slate-700/50
+                  hover:text-indigo-300 hover:border-indigo-500/40 hover:bg-indigo-500/8
+                  transition-all duration-200"
+              >
+                <SkipForward size={13} strokeWidth={2.5} />
+                {t(language, 'skip')}
+              </button>
+            )}
+          </div>
+        ) : !feedback ? (
           <div className="space-y-4 animate-fade-in">
             <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold flex items-center gap-1.5">
               <Timer size={11} strokeWidth={2} />
@@ -133,7 +189,10 @@ export function GamePanel({ provinces }: Props) {
                     className="w-full max-h-32 object-contain rounded-lg border border-white/10 bg-slate-900/40"
                   />
                 ) : (
-                  <p className="font-black text-xl text-white leading-tight">{targetName}</p>
+                  <div className="flex items-center gap-3">
+                    {q.iconUrl && <img src={q.iconUrl} alt="" className="w-12 h-8 object-cover rounded shadow border border-white/15 shrink-0" />}
+                    <p className="font-black text-xl text-white leading-tight">{targetName}</p>
+                  </div>
                 )}
                 {q.subtitle && (
                   <p className="text-xs text-indigo-300/60 mt-1.5 flex items-center gap-1">

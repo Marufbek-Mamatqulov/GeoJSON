@@ -135,6 +135,8 @@ export interface Question {
   correctProvinceId?: string;
   /** Flag quiz: picture shown instead of the name */
   imageUrl?: string;
+  /** Small picture shown next to the name (world countries: the flag) */
+  iconUrl?: string;
   /** Short hint under the name (e.g. "Chirchiq–Bo'zsuv kaskadi") */
   subtitle?: string;
 }
@@ -148,6 +150,8 @@ export interface GameConfig {
   labels: boolean;
   foundNames: boolean;
   seed: number;              // same seed + config = same questions in the same order
+  /** World map quiz: the country is highlighted and its name is typed (3 tries, like Seterra). */
+  typing?: boolean;
 }
 
 export interface AnswerResult {

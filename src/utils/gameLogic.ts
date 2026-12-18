@@ -268,8 +268,41 @@ export function buildMapFeatureQuestions(features: MapFeature[], mode: GameMode,
   }));
 }
 
+// World scope: '' / null = whole world, a continent code ('AS'), or a hand-picked
+// list of countries 'c:860.398.417' (from the region & country picker).
+export const CUSTOM_SCOPE_PREFIX = 'c:';
+export const customScope = (ids: Iterable<string>) => CUSTOM_SCOPE_PREFIX + [...ids].join('.');
+export const isCustomScope = (scope?: string | null) => !!scope && scope.startsWith(CUSTOM_SCOPE_PREFIX);
+
 export function countriesInScope(countries: WorldCountry[], scope?: string | null): WorldCountry[] {
-  return scope ? countries.filter(c => c.continent === scope) : countries;
+  if (!scope) return countries;
+  if (isCustomScope(scope)) {
+    const ids = new Set(scope.slice(CUSTOM_SCOPE_PREFIX.length).split('.'));
+    return countries.filter(c => ids.has(c.id));
+  }
+  return countries.filter(c => c.continent === scope);
+}
+
+export const countryName = (c: WorldCountry, lang: Language) =>
+  lang === 'ru' ? c.nameRu : lang === 'en' ? c.nameEn : c.nameUz;
+export const capitalName = (c: WorldCountry, lang: Language) =>
+  lang === 'ru' ? c.capitalRu : lang === 'en' ? c.capitalEn : c.capitalUz;
+export const flagUrl = (c: WorldCountry, w = 320) => `https://flagcdn.com/w${w}/${c.iso2}.png`;
+
+// Typed answers: case, apostrophes (O'zbekiston / Oʻzbekiston), hyphens, dots and
+// spaces are ignored, ё = е. A name with alternatives — "Everest (Jomolungma)",
+// "Kongo DR / ..." — accepts each part on its own as well as the whole.
+const normAnswer = (s: string) =>
+  s.toLowerCase().replace(/ё/g, 'е').replace(/[’‘`ʻʼ'\-\s.]/g, '');
+
+export function answerMatches(typed: string, expected: string): boolean {
+  const t = normAnswer(typed);
+  if (!t) return false;
+  const parts = [expected, ...expected.split(/[(),/]/)];
+  if (parts.map(normAnswer).filter(Boolean).includes(t)) return true;
+  // Abbreviated data ("Markaziy Afrika Res.", "Kongo Res.") also accepts the full
+  // word: "Markaziy Afrika Respublikasi".
+  return parts.some(p => /\.\s*$/.test(p.trim()) && normAnswer(p) && t.startsWith(normAnswer(p)));
 }
 
 export function buildWorldQuestions(countries: WorldCountry[], mode: GameMode, o: BuildOpts = {}): Question[] {
@@ -283,10 +316,10 @@ export function buildWorldQuestions(countries: WorldCountry[], mode: GameMode, o
       return {
         ...base,
         targetNameUz: c.nameUz, targetNameRu: c.nameRu, targetNameEn: c.nameEn,
-        imageUrl: `https://flagcdn.com/w320/${c.iso2}.png`,
+        imageUrl: flagUrl(c),
       };
     }
-    return { ...base, targetNameUz: c.nameUz, targetNameRu: c.nameRu, targetNameEn: c.nameEn };
+    return { ...base, targetNameUz: c.nameUz, targetNameRu: c.nameRu, targetNameEn: c.nameEn, iconUrl: flagUrl(c, 80) };
   });
 }
 

@@ -15,12 +15,14 @@ import { EncyclopediaView } from './components/Encyclopedia/EncyclopediaView';
 import { Tour360View } from './components/Tour360/Tour360View';
 import { ChatBot } from './components/Chat/ChatBot';
 import { WorldMenu } from './components/World/WorldMenu';
+import { WorldQuiz } from './components/World/WorldQuiz';
+import type { QuizKind, QuizSub } from './components/World/WorldQuiz';
 import { MethodicFrame } from './components/Methodic/MethodicFrame';
 import {
   buildProvinceQuestions, buildDistrictQuestions,
   buildCapitalQuestions, buildCityQuestions,
   buildGeoFeatureQuestions, buildMapFeatureQuestions, buildWorldQuestions,
-  featuresInScope, newSeed,
+  featuresInScope, newSeed, countriesInScope,
 } from './utils/gameLogic';
 import { parseGameLink, clearGameLinkFromUrl } from './utils/share';
 import { parseMethodicLink } from './utils/methodicShare';
@@ -33,8 +35,16 @@ import type {
 // The world map geometry (~0.5 MB) is code-split and only downloads when opened.
 // The methodical games are a standalone HTML (public/metodik.html) shown in an iframe.
 const WorldMap = lazy(() => import('./components/World/WorldMap'));
+const WorldExplore = lazy(() => import('./components/World/WorldExplore'));
 
 export type AppView = 'landing' | 'game' | 'world' | 'methodic' | 'demographics' | 'encyclopedia' | 'tour360';
+
+// Inside "Dunyo geografiyasi": the menu (and the map quiz it starts), the
+// map-free capitals / flags quiz, or the explore map.
+type WorldSub =
+  | { kind: 'menu' }
+  | { kind: 'quiz'; quiz: QuizKind; sub: QuizSub; count: number | null; scope: string }
+  | { kind: 'explore'; scope: string; then?: GameConfig };
 
 type FeatureData = Record<FeatureMode, MapFeature[]>;
 const EMPTY_FEATURES = Object.fromEntries(FEATURE_MODES.map(m => [m, []])) as unknown as FeatureData;
@@ -81,11 +91,13 @@ export default function App() {
   const [world, setWorld] = useState<WorldData | null>(null);
   const [loading, setLoading] = useState(true);
   const [pendingLink, setPendingLink] = useState(initialLink);
+  const [worldSub, setWorldSub] = useState<WorldSub>({ kind: 'menu' });
 
   // Leaving a section in the middle of a game returns the shared game state
   // to its menu, so the next section never opens on a stale map.
   const setView = useCallback((v: AppView) => {
     if (useGameStore.getState().status !== 'menu') goToMenu();
+    setWorldSub({ kind: 'menu' });
     setViewRaw(v);
   }, [goToMenu]);
 
@@ -252,10 +264,43 @@ export default function App() {
 
   if (view === 'world') {
     if (!world) return chrome(<Spinner label="Dunyo xaritasi yuklanmoqda…" />);
+    if (status === 'menu' && worldSub.kind === 'quiz') {
+      return chrome(
+        <WorldQuiz
+          key={`${worldSub.quiz}-${worldSub.sub}-${worldSub.scope}-${worldSub.count}`}
+          world={world}
+          pool={countriesInScope(world.countries, worldSub.scope)}
+          kind={worldSub.quiz}
+          sub={worldSub.sub}
+          count={worldSub.count}
+          onMenu={() => setWorldSub({ kind: 'menu' })}
+        />,
+      );
+    }
+    if (status === 'menu' && worldSub.kind === 'explore') {
+      const then = worldSub.then;
+      return chrome(
+        <Suspense fallback={<Spinner label="Dunyo xaritasi yuklanmoqda…" />}>
+          <WorldExplore
+            world={world}
+            pool={countriesInScope(world.countries, worldSub.scope)}
+            scope={worldSub.scope}
+            onBack={() => setWorldSub({ kind: 'menu' })}
+            onStartGame={then ? () => { setWorldSub({ kind: 'menu' }); startFromConfig({ ...then, seed: newSeed() }); } : undefined}
+          />
+        </Suspense>,
+      );
+    }
     return chrome(
       <>
         {status === 'menu' && (
-          <WorldMenu world={world} onStart={c => startFromConfig(c)} onBackToLanding={() => setView('landing')} />
+          <WorldMenu
+            world={world}
+            onStart={c => startFromConfig(c)}
+            onQuiz={o => setWorldSub({ kind: 'quiz', quiz: o.kind, sub: o.sub, count: o.count, scope: o.scope })}
+            onExplore={o => setWorldSub({ kind: 'explore', scope: o.scope, then: o.then })}
+            onBackToLanding={() => setView('landing')}
+          />
         )}
         {status === 'playing' && isWorldMode(mode) && (
           <div className="flex flex-col md:flex-row h-screen pt-16">
