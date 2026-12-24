@@ -1,13 +1,12 @@
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
-  Globe2, SlidersHorizontal, MapPinned, Landmark, Flag, Compass, Hand, Keyboard,
+  Globe2, SlidersHorizontal, MapPinned, Landmark, Flag, Hand, Keyboard,
   ListChecks, Brain, Play, ChevronLeft,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useSettingsStore } from '../../store/settingsStore';
 import { GameOptions } from '../Menu/GameOptions';
-import type { CountOption } from '../Menu/GameOptions';
 import { t } from '../../i18n';
 import { countriesInScope, customScope, isCustomScope } from '../../utils/gameLogic';
 import { RegionPicker, CONTINENT_ORDER } from './RegionPicker';
@@ -18,7 +17,8 @@ import type { GameConfig, WorldData, WorldMode } from '../../types';
 
 export { CONTINENT_ORDER };
 
-export type WorldSection = 'map' | 'capitals' | 'flags' | 'explore';
+// Client: no separate "O'rganish" card — exploring is the map quiz's "explore first" button.
+export type WorldSection = 'map' | 'capitals' | 'flags';
 type MapTarget = 'country' | 'capital' | 'flag';
 
 const TARGET_MODE: Record<MapTarget, WorldMode> = {
@@ -33,7 +33,6 @@ const remembered = {
   target: 'country' as MapTarget,
   typing: false,
   sub: 'test' as QuizSub,
-  count: 15 as CountOption,
 };
 
 interface Props {
@@ -79,10 +78,7 @@ const SECTIONS: { id: WorldSection; Icon: LucideIcon; title: WorldTextKey; desc:
   { id: 'map',      Icon: MapPinned, title: 'card_map',      desc: 'card_map_desc',      tint: 'bg-sky-500/20 text-sky-300' },
   { id: 'capitals', Icon: Landmark,  title: 'card_capitals', desc: 'card_capitals_desc', tint: 'bg-amber-500/20 text-amber-300' },
   { id: 'flags',    Icon: Flag,      title: 'card_flags',    desc: 'card_flags_desc',    tint: 'bg-emerald-500/20 text-emerald-300' },
-  { id: 'explore',  Icon: Compass,   title: 'card_explore',  desc: 'card_explore_desc',  tint: 'bg-violet-500/20 text-violet-300' },
 ];
-
-const COUNTS: CountOption[] = [10, 15, 20, null];
 
 export function WorldMenu({ world, onStart, onQuiz, onExplore, onBackToLanding }: Props) {
   const { language: lang } = useSettingsStore();
@@ -91,7 +87,6 @@ export function WorldMenu({ world, onStart, onQuiz, onExplore, onBackToLanding }
   const [target, setTargetRaw] = useState(remembered.target);
   const [typing, setTypingRaw] = useState(remembered.typing);
   const [sub, setSubRaw] = useState(remembered.sub);
-  const [count, setCountRaw] = useState(remembered.count);
   const [picker, setPicker] = useState(false);
 
   const setScope = (v: string) => { remembered.scope = v; setScopeRaw(v); };
@@ -99,7 +94,6 @@ export function WorldMenu({ world, onStart, onQuiz, onExplore, onBackToLanding }
   const setTarget = (v: MapTarget) => { remembered.target = v; setTargetRaw(v); };
   const setTyping = (v: boolean) => { remembered.typing = v; setTypingRaw(v); };
   const setSub = (v: QuizSub) => { remembered.sub = v; setSubRaw(v); };
-  const setCount = (v: CountOption) => { remembered.count = v; setCountRaw(v); };
 
   const pool = useMemo(() => countriesInScope(world.countries, scope), [world, scope]);
   const total = pool.length;
@@ -181,7 +175,7 @@ export function WorldMenu({ world, onStart, onQuiz, onExplore, onBackToLanding }
 
         {/* 2. Section */}
         <Step n={2} title={wt(lang, 'step2')}>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {SECTIONS.map(s => {
               const active = section === s.id;
               return (
@@ -238,15 +232,12 @@ export function WorldMenu({ world, onStart, onQuiz, onExplore, onBackToLanding }
                   onClick: () => onExplore({
                     scope,
                     then: {
-                      mode, strategy: useSettingsStore.getState().gameStrategy, scope: scope || null, count,
+                      mode, strategy: useSettingsStore.getState().gameStrategy, scope: scope || null, count: null,
                       labels: useSettingsStore.getState().showLabels, foundNames: useSettingsStore.getState().showFoundNames,
                       seed: Math.floor(Math.random() * 2 ** 31), typing,
                     },
                   }),
                 }}
-                count={count}
-                onCountChange={setCount}
-                totalAvailable={total}
                 onStart={onStart}
                 onBack={onBackToLanding}
                 backLabel={t(lang, 'backHome')}
@@ -262,37 +253,16 @@ export function WorldMenu({ world, onStart, onQuiz, onExplore, onBackToLanding }
               <Choice active={sub === 'memory'} onClick={() => setSub('memory')} Icon={Brain} label={wt(lang, 'sub_memory')} />
               <Choice active={sub === 'typing'} onClick={() => setSub('typing')} Icon={Keyboard} label={wt(lang, 'sub_typing')} />
             </div>
-            <p className="section-label md:text-sm mb-2">{t(lang, 'countLabel')}</p>
-            <div className="grid grid-cols-4 gap-1.5 md:gap-2 mb-4">
-              {COUNTS.map(c => (
-                <button
-                  key={String(c)}
-                  onClick={() => setCount(c)}
-                  disabled={c !== null && c >= total}
-                  className={`py-2.5 rounded-xl text-xs md:text-sm font-bold border-2 transition disabled:opacity-30 ${
-                    count === c ? 'border-indigo-500/60 bg-indigo-500/15 text-indigo-300' : 'border-slate-700/40 bg-slate-800/40 text-slate-500 hover:text-slate-300'
-                  }`}
-                >
-                  {c === null ? `${t(lang, 'count_all')} (${total})` : t(lang, `count_${c}` as 'count_10')}
-                </button>
-              ))}
-            </div>
             <StartButton
               label={wt(lang, 'start')}
               onClick={() => onQuiz({
                 kind: section,
                 sub,
-                count: count !== null && count < total ? count : null,
+                count: null,
                 scope,
               })}
             />
           </Step>
-        )}
-
-        {section === 'explore' && (
-          <div className="max-w-md mx-auto w-full">
-            <StartButton label={wt(lang, 'card_explore')} onClick={() => onExplore({ scope })} />
-          </div>
         )}
 
         {section !== 'map' && (

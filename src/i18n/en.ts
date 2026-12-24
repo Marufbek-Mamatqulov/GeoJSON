@@ -102,6 +102,7 @@ const en = {
   capital: 'Capital',
   founded: 'Founded',
   districtsCount: 'Districts',
+  citiesCount: 'Cities',
   funFact: 'Fun fact',
   majorCities: 'Major cities',
   findOnMap: 'Find this region',
@@ -117,10 +118,10 @@ const en = {
 
   // Game strategy
   strategyLabel: 'Game style',
-  strategy_seterra: 'Seterra style',
+  strategy_seterra: '3 chances',
   strategy_seterra_desc: '3 attempts · Color hints',
-  strategy_worldgeo: 'WorldGeo style',
-  strategy_worldgeo_desc: 'Unlimited attempts · Colored map',
+  strategy_worldgeo: 'Search until found',
+  strategy_worldgeo_desc: 'Unlimited attempts until found',
 
   // Count selector
   countLabel: 'Number of questions',

@@ -822,6 +822,9 @@
         font-size: 0.82rem;
       }
     }
+    /* Sayt (GeoO'yin) ichida ochilganda til va ovoz sayt sarlavhasidan boshqariladi */
+    html.geo-embedded #btn-sound,
+    html.geo-embedded #lang-switcher-wrap { display: none !important; }
   </style>
 </head>
 <body>
@@ -877,7 +880,7 @@
         </button>
 
         <!-- Language Switcher: UZ | UZ_LAT | RU | EN -->
-        <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <div id="lang-switcher-wrap" class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
           <select id="lang-switcher" onchange="I18n.setLang(this.value)" data-i18n-aria="selectLang" aria-label="Tilni tanlash" class="px-2 py-1 rounded-lg bg-white text-xs font-extrabold text-slate-800 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer max-w-[140px] sm:max-w-none">
             <option value="uz">O'zbekcha</option>
             <option value="uz_lat">Oʻzbekcha - Yangi lotin</option>
@@ -1014,9 +1017,9 @@
           readyLink: "Havola tayyor va buferga nusxalandi!",
           copyLink: "📋 Havolani nusxalash",
           previewBtn: "▶ O'quvchi rejimida sinab ko'rish",
-          downloadBtn: "📥 Tayyor o'yin faylini yuklab olish (Telegram / WhatsApp)",
+          downloadBtn: "📥 Tayyor o'yin faylini yuklab olish (Telegram)",
           downloadSub: "Istalgan telefon yoki kompyuterda 404 xatosiz, internetsiz ham to'g'ridan-to'g'ri o'yin ochiladi",
-          sandboxWarn: "Hozir siz Gemini Preview (vaqtinchalik oyna) yoki kompyuterdagi lokal fayldasiz — bu oynaning ichki manzili boshqa tab/qurilmada 404 xato beradi.",
+          sandboxWarn: "Hozir siz kompyuterdagi lokal fayldasiz — havola boshqa qurilmada ochilmaydi. O'yinni quyidagi tugma orqali fayl qilib yuklab oling.",
           hostLbl: "Yoki asosiy faylni bepul xostingga (Netlify Drop / GitHub Pages) 1 marta joylab, sayt manzilini kiriting — doimiy #play=... havola yaratiladi:",
           hostPh: "https://mening-oyinim.netlify.app",
           hostSave: "Saqlash va havolani nusxalash",
@@ -1269,9 +1272,9 @@
           readyLink: "Ссылка готова и скопирована!",
           copyLink: "📋 Копировать ссылку",
           previewBtn: "▶ Проверить в режиме ученика",
-          downloadBtn: "📥 Скачать файл игры (для Telegram / WhatsApp)",
+          downloadBtn: "📥 Скачать файл игры (для Telegram)",
           downloadSub: "Открывается на любом телефоне и ПК сразу в режиме игры без 404 и без интернета",
-          sandboxWarn: "Сейчас вы во временном окне Gemini Preview или локальном файле — его внутренняя ссылка выдаёт ошибку 404 у других пользователей.",
+          sandboxWarn: "Сейчас вы в локальном файле — ссылка не откроется на другом устройстве. Скачайте игру файлом кнопкой ниже.",
           hostLbl: "Или вставьте адрес вашего сайта (Netlify Drop / GitHub Pages) 1 раз, чтобы создавать веб-ссылки #play=...:",
           hostPh: "https://vash-sayt.netlify.app",
           hostSave: "Сохранить и создать ссылку",
@@ -1524,9 +1527,9 @@
           readyLink: "Share link is ready and copied!",
           copyLink: "📋 Copy Link",
           previewBtn: "▶ Test Student View (Guest Mode)",
-          downloadBtn: "📥 Download Player-Only HTML (Telegram / WhatsApp)",
+          downloadBtn: "📥 Download Player-Only HTML (Telegram)",
           downloadSub: "Opens directly in Guest Mode on any phone or PC — zero 404 errors, works offline",
-          sandboxWarn: "You are currently in a temporary Gemini Preview or local file — its private URL causes a 404 error when opened elsewhere.",
+          sandboxWarn: "You are in a local file — the link will not open on another device. Download the game as a file with the button below.",
           hostLbl: "Or enter your hosted site URL once (e.g. Netlify Drop / GitHub Pages) to generate public #play=... links:",
           hostPh: "https://your-site.netlify.app",
           hostSave: "Save & Copy Link",
@@ -1841,6 +1844,574 @@
         }
       }
     };
+
+    /* Texts that used to be hard-coded in Uzbek (question editors, info boxes):
+       uiT('<uz text>', { n: 5 }) gives it in the chosen language, {x} filled in. */
+    const UI_TR = {
+      "Variant": ["Вариант", "Option"],
+      "1-karta": [
+            "1-я карточка",
+            "Card 1"
+      ],
+      "2-karta (jufti)": [
+            "2-я карточка (пара)",
+            "Card 2 (its pair)"
+      ],
+      "Bo'lak nomi (Yer sharida ko'rinadi)": [
+            "Название сектора (видно на глобусе)",
+            "Slice name (shown on the globe)"
+      ],
+      "Element nomi...": [
+            "Название элемента...",
+            "Item name..."
+      ],
+      "Geografik fakt / mantiqiy izoh...": [
+            "Географический факт / пояснение...",
+            "Geographic fact / explanation..."
+      ],
+      "Izoh, atama yoki F.I.Sh...": [
+            "Пояснение, термин или Ф.И.О....",
+            "Note, term or full name..."
+      ],
+      "Izoh...": [
+            "Пояснение...",
+            "Explanation..."
+      ],
+      "JAVOB SO'ZI": [
+            "СЛОВО-ОТВЕТ",
+            "ANSWER WORD"
+      ],
+      "Jadval sarlavhasi...": [
+            "Заголовок таблицы...",
+            "Table title..."
+      ],
+      "Javob / O'ng moslik (4 jumlagacha)": [
+            "Ответ / правая пара (до 4 предложений)",
+            "Answer / right match (up to 4 sentences)"
+      ],
+      "Javob...": [
+            "Ответ...",
+            "Answer..."
+      ],
+      "Maslahat / mavzu...": [
+            "Подсказка / тема...",
+            "Hint / topic..."
+      ],
+      "Matn ichida [yashirin so'z] shaklida yozing...": [
+            "Пишите текст, скрытые слова — в [квадратных скобках]...",
+            "Write the text with [hidden words] in brackets..."
+      ],
+      "Nega? (Izoh — ixtiyoriy)": [
+            "Почему? (пояснение — необязательно)",
+            "Why? (explanation — optional)"
+      ],
+      "Nega? (Izoh — javobdan so'ng ko'rsatiladi)": [
+            "Почему? (пояснение — показывается после ответа)",
+            "Why? (explanation — shown after answering)"
+      ],
+      "Nuqta nomi...": [
+            "Название точки...",
+            "Pin name..."
+      ],
+      "Old tomoni (Atama)": [
+            "Лицевая сторона (термин)",
+            "Front side (term)"
+      ],
+      "Orqa tomoni (Ta'rif / javob)": [
+            "Обратная сторона (определение / ответ)",
+            "Back side (definition / answer)"
+      ],
+      "Rasmiy javob...": [
+            "Официальный ответ...",
+            "Official answer..."
+      ],
+      "Raund savoli / jumboq matni...": [
+            "Вопрос раунда / текст загадки...",
+            "Round question / riddle text..."
+      ],
+      "Sarlavha / maslahat...": [
+            "Заголовок / подсказка...",
+            "Title / hint..."
+      ],
+      "Savol / Chap element (2 jumlagacha)": [
+            "Вопрос / левый элемент (до 2 предложений)",
+            "Question / left item (up to 2 sentences)"
+      ],
+      "Savol / ta'rif matni...": [
+            "Вопрос / текст определения...",
+            "Question / clue text..."
+      ],
+      "Savol / ta'rif...": [
+            "Вопрос / определение...",
+            "Question / clue..."
+      ],
+      "Savol matni...": [
+            "Текст вопроса...",
+            "Question text..."
+      ],
+      "Savol | Javob | Geografik izoh | classic": [
+            "Вопрос | Ответ | Пояснение | classic",
+            "Question | Answer | Fact | classic"
+      ],
+      "Sxema / xarita sarlavhasi...": [
+            "Заголовок схемы / карты...",
+            "Diagram / map title..."
+      ],
+      "Ta'rif / maslahat matni...": [
+            "Определение / подсказка...",
+            "Definition / hint..."
+      ],
+      "Tartiblash qoidasini yozing...": [
+            "Опишите правило упорядочивания...",
+            "Describe the ordering rule..."
+      ],
+      "Tasdiq matni...": [
+            "Текст утверждения...",
+            "Statement text..."
+      ],
+      "To'g'ri gapni bo'sh joy bilan yozing...": [
+            "Напишите правильное предложение через пробелы...",
+            "Type the correct sentence with spaces..."
+      ],
+      "To'g'ri javob...": [
+            "Правильный ответ...",
+            "Correct answer..."
+      ],
+      "Voqea tavsifi...": [
+            "Описание события...",
+            "Event description..."
+      ],
+      "Xronologiya sarlavhasi...": [
+            "Заголовок хронологии...",
+            "Timeline title..."
+      ],
+      "YASHIRIN SO'Z": [
+            "СКРЫТОЕ СЛОВО",
+            "HIDDEN WORD"
+      ],
+      "Yil / Sana": [
+            "Год / дата",
+            "Year / date"
+      ],
+      "Bo'sh katak qilib belgilash": [
+            "Сделать пустой ячейкой",
+            "Make it a blank cell"
+      ],
+      "Harfni o'chirish": [
+            "Удалить букву",
+            "Delete letter"
+      ],
+      "Harfni o'zgartirish (1–2 ta bosh harf)": [
+            "Изменить букву (1–2 заглавные)",
+            "Change letter (1–2 capitals)"
+      ],
+      "Joyini almashtirish": [
+            "Поменять местами",
+            "Swap sides"
+      ],
+      "Ketma-ket 3 ta xato = Boshqaruvni yo'qotish": [
+            "3 ошибки подряд = потеря управления",
+            "3 wrong in a row = lost control"
+      ],
+      "Sudrab joyini almashtirish": [
+            "Перетащите, чтобы переставить",
+            "Drag to reorder"
+      ],
+      "Tanlangan til alifbosini to'liq tiklash": [
+            "Полностью восстановить алфавит языка",
+            "Restore the full alphabet"
+      ],
+      "Tanlash (yoki sichqonchani yurgazib belgilash)": [
+            "Выбрать (или провести мышью)",
+            "Select (or drag the mouse)"
+      ],
+      "To'g'ri javob": [
+            "Правильный ответ",
+            "Correct answer"
+      ],
+      "🖼️ Rasm": [
+            "🖼️ Фото",
+            "🖼️ Image"
+      ],
+      "🗺️ Xarita / Rasm yuklash": [
+            "🗺️ Загрузить карту / фото",
+            "🗺️ Upload map / image"
+      ],
+      "🖼️ Savol rasmi": [
+            "🖼️ Фото вопроса",
+            "🖼️ Question image"
+      ],
+      "🌍 Rejimni tanlang ({n} / {m}):": [
+            "🌍 Выберите режим ({n} / {m}):",
+            "🌍 Choose a mode ({n} / {m}):"
+      ],
+      "📝 Oddiy": [
+            "📝 Обычный",
+            "📝 Simple"
+      ],
+      "🔠 Test": [
+            "🔠 Тест",
+            "🔠 Test"
+      ],
+      "⚖️ To'g'ri / Noto'g'ri": [
+            "⚖️ Верно / Неверно",
+            "⚖️ True / False"
+      ],
+      "❓ GeoViktorina savollari": [
+            "❓ Вопросы ГеоВикторины",
+            "❓ GeoQuiz questions"
+      ],
+      "🧲 Chap element ↔ O'ng moslik": [
+            "🧲 Левый элемент ↔ правая пара",
+            "🧲 Left item ↔ right match"
+      ],
+      "🗂️ Karta rejimini tanlang:": [
+            "🗂️ Режим карточек:",
+            "🗂️ Card mode:"
+      ],
+      "🃏 Parallel va Meridian juftliklari": [
+            "🃏 Пары «Параллель и Меридиан»",
+            "🃏 Parallel & Meridian pairs"
+      ],
+      "📍 Nuqta qo'shish uchun rasm / sxema ustiga bosing:": [
+            "📍 Нажмите на изображение / схему, чтобы добавить точку:",
+            "📍 Click the image / diagram to add a pin:"
+      ],
+      "📐 Setka o'lchamini tanlang:": [
+            "📐 Размер сетки:",
+            "📐 Grid size:"
+      ],
+      "Kiritildi: {n} / {m} ta so'z": [
+            "Введено: {n} / {m} слов",
+            "Entered: {n} / {m} words"
+      ],
+      "Sig'maydi": [
+            "Не помещается",
+            "Won't fit"
+      ],
+      "Limitga yetildi ({n} / {n} ta so'z)": [
+            "Достигнут предел ({n} / {n} слов)",
+            "Limit reached ({n} / {n} words)"
+      ],
+      "Tanlangan {s}x{s} setka uchun maksimum {w} ta so'z (har biri {a}–{b} harfdan iborat) kiritish mumkin.": [
+            "Для сетки {s}x{s} можно ввести до {w} слов (по {a}–{b} букв).",
+            "For the {s}x{s} grid you can enter up to {w} words ({a}–{b} letters each)."
+      ],
+      "⚠️ Tanlangan {s}x{s} setkaga faqat dastlabki {w} ta mos so'z (maksimum {l} harfgacha) joylashtiriladi, qolganlari sig'maydi.": [
+            "⚠️ В сетку {s}x{s} поместятся только первые {w} подходящих слов (до {l} букв), остальные не войдут.",
+            "⚠️ Only the first {w} fitting words (up to {l} letters) go into the {s}x{s} grid; the rest won't fit."
+      ],
+      "✨ Setkani {s}×{s} ga o'zgartirish": [
+            "✨ Изменить сетку на {s}×{s}",
+            "✨ Change grid to {s}×{s}"
+      ],
+      "SO'Z ({a}–{b} harf)": [
+            "СЛОВО ({a}–{b} букв)",
+            "WORD ({a}–{b} letters)"
+      ],
+      "🐻‍❄️ Global isish savollari": [
+            "🐻‍❄️ Вопросы «Глобальное потепление»",
+            "🐻‍❄️ Global Warming questions"
+      ],
+      "🧩 Geokrossvord shakli:": [
+            "🧩 Формат кроссворда:",
+            "🧩 Crossword layout:"
+      ],
+      "📄 Kitob (Vertikal)": [
+            "📄 Книжный (вертикальный)",
+            "📄 Portrait"
+      ],
+      "🖼️ Albom (Gorizontal)": [
+            "🖼️ Альбомный (горизонтальный)",
+            "🖼️ Landscape"
+      ],
+      "💡 Javob so'zi va uning ta'rifini kiriting — krossvord kataklari avtomatik kesishib joylashadi:": [
+            "💡 Введите слово-ответ и его определение — клетки кроссворда расставятся автоматически:",
+            "💡 Enter each answer word and its clue — the grid is built automatically:"
+      ],
+      "✓ Geodetektor savollari": [
+            "✓ Вопросы Геодетектора",
+            "✓ Geodetector statements"
+      ],
+      "Topshiriq sharti": [
+            "Условие задания",
+            "Task instructions"
+      ],
+      "✋ Elementlarni to'g'ri tartibda (yuqoridan pastga) kiriting — joyini almashtirish uchun sichqoncha bilan bosib ko'taring yoki tushiring:": [
+            "✋ Введите элементы в правильном порядке (сверху вниз) — перетаскивайте мышью, чтобы переставить:",
+            "✋ Enter the items in the correct order (top to bottom) — drag with the mouse to reorder:"
+      ],
+      "🧩 Pangeya rejimini tanlang:": [
+            "🧩 Режим «Пангея»:",
+            "🧩 Pangaea mode:"
+      ],
+      "💡 Bo'sh qolishi kerak bo'lgan so'zlarni <b>[kvadrat qavs]</b> ichiga yozing (masalan: <i>Poytaxt [Toshkent] shahri</i>):": [
+            "💡 Слова для пропусков пишите в <b>[квадратных скобках]</b> (например: <i>Столица — город [Ташкент]</i>):",
+            "💡 Put the words to blank out in <b>[square brackets]</b> (e.g. <i>The capital is [Tashkent]</i>):"
+      ],
+      "💡 To'g'ri gapni yozing — o'yin paytida so'zlar avtomatik aralashtiriladi:": [
+            "💡 Напишите правильное предложение — в игре слова перемешаются автоматически:",
+            "💡 Type the correct sentence — the words are shuffled in the game:"
+      ],
+      "🧭 Alifbo tili (harfni o'chirish / o'zgartirish mumkin):": [
+            "🧭 Язык алфавита (буквы можно удалять / менять):",
+            "🧭 Alphabet language (letters can be deleted / changed):"
+      ],
+      "↻ Tiklash": [
+            "↻ Восстановить",
+            "↻ Restore"
+      ],
+      "🖱️ Sichqonchani bosib yurgazib bir nechta harfni tanlang va birdaniga o'chiring:": [
+            "🖱️ Проведите мышью, чтобы выбрать несколько букв и удалить их сразу:",
+            "🖱️ Drag the mouse to select several letters and delete them at once:"
+      ],
+      "Bekor qilish": [
+            "Отменить",
+            "Deselect"
+      ],
+      "Barchasini tanlash": [
+            "Выбрать все",
+            "Select all"
+      ],
+      "🗑 Tanlanganlarni o'chirish ({n})": [
+            "🗑 Удалить выбранные ({n})",
+            "🗑 Delete selected ({n})"
+      ],
+      "Javob ({l}...)": [
+            "Ответ ({l}...)",
+            "Answer ({l}...)"
+      ],
+      "🗂️ Geoklassifikatsiya ({n} / {m})": [
+            "🗂️ Геоклассификация ({n} / {m})",
+            "🗂️ Geoclassification ({n} / {m})"
+      ],
+      "+ Guruh qo'shish": [
+            "+ Добавить группу",
+            "+ Add group"
+      ],
+      "{n}-guruh nomi": [
+            "Название группы {n}",
+            "Group {n} name"
+      ],
+      "+ Ustun": [
+            "+ Столбец",
+            "+ Column"
+      ],
+      "💡 Har bir katak yonidagi <b>?</b> tugmasini bosib uni <b>bo'sh (topiladigan)</b> katakka aylantiring:": [
+            "💡 Нажмите <b>?</b> рядом с ячейкой, чтобы сделать её <b>пустой (для заполнения)</b>:",
+            "💡 Press <b>?</b> next to a cell to make it a <b>blank (to fill in)</b>:"
+      ],
+      "Mavzu nomi:": [
+            "Название темы:",
+            "Category name:"
+      ],
+      "Mavzu {n}": [
+            "Тема {n}",
+            "Category {n}"
+      ],
+      "{n} ball": [
+            "{n} баллов",
+            "{n} pts"
+      ],
+      "{n}-savol matni...": [
+            "Текст вопроса {n}...",
+            "Question {n} text..."
+      ],
+      "{n}-blits savoli (20s)...": [
+            "Вопрос блица {n} (20с)...",
+            "Blitz question {n} (20s)..."
+      ],
+      "{n}-javob": [
+            "Ответ {n}",
+            "Answer {n}"
+      ],
+      "⚡ Blits (3×20s)": [
+            "⚡ Блиц (3×20с)",
+            "⚡ Blitz (3×20s)"
+      ],
+      "⏳ Klassik": [
+            "⏳ Классика",
+            "⏳ Classic"
+      ],
+      "🧭 {a} tadan {b} tagacha raund tuzing (Klassik / Blits)": [
+            "🧭 Составьте от {a} до {b} раундов (классика / блиц)",
+            "🧭 Build {a} to {b} rounds (classic / blitz)"
+      ],
+      "{n} raund": [
+            "раундов: {n}",
+            "{n} rounds"
+      ],
+      "🧭 Zakovat raund turlari:": [
+            "🧭 Типы раундов Заковат:",
+            "🧭 Zakovat round types:"
+      ],
+      "⏳ <b>Klassik Mantiqiy Savol</b> — 1 daqiqalik chuqur geografik mantiq": [
+            "⏳ <b>Классический логический вопрос</b> — 1 минута географической логики",
+            "⏳ <b>Classic logic riddle</b> — 1 minute of geography reasoning"
+      ],
+      "⚡ <b>Geografik Blits (3×20s)</b> — 3 ta ketma-ket 20 soniyalik savol": [
+            "⚡ <b>Географический блиц (3×20с)</b> — 3 вопроса подряд по 20 секунд",
+            "⚡ <b>Geography blitz (3×20s)</b> — 3 questions in a row, 20 seconds each"
+      ],
+      "💡 To'g'ri javob variantini belgilang — Excel / Word'dan yuklanganda to'g'ri javob o'z joyida qoladi!": [
+            "💡 Отметьте правильный вариант — при загрузке из Excel / Word правильный ответ сохраняет своё место!",
+            "💡 Mark the correct option — importing from Excel / Word keeps the correct answer in place!"
+      ],
+      "Savol | Variant A | Variant B | A/B": [
+            "Вопрос | Вариант A | Вариант B | A/B",
+            "Question | Option A | Option B | A/B"
+      ],
+      "Savol | Variant A | Variant B | Variant C | Variant D | A/B/C/D": [
+            "Вопрос | Вариант A | Вариант B | Вариант C | Вариант D | A/B/C/D",
+            "Question | Option A | Option B | Option C | Option D | A/B/C/D"
+      ],
+      "🌬️ <b>Passat (+1):</b> To'g'ri javob — kemangiz arqonni +1 tortadi": [
+            "🌬️ <b>Пассат (+1):</b> верный ответ — ваш корабль тянет канат на +1",
+            "🌬️ <b>Trade wind (+1):</b> a correct answer pulls the rope +1"
+      ],
+      "⚡ <b>Bo'ron (3 seriya):</b> Ketma-ket 3 to'g'ri javob — keyingi javob +2 tortadi!": [
+            "⚡ <b>Шторм (серия из 3):</b> 3 верных ответа подряд — следующий тянет на +2!",
+            "⚡ <b>Storm (3 in a row):</b> 3 correct answers in a row — the next one pulls +2!"
+      ],
+      "⚓ <b>Boshqaruvni yo'qotish (3s):</b> Ketma-ket 3 ta noto'g'ri javobda 3 soniya tanaffus": [
+            "⚓ <b>Потеря управления (3с):</b> после 3 ошибок подряд — пауза 3 секунды",
+            "⚓ <b>Lost control (3s):</b> 3 wrong answers in a row — a 3-second pause"
+      ],
+      "🌍 <b>0–80:</b> Samarqand → Bishkek → Ostona → Osiyo → Afrika → Avstraliya → Amerika → Yevropa → Toshkent": [
+            "🌍 <b>0–80:</b> Самарканд → Бишкек → Астана → Азия → Африка → Австралия → Америка → Европа → Ташкент",
+            "🌍 <b>0–80:</b> Samarkand → Bishkek → Astana → Asia → Africa → Australia → Americas → Europe → Tashkent"
+      ],
+      "🐪 🚆 🚢 🎈 ✈️ — hududga qarab avtomatik almashuvchi transportlar": [
+            "🐪 🚆 🚢 🎈 ✈️ — транспорт меняется автоматически по регионам",
+            "🐪 🚆 🚢 🎈 ✈️ — transport changes automatically by region"
+      ],
+      "⭐ <b>Bonus:</b> +3 • ⛈️ <b>Tuzoq:</b> -3": [
+            "⭐ <b>Бонус:</b> +3 • ⛈️ <b>Ловушка:</b> -3",
+            "⭐ <b>Bonus:</b> +3 • ⛈️ <b>Trap:</b> -3"
+      ],
+      "+ Yangi bo'lak qo'shish": [
+            "+ Добавить сектор",
+            "+ Add slice"
+      ],
+      "+ Yangi savol qo'shish": [
+            "+ Добавить вопрос",
+            "+ Add question"
+      ],
+      "+ Yangi juftlik qo'shish": [
+            "+ Добавить пару",
+            "+ Add pair"
+      ],
+      "+ Yangi karta qo'shish": [
+            "+ Добавить карточку",
+            "+ Add card"
+      ],
+      "+ Yangi nuqta qo'shish": [
+            "+ Добавить точку",
+            "+ Add pin"
+      ],
+      "+ Yangi so'z qo'shish": [
+            "+ Добавить слово",
+            "+ Add word"
+      ],
+      "+ Yangi so'z va savol qo'shish": [
+            "+ Добавить слово и вопрос",
+            "+ Add word and clue"
+      ],
+      "+ Yangi tasdiq qo'shish": [
+            "+ Добавить утверждение",
+            "+ Add statement"
+      ],
+      "+ Yangi element qo'shish": [
+            "+ Добавить элемент",
+            "+ Add item"
+      ],
+      "+ Yangi matn qo'shish": [
+            "+ Добавить текст",
+            "+ Add text"
+      ],
+      "+ Yangi gap qo'shish": [
+            "+ Добавить предложение",
+            "+ Add sentence"
+      ],
+      "+ Yangi harf qo'shish": [
+            "+ Добавить букву",
+            "+ Add letter"
+      ],
+      "+ Yangi voqea qo'shish": [
+            "+ Добавить событие",
+            "+ Add event"
+      ],
+      "+ Yangi qator qo'shish": [
+            "+ Добавить строку",
+            "+ Add row"
+      ],
+      "Maksimum {n} ta to'ldi": [
+            "Достигнут максимум: {n}",
+            "Maximum of {n} reached"
+      ],
+      "Maksimum {n} ta bo'lak to'lgan!": [
+            "Достигнут максимум: {n} секторов!",
+            "Maximum of {n} slices reached!"
+      ],
+      "Maksimum {n} tagacha saqlandi ({m} ta ortiqcha qator kiritilmadi).": [
+            "Сохранено не более {n} ({m} лишних строк не добавлено).",
+            "Saved up to {n} ({m} extra rows were left out)."
+      ],
+      "Maksimum {n} ta saqlandi.": [
+            "Сохранено не более {n}.",
+            "Saved up to {n}."
+      ],
+      "So'zlar soni va uzunligiga mos ravishda setka {s}×{s} ga o'tkazildi.": [
+            "Под число и длину слов сетка изменена на {s}×{s}.",
+            "The grid was switched to {s}×{s} to fit the words."
+      ],
+      "Tanlangan {s}x{s} setkaga faqat dastlabki {w} ta mos so'z joylashtiriladi, qolganlari sig'maydi": [
+            "В сетку {s}x{s} поместятся только первые {w} подходящих слов, остальные не войдут",
+            "Only the first {w} fitting words go into the {s}x{s} grid; the rest won't fit"
+      ],
+      "Ushbu {s}x{s} setkada so'z uzunligi {l} ta harfdan oshmasligi shart!": [
+            "В сетке {s}x{s} слово не может быть длиннее {l} букв!",
+            "In the {s}x{s} grid a word can't be longer than {l} letters!"
+      ],
+      "{n} ta harf o'chirildi": [
+            "Удалено букв: {n}",
+            "{n} letter(s) deleted"
+      ],
+      "\"{v}\" harfi ro'yxatda allaqachon mavjud!": [
+            "Буква «{v}» уже есть в списке!",
+            "Letter \"{v}\" is already in the list!"
+      ],
+      "Har bir guruhga maksimum {n} ta so'z qo'shish mumkin!": [
+            "В каждую группу можно добавить не более {n} слов!",
+            "Each group can hold up to {n} words!"
+      ]
+    };
+    Object.assign(UI_TR, {
+      "{n}-Jamoa nomi...": ["Название команды {n}...", "Team {n} name..."],
+      "{n}-o'rindagi element": ["Элемент на {n}-м месте", "Item in position {n}"],
+      "Javob...": ["Ответ...", "Answer..."],
+      "Matn...": ["Текст...", "Text..."],
+      '"{x}" olib tashlandi': ['«{x}» удалено', '"{x}" removed'],
+      "🌍 Yerni aylantirishda davom etish →": ["🌍 Продолжить вращать Землю →", "🌍 Keep spinning the Earth →"],
+      "Test": ["Тест", "Quiz"],
+      "Savol": ["Вопрос", "Question"],
+      "To'g'ri / Noto'g'ri": ["Верно / Неверно", "True / False"],
+      "🖼️ Faqat rasmli": ["🖼️ Только картинки", "🖼️ Images only"],
+      "🔤 Yozuv / Rasm": ["🔤 Текст / Картинка", "🔤 Text / Image"],
+      "🖼️ Almashtirish": ["🖼️ Заменить", "🖼️ Replace"],
+      "{n} / {m} juftlik ({c} / {d} karta)": ["{n} / {m} пар ({c} / {d} карт)", "{n} / {m} pairs ({c} / {d} cards)"],
+      "💡 Har bir kartaga rasm yuklang — o'yinda rasm kartani to'liq egallaydi.": ["💡 Загрузите картинку на каждую карту — в игре она заполнит всю карту.", "💡 Upload an image for each card — in the game it fills the whole card."],
+      "💡 Kartaga yozuv kiriting, xohlasangiz rasm ham qo'shing (rasm kartada katta ko'rinadi).": ["💡 Введите текст карты, при желании добавьте картинку (она будет крупной).", "💡 Enter the card text and optionally add an image (shown large on the card)."],
+      "{n} / {m} qator": ["{n} / {m} строк", "{n} / {m} rows"],
+      "🔤 Alifbo (klaviatura harflari):": ["🔤 Алфавит (буквы клавиатуры):", "🔤 Alphabet (keyboard letters):"]
+    });
+    function uiT(uz, params) {
+      const tr = UI_TR[uz];
+      let s = I18n.lang === 'ru' && tr ? tr[0] : I18n.lang === 'en' && tr ? tr[1] : uz;
+      if (I18n.lang === 'uz_lat') s = I18n.toUzLat(s);
+      if (params) for (const k in params) s = s.split('{' + k + '}').join(params[k]);
+      return s;
+    }
 
     /* =========================================================================
        2. WEB AUDIO API SYNTHESIZER (Zero External MP3s)
@@ -2406,13 +2977,15 @@
         ]
       },
       filltable: {
-        title: "Jahon geografik obyektlari jadvali",
-        headers: ["Geografik obyekt", "Turi", "Joylashgan qit'a"],
+        title: "Davlatlar haqida ma'lumotlar jadvali",
+        headers: ["Davlat", "Poytaxti", "Joylashgan qit'asi", "Aholi soni", "Boshqaruv shakli"],
         rows: [
-          { cells: ["Amudaryo", { blank: true, answer: "Daryo" }, "Osiyo"] },
-          { cells: ["Everest", "Tog' cho'qqisi", { blank: true, answer: "Osiyo" }] },
-          { cells: [{ blank: true, answer: "Sahara" }, "Cho'l", "Afrika"] },
-          { cells: ["Amazonka", { blank: true, answer: "Daryo" }, { blank: true, answer: "Janubiy Amerika" }] }
+          { cells: ["O'zbekiston", { blank: true, answer: "Toshkent" }, "Osiyo", "39 million", { blank: true, answer: "Respublika" }] },
+          { cells: ["Yaponiya", "Tokio", { blank: true, answer: "Osiyo" }, "123 million", { blank: true, answer: "Konstitutsiyaviy monarxiya" }] },
+          { cells: ["Fransiya", { blank: true, answer: "Parij" }, "Yevropa", { blank: true, answer: "68 million" }, "Respublika"] },
+          { cells: ["Misr", "Qohira", { blank: true, answer: "Afrika" }, "117 million", "Respublika"] },
+          { cells: ["Braziliya", { blank: true, answer: "Braziliya" }, "Janubiy Amerika", "212 million", { blank: true, answer: "Respublika" }] },
+          { cells: ["Buyuk Britaniya", "London", { blank: true, answer: "Yevropa" }, "69 million", { blank: true, answer: "Konstitutsiyaviy monarxiya" }] }
         ]
       },
       jeopardy: {
@@ -2979,6 +3552,33 @@
       return 'uzb';
     }
 
+    /* Global isish (hangman): 4 alifbo — UZB (lotin), Yangi lotin, RUS, ENG */
+    const HANGMAN_KEYS = {
+      uzb: ['A','B','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','X','Y','Z',"O'","G'",'SH','CH'],
+      uzb_new: ['A','B','D','E','F','G','Ğ','H','I','J','K','L','M','N','O','Ö','P','Q','R','S','Ş','Ç','T','U','V','X','Y','Z'],
+      rus: ['А','Б','В','Г','Д','Е','Ё','Ж','З','И','Й','К','Л','М','Н','О','П','Р','С','Т','У','Ф','Х','Ц','Ч','Ш','Щ','Ъ','Ы','Ь','Э','Ю','Я'],
+      eng: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+    };
+    function detectHangmanLang(list) {
+      const words = (Array.isArray(list) ? list : []).map(x => String(x.word || '').toUpperCase());
+      if (words.some(w => /[ÖĞŞÇ]/.test(w))) return 'uzb_new';
+      if (words.some(w => /[А-ЯЁ]/.test(w))) return 'rus';
+      if (words.some(w => /[CW]/.test(w.replace(/CH/g, '')))) return 'eng';
+      return 'uzb';
+    }
+    function hangmanTokenize(raw, lang) {
+      const keys = HANGMAN_KEYS[lang] || HANGMAN_KEYS.uzb;
+      const up = String(raw || '').toUpperCase().replace(/[ʻ’‘`ʼ′']/g, "'");
+      const tokens = [];
+      for (let i = 0; i < up.length; i++) {
+        const two = up.slice(i, i + 2);
+        if (two.length === 2 && keys.includes(two)) { tokens.push(two); i++; continue; }
+        if (keys.includes(up[i])) tokens.push(up[i]);
+      }
+      return tokens;
+    }
+    const hangmanKeyLabel = (k) => (k === 'SH' ? 'Sh' : k === 'CH' ? 'Ch' : k);
+
     function buildBlankAlphabet(lang) {
       const cfg = ALPHABET_LANG_CONFIG[lang] || ALPHABET_LANG_CONFIG.uzb;
       return cfg.letters.map(l => ({ letter: l, clue: '', image: '', answer: '' }));
@@ -3040,7 +3640,7 @@
       customSets: {}, // gameId -> { activeSetId, sets: [{ id, name, data, updatedAt }] }
       JP_STORAGE_KEY: 'edugame_studio_pro_jeopardy_sets_v2',
       CUSTOM_SETS_KEY: 'edugame_studio_pro_custom_sets_v1',
-      DEMO_VERSION: 'geo_v7',
+      DEMO_VERSION: 'geo_v8',
       init() {
         if (window.__EDUGAME_EMBEDDED__ && window.__EDUGAME_EMBEDDED__.data) {
           this.data = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DEMO_DATA)), window.__EDUGAME_EMBEDDED__.data);
@@ -3336,7 +3936,8 @@
             zakovatSaves: window.ZakovatGeoArenaGame ? window.ZakovatGeoArenaGame.getExportData() : null
           };
           const serialized = JSON.stringify(payload).replace(/<\/script>/gi, '<' + '\\/script>');
-          const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const docHtml = ('<!DOCTYPE html>\n' + document.documentElement.outerHTML)
+            .replace(/<html[^>]*>/i, (tag) => tag.replace(/\s*\bgeo-embedded\b/, ''));
           const markerRegex = /\/\*__EMBEDDED_DATA_START__\*\/[\s\S]*?\/\*__EMBEDDED_DATA_END__\*\//;
           const replacement =
             '/*__EMBEDDED_DATA_START__*/\n    window.__EDUGAME_EMBEDDED__ = ' +
@@ -3532,7 +4133,8 @@
       exportGuestHtml(payload) {
         try {
           const serialized = JSON.stringify(payload).replace(/<\/script>/gi, '<' + '\\/script>');
-          const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const docHtml = ('<!DOCTYPE html>\n' + document.documentElement.outerHTML)
+            .replace(/<html[^>]*>/i, (tag) => tag.replace(/\s*\bgeo-embedded\b/, ''));
           const embeddedRegex = /\/\*__EMBEDDED_DATA_START__\*\/[\s\S]*?\/\*__EMBEDDED_DATA_END__\*\//;
           const guestRegex = /\/\*__GUEST_LOCK_START__\*\/[\s\S]*?\/\*__GUEST_LOCK_END__\*\//;
           const finalHtml = docHtml
@@ -3649,23 +4251,12 @@
               <!-- Option 1: 100% Working Player-Only HTML Export (Telegram / WhatsApp / Offline) -->
               <button id="sl-dl-guest" type="button" class="btn-game w-full p-3.5 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white flex-col items-start text-left shadow-lg">
                 <span class="font-black text-sm sm:text-base">${L.downloadBtn}</span>
-                <span class="text-[11px] font-medium text-sky-100">${escHtml(L.downloadSub)}</span>
               </button>
 
               <!-- Option 2: Instant Guest Mode Test right here -->
               <button id="sl-preview-guest" type="button" class="btn-game w-full py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 text-xs sm:text-sm">
                 ${L.previewBtn}
               </button>
-
-              <!-- Option 3: Set Permanent Public URL for Direct #play=... Web Links -->
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
-                <label class="text-[11px] font-extrabold text-slate-600 leading-snug">🌐 ${escHtml(L.hostLbl)}</label>
-                <div class="flex flex-col sm:flex-row gap-2">
-                  <input id="sl-base-in" type="url" value="${escHtml(publicBase)}" placeholder="${escHtml(L.hostPh)}" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none" />
-                  <button id="sl-base-save" type="button" class="btn-game px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs shrink-0">${L.hostSave}</button>
-                </div>
-                <div id="sl-base-err" class="hidden text-[11px] font-bold text-rose-600"></div>
-              </div>
             </div>
           `);
 
@@ -3681,18 +4272,6 @@
           }
           document.getElementById('sl-dl-guest').onclick = () => this.exportGuestHtml(payload);
           document.getElementById('sl-preview-guest').onclick = () => this.previewGuest(payload);
-          document.getElementById('sl-base-save').onclick = () => {
-            const val = document.getElementById('sl-base-in').value;
-            const errEl = document.getElementById('sl-base-err');
-            const saved = this.setSavedPublicUrl(val);
-            if (!saved) {
-              AudioEngine.wrong();
-              if (errEl) { errEl.textContent = L.hostBad; errEl.classList.remove('hidden'); }
-              return;
-            }
-            if (errEl) errEl.classList.add('hidden');
-            this.sharePayload(payload);
-          };
 
           return fullUrl || null;
         } catch (err) {
@@ -3859,6 +4438,8 @@
           if (g === 'groups' && s.groupsMode) State.groupsMode = s.groupsMode;
           if (g === 'filltable' && s.filltableMode) State.filltableMode = s.filltableMode;
           if (g === 'alphabet' && s.alphabetLang) State.alphabetLang = s.alphabetLang;
+          if (g === 'memory') State.memoryMode = s.memoryMode || null;
+          if (g === 'hangman' && s.hangmanLang) State.hangmanLang = s.hangmanLang;
           if (g === 'around80' && s.a80Cfg) Object.assign(GameMenu.a80Cfg, JSON.parse(JSON.stringify(s.a80Cfg)));
         }
 
@@ -4867,7 +5448,7 @@
             if (resBtn) resBtn.disabled = true;
             const removedLbl = items[idx]?.label || '';
             animateEliminate(idx, () => {
-              showToast(`"${removedLbl}" olib tashlandi`, 'ocean', foldedPaperSvg);
+              showToast(uiT('"{x}" olib tashlandi', { x: removedLbl }), 'ocean', foldedPaperSvg);
               setTimeout(() => {
                 resetZoom();
                 renderDefaultSpinButton();
@@ -4894,7 +5475,7 @@
             if (removeSlice && items.length > 1) {
               const removedLbl = items[idx]?.label || '';
               animateEliminate(idx, () => {
-                showToast(`"${removedLbl}" olib tashlandi`, 'ocean', foldedPaperSvg);
+                showToast(uiT('"{x}" olib tashlandi', { x: removedLbl }), 'ocean', foldedPaperSvg);
                 setTimeout(() => {
                   resetZoom();
                   renderDefaultSpinButton();
@@ -4946,13 +5527,13 @@
             <div class="flex flex-col overflow-hidden max-h-[88vh]">
               <div class="px-5 py-3.5 bg-gradient-to-r from-sky-600 via-blue-600 to-emerald-600 text-white flex items-center justify-between gap-2 shrink-0">
                 <span class="font-black text-sm sm:text-base truncate">🌍 ${escHtml(it.label)}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-black shrink-0">${qType === 'mcq' ? 'Test' : qType === 'tf' ? 'To\'g\'ri / Noto\'g\'ri' : 'Savol'}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-black shrink-0">${uiT(qType === 'mcq' ? 'Test' : qType === 'tf' ? "To'g'ri / Noto'g'ri" : 'Savol')}</span>
               </div>
               <div class="p-5 sm:p-6 flex flex-col gap-4 inner-scroll">
                 ${bodyHtml}
                 <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-200">
                   ${items.length > 1 ? `<button id="wm-rem" type="button" class="btn-game px-4 py-2.5 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs sm:text-sm">${foldedPaperSvg}<span>${I18n.t('removeSlice')}</span></button>` : ''}
-                  <button id="wm-cont" type="button" class="btn-game flex-1 py-2.5 px-5 bg-gradient-to-r from-sky-500 via-blue-600 to-emerald-500 text-white text-sm sm:text-base shadow-lg">🌍 Yerni aylantirishda davom etish →</button>
+                  <button id="wm-cont" type="button" class="btn-game flex-1 py-2.5 px-5 bg-gradient-to-r from-sky-500 via-blue-600 to-emerald-500 text-white text-sm sm:text-base shadow-lg">${uiT('🌍 Yerni aylantirishda davom etish →')}</button>
                 </div>
               </div>
             </div>
@@ -5700,6 +6281,7 @@
           { pairId: idx, text: p.b || '', img: p.bImg || '', matched: false }
         ]));
         let open = [], locked = false, moves = 0;
+        const memMode = State.memoryMode || (pairs.every(p => p.aImg && p.bImg && !(p.a || '').trim() && !(p.b || '').trim()) ? 'image' : 'text');
 
         function render() {
           if (cards.every(c => c.matched)) {
@@ -5742,17 +6324,19 @@
                 ${cards.map((c, idx) => {
                   const isOpen = c.matched || open.includes(idx);
                   return `
-                    <button type="button" data-i="${idx}" class="mem-c rounded-xl sm:rounded-2xl border-2 font-black ${txtCls} flex flex-col items-center justify-center ${padCls} text-center gap-1 transition overflow-hidden min-h-0 ${
+                    <button type="button" data-i="${idx}" class="mem-c rounded-xl sm:rounded-2xl border-2 font-black ${txtCls} flex flex-col items-center justify-center ${isOpen && memMode === 'image' && c.img ? 'p-0.5' : padCls} text-center gap-1 transition overflow-hidden min-h-0 ${
                       c.matched
                         ? 'bg-emerald-50 border-emerald-400 text-emerald-700'
                         : isOpen
                           ? 'bg-white border-purple-500 text-slate-900 shadow-lg'
                           : 'bg-gradient-to-br from-purple-600 to-fuchsia-600 border-purple-700 text-white hover:brightness-110 shadow'
                     }">
-                      ${isOpen ? `
-                        ${c.img ? `<img src="${c.img}" class="max-h-[58%] max-w-full object-contain rounded" />` : ''}
-                        ${c.text ? `<span class="break-words w-full">${escHtml(c.text)}</span>` : ''}
-                      ` : `<span class="${total >= 24 ? 'text-lg sm:text-2xl' : 'text-2xl sm:text-3xl'}">?</span>`}
+                      ${isOpen ? (memMode === 'image' && c.img ? `
+                        <img src="${c.img}" alt="" class="w-full h-full min-h-0 object-cover rounded-lg" />
+                      ` : `
+                        ${c.img ? `<img src="${c.img}" alt="" class="w-full flex-1 min-h-0 object-contain rounded-lg" />` : ''}
+                        ${c.text ? `<span class="break-words w-full shrink-0">${escHtml(c.text)}</span>` : ''}
+                      `) : `<span class="${total >= 24 ? 'text-lg sm:text-2xl' : 'text-2xl sm:text-3xl'}">?</span>`}
                     </button>
                   `;
                 }).join('')}
@@ -6423,7 +7007,8 @@
         if (!list.length) return;
         let idx = 0, guessed = new Set(), wrong = 0;
         const maxWrong = 6;
-        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+        const hmLang = HANGMAN_KEYS[State.hangmanLang] ? State.hangmanLang : detectHangmanLang(list);
+        const letters = HANGMAN_KEYS[hmLang];
 
         function renderGlobalWarmingSVG(w, won, lost) {
           const effW = won ? 0 : w;
@@ -6591,8 +7176,8 @@
 
         function render() {
           const cur = list[idx % list.length];
-          const word = String(cur.word || '').toUpperCase().replace(/[^A-Z]/g, '');
-          const chars = word.split('');
+          const chars = hangmanTokenize(cur.word, hmLang);
+          const word = chars.map(hangmanKeyLabel).join('');
           const won = chars.length > 0 && chars.every(ch => guessed.has(ch));
           const lost = wrong >= maxWrong;
           const ended = won || lost;
@@ -6619,7 +7204,7 @@
                         : lost && !guessed.has(ch) ? 'bg-rose-50 border-rose-400 text-rose-600'
                         : show ? 'bg-white border-sky-500 text-slate-900'
                         : 'bg-slate-100 border-slate-300 text-transparent'
-                    }">${show ? escHtml(ch) : '_'}</div>`;
+                    }">${show ? escHtml(hangmanKeyLabel(ch)) : '_'}</div>`;
                   }).join('')}
                 </div>
 
@@ -6640,11 +7225,11 @@
                 ${letters.map(l => {
                   const used = guessed.has(l);
                   const inWord = used && chars.includes(l);
-                  return `<button type="button" data-l="${l}" ${used || ended ? 'disabled' : ''} class="hm-key w-8 h-9 sm:w-10 sm:h-10 rounded-xl font-black text-xs sm:text-sm border-2 transition ${
+                  return `<button type="button" data-l="${escHtml(l)}" ${used || ended ? 'disabled' : ''} class="hm-key min-w-[2rem] sm:min-w-[2.5rem] px-1 h-9 sm:h-10 rounded-xl font-black text-xs sm:text-sm border-2 transition ${
                     inWord ? 'bg-emerald-500 text-white border-emerald-600'
                       : used ? 'bg-rose-100 text-rose-400 border-rose-200 opacity-60'
                       : 'bg-slate-50 hover:bg-sky-100 text-slate-800 border-slate-200 hover:border-sky-400'
-                  }">${l}</button>`;
+                  }">${escHtml(hangmanKeyLabel(l))}</button>`;
                 }).join('')}
               </div>
             </div>
@@ -6682,8 +7267,8 @@
           const tag = (document.activeElement && document.activeElement.tagName) || '';
           if (tag === 'INPUT' || tag === 'TEXTAREA') return;
           const ch = String(e.key || '').toUpperCase();
-          if (/^[A-Z]$/.test(ch)) {
-            const btn = stage.querySelector(`.hm-key[data-l="${ch}"]`);
+          if (ch.length === 1 && letters.includes(ch)) {
+            const btn = Array.from(stage.querySelectorAll('.hm-key')).find(b => b.dataset.l === ch);
             if (btn && !btn.disabled) btn.click();
           }
         };
@@ -10369,6 +10954,8 @@
       groupsEditorMode: 'cards', // 'cards' (Kartochkalar orqali) | 'table' (Jadval orqali)
       filltableEditorMode: 'drag', // 'drag' (Drag & Drop) | 'typing' (Qo'lda yozish)
       alphabetLang: 'uzb', // 'uzb' | 'rus' | 'eng'
+      memoryEditorMode: 'text', // 'image' (Faqat rasmli) | 'text' (Yozuv / Rasm)
+      hangmanLang: 'uzb', // 'uzb' | 'uzb_new' | 'rus' | 'eng'
       _abDraftCache: {},
       _abSelected: new Set(),
       jpEditorCatIdx: 0,
@@ -10553,6 +11140,13 @@
           }
           this.unjumbleEditorMode = (setObj && setObj.unjumbleMode) ? setObj.unjumbleMode : 'words';
         }
+        if (this.gameId === 'memory') {
+          const inferredMem = (Array.isArray(this.draftData) && this.draftData.length && this.draftData.every(p => p.aImg && p.bImg && !(p.a || '').trim() && !(p.b || '').trim())) ? 'image' : 'text';
+          this.memoryEditorMode = (setObj && setObj.memoryMode) ? setObj.memoryMode : inferredMem;
+        }
+        if (this.gameId === 'hangman') {
+          this.hangmanLang = (setObj && setObj.hangmanLang) ? setObj.hangmanLang : detectHangmanLang(this.draftData);
+        }
         if (this.gameId === 'alphabet') {
           this.alphabetLang = (setObj && setObj.alphabetLang) ? setObj.alphabetLang : detectAlphabetLang(this.draftData);
           this._abDraftCache = {};
@@ -10685,6 +11279,8 @@
           if (this.gameId === 'groups') newEntry.groupsMode = this.groupsEditorMode;
           if (this.gameId === 'filltable') newEntry.filltableMode = this.filltableEditorMode;
           if (this.gameId === 'alphabet') newEntry.alphabetLang = this.alphabetLang;
+          if (this.gameId === 'memory') newEntry.memoryMode = this.memoryEditorMode;
+          if (this.gameId === 'hangman') newEntry.hangmanLang = this.hangmanLang;
           b.sets.push(newEntry);
           this.editingSetId = newId;
           b.activeSetId = newId;
@@ -10698,6 +11294,8 @@
           if (this.gameId === 'groups') target.groupsMode = this.groupsEditorMode;
           if (this.gameId === 'filltable') target.filltableMode = this.filltableEditorMode;
           if (this.gameId === 'alphabet') target.alphabetLang = this.alphabetLang;
+          if (this.gameId === 'memory') target.memoryMode = this.memoryEditorMode;
+          if (this.gameId === 'hangman') target.hangmanLang = this.hangmanLang;
           target.data = cloned;
           target.updatedAt = new Date().toISOString();
           b.activeSetId = target.id;
@@ -10713,6 +11311,8 @@
           if (this.gameId === 'groups') State.groupsMode = this.groupsEditorMode;
           if (this.gameId === 'filltable') State.filltableMode = this.filltableEditorMode;
           if (this.gameId === 'alphabet') State.alphabetLang = this.alphabetLang;
+          if (this.gameId === 'memory') State.memoryMode = this.memoryEditorMode;
+          if (this.gameId === 'hangman') State.hangmanLang = this.hangmanLang;
         }
         State.saveCustomSets();
         AudioEngine.correct();
@@ -10757,6 +11357,8 @@
           if (this.gameId === 'alphabet') {
             State.alphabetLang = active.alphabetLang || detectAlphabetLang(active.data);
           }
+          if (this.gameId === 'memory') State.memoryMode = active.memoryMode || null;
+          if (this.gameId === 'hangman') State.hangmanLang = active.hangmanLang || detectHangmanLang(active.data);
         }
         this.inPlay = true;
         document.getElementById('btn-game-menu').classList.remove('hidden');
@@ -10826,6 +11428,8 @@
         if (this.gameId === 'groups' && src.groupsMode) settings.groupsMode = src.groupsMode;
         if (this.gameId === 'filltable' && src.filltableMode) settings.filltableMode = src.filltableMode;
         if (this.gameId === 'alphabet' && src.alphabetLang) settings.alphabetLang = src.alphabetLang;
+        if (this.gameId === 'memory' && src.memoryMode) settings.memoryMode = src.memoryMode;
+        if (this.gameId === 'hangman' && src.hangmanLang) settings.hangmanLang = src.hangmanLang;
         if (this.gameId === 'jeopardy') settings.jpCfg = JSON.parse(JSON.stringify(this.jpCfg));
         if (this.gameId === 'around80') settings.a80Cfg = JSON.parse(JSON.stringify(this.a80Cfg));
 
@@ -11019,7 +11623,7 @@
                       <div class="flex items-center gap-2">
                         <span class="w-8 h-10 rounded-xl bg-slate-900 text-white font-black text-sm flex items-center justify-center shrink-0">${i + 1}</span>
                         <input type="color" data-i="${i}" value="${escHtml(acfg.teamColors[i] || '#06b6d4')}" class="a80-col w-10 h-10 rounded-xl border border-slate-300 cursor-pointer shrink-0" />
-                        <input type="text" data-i="${i}" value="${escHtml(acfg.teamNames[i] || ((i + 1) + '-Jamoa'))}" placeholder="${i + 1}-Jamoa nomi..." class="a80-tn flex-1 px-3.5 py-2 rounded-xl border-2 border-slate-200 font-bold text-sm focus:border-indigo-500 focus:outline-none" />
+                        <input type="text" data-i="${i}" value="${escHtml(acfg.teamNames[i] || ((i + 1) + '-Jamoa'))}" placeholder="${uiT('{n}-Jamoa nomi...', { n: i + 1 })}" class="a80-tn flex-1 px-3.5 py-2 rounded-xl border-2 border-slate-200 font-bold text-sm focus:border-indigo-500 focus:outline-none" />
                       </div>
                     `).join('')}
                   </div>
@@ -11045,9 +11649,9 @@
                     </button>
                   </div>
                   <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900 flex flex-col gap-1.5">
-                    <div>🌍 <b>0–80:</b> Samarqand → Bishkek → Ostona → Osiyo → Afrika → Avstraliya → Amerika → Yevropa → Toshkent</div>
-                    <div>🐪 🚆 🚢 🎈 ✈️ — hududga qarab avtomatik almashuvchi transportlar</div>
-                    <div>⭐ <b>Bonus:</b> +3 • ⛈️ <b>Tuzoq:</b> -3 ${acfg.extraEvents !== false ? '• 🎲×2 • ⏸️' : ''}</div>
+                    <div>${uiT('🌍 <b>0–80:</b> Samarqand → Bishkek → Ostona → Osiyo → Afrika → Avstraliya → Amerika → Yevropa → Toshkent')}</div>
+                    <div>${uiT('🐪 🚆 🚢 🎈 ✈️ — hududga qarab avtomatik almashuvchi transportlar')}</div>
+                    <div>${uiT('⭐ <b>Bonus:</b> +3 • ⛈️ <b>Tuzoq:</b> -3')} ${acfg.extraEvents !== false ? '• 🎲×2 • ⏸️' : ''}</div>
                   </div>
                 </div>
               </div>
@@ -11229,7 +11833,7 @@
             const existing = data.filter(x => (x.label || '').trim());
             const remaining = Math.max(0, MAX_WHEEL - existing.length);
             if (remaining === 0) {
-              showToast(`Maksimum ${MAX_WHEEL} ta bo'lak to'lgan!`, 'warn');
+              showToast(uiT("Maksimum {n} ta bo'lak to'lgan!", { n: MAX_WHEEL }), 'warn');
               return 0;
             }
             const fresh = rows.map((r, idx) => {
@@ -11265,7 +11869,7 @@
             existing.forEach(x => data.push(x));
             toAdd.forEach(x => data.push(x));
             if (fresh.length > remaining) {
-              showToast(`Maksimum ${MAX_WHEEL} tagacha saqlandi (${fresh.length - remaining} ta ortiqcha qator qo'shilmadi).`, 'warn');
+              showToast(uiT("Maksimum {n} tagacha saqlandi ({m} ta ortiqcha qator kiritilmadi).", { n: MAX_WHEEL, m: fresh.length - remaining }), 'warn');
             }
             return toAdd.length;
           },
@@ -11277,7 +11881,7 @@
 
             host.innerHTML = `
               <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-black uppercase text-sky-900">🌍 Rejimni tanlang (${data.length} / ${MAX_WHEEL}):</span>
+                <span class="text-xs font-black uppercase text-sky-900">${uiT("🌍 Rejimni tanlang ({n} / {m}):", { n: data.length, m: MAX_WHEEL })}</span>
                 <div class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-xl border border-sky-200">
                   <button id="gm-wm-simple" type="button" class="btn-game px-4 py-1.5 text-xs font-black ${isSimple ? 'bg-sky-600 text-white shadow' : 'text-slate-700 hover:bg-sky-50'}">${I18n.t('gm.wheelMode1')}</button>
                   <button id="gm-wm-full" type="button" class="btn-game px-4 py-1.5 text-xs font-black ${!isSimple ? 'bg-sky-600 text-white shadow' : 'text-slate-700 hover:bg-sky-50'}">${I18n.t('gm.wheelMode3')}</button>
@@ -11291,7 +11895,7 @@
                 return `
                   <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
                     <span class="font-black text-xs text-slate-400 w-6 text-center">${i + 1}.</span>
-                    <input type="text" value="${escHtml(it.label)}" placeholder="Izoh, atama yoki F.I.Sh..." data-i="${i}" data-k="label" class="gm-w-inp flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                    <input type="text" value="${escHtml(it.label)}" placeholder="${uiT("Izoh, atama yoki F.I.Sh...")}" data-i="${i}" data-k="label" class="gm-w-inp flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                     <button data-del="${i}" class="gm-w-del btn-game px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
                   </div>
                 `;
@@ -11301,13 +11905,13 @@
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2 flex-1 min-w-[180px]">
                       <span class="w-6 h-6 rounded-lg bg-sky-600 text-white font-black text-xs flex items-center justify-center shrink-0">${i + 1}</span>
-                      <input type="text" value="${escHtml(it.label)}" placeholder="Bo'lak nomi (Yer sharida ko'rinadi)" data-i="${i}" data-k="label" class="gm-w-inp flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                      <input type="text" value="${escHtml(it.label)}" placeholder="${uiT("Bo'lak nomi (Yer sharida ko'rinadi)")}" data-i="${i}" data-k="label" class="gm-w-inp flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                     </div>
                     <div class="flex items-center gap-1">
                       ${[
-                        { k: 'open', lbl: '📝 Oddiy' },
-                        { k: 'mcq', lbl: '🔠 Test' },
-                        { k: 'tf', lbl: "⚖️ To'g'ri / Noto'g'ri" }
+                        { k: 'open', lbl: uiT('📝 Oddiy') },
+                        { k: 'mcq', lbl: uiT('🔠 Test') },
+                        { k: 'tf', lbl: uiT("⚖️ To'g'ri / Noto'g'ri") }
                       ].map(tp => `
                         <button type="button" data-i="${i}" data-qt="${tp.k}" class="gm-w-qt px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${it.qType === tp.k ? 'bg-sky-600 text-white border-sky-700 shadow-sm' : 'bg-white text-slate-600 border-slate-200'}">${tp.lbl}</button>
                       `).join('')}
@@ -11315,10 +11919,10 @@
                     </div>
                   </div>
 
-                  <input type="text" value="${escHtml(it.question || '')}" placeholder="Savol matni..." data-i="${i}" data-k="question" class="gm-w-inp w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                  <input type="text" value="${escHtml(it.question || '')}" placeholder="${uiT("Savol matni...")}" data-i="${i}" data-k="question" class="gm-w-inp w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
 
                   ${it.qType === 'open' ? `
-                    <input type="text" value="${escHtml(it.answer || '')}" placeholder="To'g'ri javob..." data-i="${i}" data-k="answer" class="gm-w-inp w-full px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-semibold text-sm" />
+                    <input type="text" value="${escHtml(it.answer || '')}" placeholder="${uiT("To'g'ri javob...")}" data-i="${i}" data-k="answer" class="gm-w-inp w-full px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-semibold text-sm" />
                   ` : ''}
 
                   ${it.qType === 'mcq' ? `
@@ -11327,7 +11931,7 @@
                         <div class="flex items-center gap-1.5">
                           <input type="radio" name="gm-w-mcq-${i}" ${Number(it.correct) === oi ? 'checked' : ''} data-i="${i}" data-oi="${oi}" class="gm-w-rad w-4 h-4 accent-emerald-600 cursor-pointer" />
                           <span class="font-black text-xs text-slate-500">${String.fromCharCode(65 + oi)}</span>
-                          <input type="text" value="${escHtml(it.options[oi] || '')}" placeholder="Variant ${String.fromCharCode(65 + oi)}" data-i="${i}" data-oi="${oi}" class="gm-w-opt flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                          <input type="text" value="${escHtml(it.options[oi] || '')}" placeholder="${uiT('Variant')} ${String.fromCharCode(65 + oi)}" data-i="${i}" data-oi="${oi}" class="gm-w-opt flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
                         </div>
                       `).join('')}
                     </div>
@@ -11337,12 +11941,12 @@
                     <div class="flex flex-wrap items-center gap-2">
                       <button type="button" data-i="${i}" data-val="true" class="gm-w-tf px-3.5 py-1.5 rounded-lg font-black text-xs ${it.isTrue ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700'}">✓ ${I18n.t('trueBtn')}</button>
                       <button type="button" data-i="${i}" data-val="false" class="gm-w-tf px-3.5 py-1.5 rounded-lg font-black text-xs ${!it.isTrue ? 'bg-rose-600 text-white' : 'bg-white border border-slate-300 text-slate-700'}">✗ ${I18n.t('falseBtn')}</button>
-                      <input type="text" value="${escHtml(it.answer || '')}" placeholder="Nega? (Izoh — ixtiyoriy)" data-i="${i}" data-k="answer" class="gm-w-inp flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm" />
+                      <input type="text" value="${escHtml(it.answer || '')}" placeholder="${uiT("Nega? (Izoh — ixtiyoriy)")}" data-i="${i}" data-k="answer" class="gm-w-inp flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm" />
                     </div>
                   ` : ''}
                 </div>
               `;
-            }).join('') + `<button id="gm-w-add" ${data.length >= MAX_WHEEL ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_WHEEL ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${data.length >= MAX_WHEEL ? `Maksimum ${MAX_WHEEL} ta to'ldi` : `+ Yangi bo'lak qo'shish (${data.length}/${MAX_WHEEL})`}</button>`;
+            }).join('') + `<button id="gm-w-add" ${data.length >= MAX_WHEEL ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_WHEEL ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${data.length >= MAX_WHEEL ? uiT("Maksimum {n} ta to'ldi", { n: MAX_WHEEL }) : `${uiT("+ Yangi bo'lak qo'shish")} (${data.length}/${MAX_WHEEL})`}</button>`;
 
             document.getElementById('gm-wm-simple').onclick = () => { GameMenu.wheelEditorMode = 'simple'; AudioEngine.click(); rerender(); };
             document.getElementById('gm-wm-full').onclick = () => { GameMenu.wheelEditorMode = 'full'; AudioEngine.click(); rerender(); };
@@ -11562,7 +12166,7 @@
             if (data.length > MAX_QUIZ) data.length = MAX_QUIZ;
             host.innerHTML = `
               <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-2">
-                <span class="text-xs font-black uppercase text-indigo-900">❓ GeoViktorina savollari</span>
+                <span class="text-xs font-black uppercase text-indigo-900">${uiT('❓ GeoViktorina savollari')}</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-white border border-indigo-200 text-xs font-black text-indigo-700">${data.length} / ${MAX_QUIZ}</span>
               </div>
             ` + data.map((q, i) => {
@@ -11572,8 +12176,8 @@
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
                   <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
                     <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-black text-xs flex items-center justify-center shrink-0">${i + 1}</span>
-                    ${ImageHelper.thumbHtml(q.image, `data-i="${i}" data-target="q"`, '🖼️ Rasm')}
-                    <input type="text" value="${escHtml(q.q || '')}" placeholder="Savol matni..." data-i="${i}" class="gm-q-text flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                    ${ImageHelper.thumbHtml(q.image, `data-i="${i}" data-target="q"`, uiT('🖼️ Rasm'))}
+                    <input type="text" value="${escHtml(q.q || '')}" placeholder="${uiT("Savol matni...")}" data-i="${i}" class="gm-q-text flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                     <button data-del="${i}" class="gm-q-del btn-game px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -11582,13 +12186,13 @@
                         <input type="radio" name="gm-q-corr-${i}" ${Number(q.correct) === oi ? 'checked' : ''} data-i="${i}" data-oi="${oi}" class="gm-q-rad w-4 h-4 accent-emerald-600 cursor-pointer shrink-0" />
                         <span class="font-black text-xs text-slate-500 shrink-0">${String.fromCharCode(65 + oi)}</span>
                         ${ImageHelper.thumbHtml(q.optionImages[oi], `data-i="${i}" data-target="opt" data-oi="${oi}"`, '🖼️')}
-                        <input type="text" value="${escHtml(q.options[oi] || '')}" placeholder="Variant ${String.fromCharCode(65 + oi)}" data-i="${i}" data-oi="${oi}" class="gm-q-opt flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+                        <input type="text" value="${escHtml(q.options[oi] || '')}" placeholder="${uiT('Variant')} ${String.fromCharCode(65 + oi)}" data-i="${i}" data-oi="${oi}" class="gm-q-opt flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
                       </div>
                     `).join('')}
                   </div>
                 </div>
               `;
-            }).join('') + `<button id="gm-q-add" ${data.length >= MAX_QUIZ ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_QUIZ ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${data.length >= MAX_QUIZ ? `Maksimum ${MAX_QUIZ} ta savol to'ldi` : `+ Yangi savol qo'shish (${data.length}/${MAX_QUIZ})`}</button>`;
+            }).join('') + `<button id="gm-q-add" ${data.length >= MAX_QUIZ ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_QUIZ ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${data.length >= MAX_QUIZ ? uiT("Maksimum {n} ta to'ldi", { n: MAX_QUIZ }) : `${uiT("+ Yangi savol qo'shish")} (${data.length}/${MAX_QUIZ})`}</button>`;
 
             host.querySelectorAll('.gm-q-text').forEach(el => el.oninput = () => { data[Number(el.dataset.i)].q = el.value; });
             host.querySelectorAll('.gm-q-opt').forEach(el => el.oninput = () => {
@@ -11629,7 +12233,7 @@
             const limited = fresh.slice(0, MAX_MATCHUP);
             data.length = 0; limited.forEach(x => data.push(x));
             if (fresh.length > MAX_MATCHUP) {
-              showToast(`Maksimum ${MAX_MATCHUP} tagacha juftlik saqlandi (${fresh.length - MAX_MATCHUP} ta ortiqcha qator kiritilmadi).`, 'warn');
+              showToast(uiT("Maksimum {n} tagacha saqlandi ({m} ta ortiqcha qator kiritilmadi).", { n: MAX_MATCHUP, m: fresh.length - MAX_MATCHUP }), 'warn');
             }
             return limited.length;
           },
@@ -11639,7 +12243,7 @@
             host.innerHTML = `
               <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-black uppercase text-emerald-900">🧲 Chap element ↔ O'ng moslik</span>
+                  <span class="text-xs font-black uppercase text-emerald-900">${uiT("🧲 Chap element ↔ O'ng moslik")}</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-white border border-emerald-200 text-xs font-black text-emerald-800">${data.length} / ${MAX_MATCHUP}</span>
                 </div>
                 <button id="gm-mu-swap-all" type="button" class="btn-game px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs shadow">${I18n.t('gm.swapAll')}</button>
@@ -11648,13 +12252,13 @@
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap sm:flex-nowrap items-start gap-2">
                 <span class="font-black text-xs text-slate-400 w-5 pt-2">${i + 1}.</span>
                 ${ImageHelper.thumbHtml(p.leftImg, `data-i="${i}" data-side="leftImg"`, '🖼️')}
-                <textarea rows="2" placeholder="Savol / Chap element (2 jumlagacha)" data-i="${i}" data-k="left" class="gm-mu-inp flex-1 min-w-[140px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-semibold text-sm resize-y leading-snug">${escHtml(p.left || '')}</textarea>
-                <button type="button" data-swap="${i}" title="Joyini almashtirish" class="gm-mu-swap btn-game px-2.5 py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-black text-sm shrink-0">⇄</button>
+                <textarea rows="2" placeholder="${uiT("Savol / Chap element (2 jumlagacha)")}" data-i="${i}" data-k="left" class="gm-mu-inp flex-1 min-w-[140px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-semibold text-sm resize-y leading-snug">${escHtml(p.left || '')}</textarea>
+                <button type="button" data-swap="${i}" title="${uiT("Joyini almashtirish")}" class="gm-mu-swap btn-game px-2.5 py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-black text-sm shrink-0">⇄</button>
                 ${ImageHelper.thumbHtml(p.rightImg, `data-i="${i}" data-side="rightImg"`, '🖼️')}
-                <textarea rows="3" placeholder="Javob / O'ng moslik (4 jumlagacha)" data-i="${i}" data-k="right" class="gm-mu-inp flex-[1.35] min-w-[170px] px-3 py-2 rounded-lg border border-emerald-300 bg-white font-semibold text-sm resize-y leading-snug">${escHtml(p.right || '')}</textarea>
+                <textarea rows="3" placeholder="${uiT("Javob / O'ng moslik (4 jumlagacha)")}" data-i="${i}" data-k="right" class="gm-mu-inp flex-[1.35] min-w-[170px] px-3 py-2 rounded-lg border border-emerald-300 bg-white font-semibold text-sm resize-y leading-snug">${escHtml(p.right || '')}</textarea>
                 <button data-del="${i}" class="gm-mu-del btn-game px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
               </div>
-            `).join('') + `<button id="gm-mu-add" ${data.length >= MAX_MATCHUP ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_MATCHUP ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${data.length >= MAX_MATCHUP ? `Maksimum ${MAX_MATCHUP} ta juftlik to'ldi` : `+ Yangi juftlik qo'shish (${data.length}/${MAX_MATCHUP})`}</button>`;
+            `).join('') + `<button id="gm-mu-add" ${data.length >= MAX_MATCHUP ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_MATCHUP ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${data.length >= MAX_MATCHUP ? uiT("Maksimum {n} ta to'ldi", { n: MAX_MATCHUP }) : `${uiT("+ Yangi juftlik qo'shish")} (${data.length}/${MAX_MATCHUP})`}</button>`;
 
             document.getElementById('gm-mu-swap-all').onclick = () => {
               data.forEach(p => {
@@ -11706,7 +12310,7 @@
             const limited = fresh.slice(0, MAX_FC);
             data.length = 0; limited.forEach(x => data.push(x));
             if (fresh.length > MAX_FC) {
-              showToast(`Maksimum ${MAX_FC} tagacha karta saqlandi (${fresh.length - MAX_FC} ta ortiqcha qator kiritilmadi).`, 'warn');
+              showToast(uiT("Maksimum {n} tagacha saqlandi ({m} ta ortiqcha qator kiritilmadi).", { n: MAX_FC, m: fresh.length - MAX_FC }), 'warn');
             }
             return limited.length;
           },
@@ -11719,7 +12323,7 @@
             host.innerHTML = `
               <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-black uppercase text-amber-900">🗂️ Karta rejimini tanlang:</span>
+                  <span class="text-xs font-black uppercase text-amber-900">${uiT('🗂️ Karta rejimini tanlang:')}</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-white border border-amber-200 text-xs font-black text-amber-800">${data.length} / ${MAX_FC} (min ${MIN_FC})</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -11734,14 +12338,14 @@
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap sm:flex-nowrap items-center gap-2">
                 <span class="font-black text-xs text-slate-400 w-5">${i + 1}.</span>
                 ${ImageHelper.thumbHtml(c.frontImg, `data-i="${i}" data-side="frontImg"`, '🖼️')}
-                <input type="text" value="${escHtml(c.front || '')}" placeholder="Old tomoni (Atama)" data-i="${i}" data-k="front" class="gm-fc-inp flex-1 min-w-[130px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                <input type="text" value="${escHtml(c.front || '')}" placeholder="${uiT("Old tomoni (Atama)")}" data-i="${i}" data-k="front" class="gm-fc-inp flex-1 min-w-[130px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                 ${!isSingle ? `
                   ${ImageHelper.thumbHtml(c.backImg, `data-i="${i}" data-side="backImg"`, '🖼️')}
-                  <input type="text" value="${escHtml(c.back || '')}" placeholder="Orqa tomoni (Ta'rif / javob)" data-i="${i}" data-k="back" class="gm-fc-inp flex-[1.3] min-w-[150px] px-3 py-2 rounded-lg border border-amber-300 bg-white text-sm" />
+                  <input type="text" value="${escHtml(c.back || '')}" placeholder="${uiT("Orqa tomoni (Ta'rif / javob)")}" data-i="${i}" data-k="back" class="gm-fc-inp flex-[1.3] min-w-[150px] px-3 py-2 rounded-lg border border-amber-300 bg-white text-sm" />
                 ` : ''}
                 <button data-del="${i}" ${data.length <= MIN_FC ? 'disabled' : ''} class="gm-fc-del btn-game px-3 py-2 text-xs ${data.length <= MIN_FC ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-rose-100 hover:bg-rose-200 text-rose-700'}">✕</button>
               </div>
-            `).join('') + `<button id="gm-fc-add" ${data.length >= MAX_FC ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_FC ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${data.length >= MAX_FC ? `Maksimum ${MAX_FC} ta karta to'ldi` : `+ Yangi karta qo'shish (${data.length}/${MAX_FC})`}</button>`;
+            `).join('') + `<button id="gm-fc-add" ${data.length >= MAX_FC ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_FC ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${data.length >= MAX_FC ? uiT("Maksimum {n} ta to'ldi", { n: MAX_FC }) : `${uiT("+ Yangi karta qo'shish")} (${data.length}/${MAX_FC})`}</button>`;
 
             const swapColsBtn = document.getElementById('gm-fc-swap-cols');
             if (swapColsBtn) {
@@ -11789,31 +12393,56 @@
             const limited = fresh.slice(0, MAX_MEM);
             data.length = 0; limited.forEach(x => data.push(x));
             if (fresh.length > MAX_MEM) {
-              showToast(`Maksimum ${MAX_MEM} ta juftlik (${MAX_MEM * 2} ta karta) saqlandi.`, 'warn');
+              showToast(uiT("Maksimum {n} ta saqlandi.", { n: MAX_MEM }), 'warn');
             }
             return limited.length;
           },
           renderEditor(host, data, rerender) {
             const MAX_MEM = 15;
             if (data.length > MAX_MEM) data.length = MAX_MEM;
+            const imgOnly = GameMenu.memoryEditorMode === 'image';
+            const memThumb = (url, attrs, side) => url
+              ? `<div class="relative shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border-2 border-purple-300 bg-white group">
+                   <img src="${url}" alt="" class="w-full h-full object-cover" />
+                   <button type="button" data-img-act="pick" ${attrs} class="absolute inset-0 bg-black/0 hover:bg-black/30 transition text-white text-xs font-black opacity-0 hover:opacity-100">${uiT('🖼️ Almashtirish')}</button>
+                   <button type="button" data-img-act="clear" ${attrs} class="absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-black shadow">✕</button>
+                 </div>`
+              : `<button type="button" data-img-act="pick" ${attrs} class="shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-xl border-2 border-dashed border-purple-300 bg-white hover:bg-purple-50 text-purple-700 text-[11px] font-black flex flex-col items-center justify-center gap-1">
+                   <span class="text-2xl">🖼️</span><span>${side}</span>
+                 </button>`;
             host.innerHTML = `
-              <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-between gap-2">
-                <span class="text-xs font-black uppercase text-purple-900">🃏 Parallel va Meridian juftliklari</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white border border-purple-200 text-xs font-black text-purple-800">${data.length} / ${MAX_MEM} juftlik (${data.length * 2} / ${MAX_MEM * 2} karta)</span>
+              <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-black uppercase text-purple-900">${uiT('🃏 Parallel va Meridian juftliklari')}</span>
+                <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-purple-200">
+                  <button id="gm-mem-mode-img" type="button" class="btn-game px-3 py-1.5 text-xs font-black ${imgOnly ? 'bg-purple-600 text-white shadow' : 'text-slate-700 hover:bg-purple-50'}">${uiT('🖼️ Faqat rasmli')}</button>
+                  <button id="gm-mem-mode-txt" type="button" class="btn-game px-3 py-1.5 text-xs font-black ${!imgOnly ? 'bg-purple-600 text-white shadow' : 'text-slate-700 hover:bg-purple-50'}">${uiT('🔤 Yozuv / Rasm')}</button>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-purple-200 text-xs font-black text-purple-800">${uiT('{n} / {m} juftlik ({c} / {d} karta)', { n: data.length, m: MAX_MEM, c: data.length * 2, d: MAX_MEM * 2 })}</span>
               </div>
-            ` + data.map((p, i) => `
+              <div class="text-[11px] font-bold text-slate-500 px-1">${imgOnly ? uiT("💡 Har bir kartaga rasm yuklang — o'yinda rasm kartani to'liq egallaydi.") : uiT("💡 Kartaga yozuv kiriting, xohlasangiz rasm ham qo'shing (rasm kartada katta ko'rinadi).")}</div>
+            ` + data.map((p, i) => imgOnly ? `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-3">
+                <span class="font-black text-xs text-slate-400 w-5">${i + 1}.</span>
+                ${memThumb(p.aImg, `data-i="${i}" data-side="aImg"`, uiT('1-karta'))}
+                <span class="font-black text-2xl text-purple-600">=</span>
+                ${memThumb(p.bImg, `data-i="${i}" data-side="bImg"`, uiT('2-karta (jufti)'))}
+                <button data-del="${i}" class="gm-mem-del btn-game ml-auto px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
+              </div>
+            ` : `
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap sm:flex-nowrap items-center gap-2">
                 <span class="font-black text-xs text-slate-400 w-5">${i + 1}.</span>
                 ${ImageHelper.thumbHtml(p.aImg, `data-i="${i}" data-side="aImg"`, '🖼️')}
-                <input type="text" value="${escHtml(p.a || '')}" placeholder="1-karta" data-i="${i}" data-k="a" class="gm-mem-inp flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                <input type="text" value="${escHtml(p.a || '')}" placeholder="${uiT("1-karta")}" data-i="${i}" data-k="a" class="gm-mem-inp flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                 <span class="font-black text-purple-600">=</span>
                 ${ImageHelper.thumbHtml(p.bImg, `data-i="${i}" data-side="bImg"`, '🖼️')}
-                <input type="text" value="${escHtml(p.b || '')}" placeholder="2-karta (jufti)" data-i="${i}" data-k="b" class="gm-mem-inp flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-purple-300 bg-white font-bold text-sm" />
+                <input type="text" value="${escHtml(p.b || '')}" placeholder="${uiT("2-karta (jufti)")}" data-i="${i}" data-k="b" class="gm-mem-inp flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-purple-300 bg-white font-bold text-sm" />
                 <button data-del="${i}" class="gm-mem-del btn-game px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
               </div>
-            `).join('') + `<button id="gm-mem-add" ${data.length >= MAX_MEM ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_MEM ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${data.length >= MAX_MEM ? `Maksimum ${MAX_MEM} ta juftlik (${MAX_MEM * 2} karta) to'ldi` : `+ Yangi juftlik qo'shish (${data.length}/${MAX_MEM})`}</button>`;
+            `).join('') + `<button id="gm-mem-add" ${data.length >= MAX_MEM ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_MEM ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${data.length >= MAX_MEM ? uiT("Maksimum {n} ta to'ldi", { n: MAX_MEM }) : `${uiT("+ Yangi juftlik qo'shish")} (${data.length}/${MAX_MEM})`}</button>`;
 
             host.querySelectorAll('.gm-mem-inp').forEach(el => el.oninput = () => { data[Number(el.dataset.i)][el.dataset.k] = el.value; });
+            document.getElementById('gm-mem-mode-img').onclick = () => { GameMenu.memoryEditorMode = 'image'; AudioEngine.click(); rerender(); };
+            document.getElementById('gm-mem-mode-txt').onclick = () => { GameMenu.memoryEditorMode = 'text'; AudioEngine.click(); rerender(); };
             host.querySelectorAll('[data-img-act]').forEach(el => el.onclick = () => {
               const i = Number(el.dataset.i), side = el.dataset.side;
               if (el.dataset.imgAct === 'clear') { data[i][side] = ''; rerender(); }
@@ -11859,14 +12488,14 @@
 
             host.innerHTML = `
               <div class="p-3 rounded-xl bg-cyan-50 border border-cyan-200 flex flex-wrap items-center gap-2">
-                <input id="gm-dg-title" type="text" value="${escHtml(data.title || '')}" placeholder="Sxema / xarita sarlavhasi..." class="flex-1 min-w-[180px] px-3 py-2 rounded-lg border border-cyan-300 bg-white font-bold text-sm" />
-                ${ImageHelper.thumbHtml(data.image, `data-dg-bg="1"`, '🗺️ Xarita / Rasm yuklash')}
+                <input id="gm-dg-title" type="text" value="${escHtml(data.title || '')}" placeholder="${uiT("Sxema / xarita sarlavhasi...")}" class="flex-1 min-w-[180px] px-3 py-2 rounded-lg border border-cyan-300 bg-white font-bold text-sm" />
+                ${ImageHelper.thumbHtml(data.image, `data-dg-bg="1"`, uiT('🗺️ Xarita / Rasm yuklash'))}
                 <span class="px-2.5 py-1 rounded-full bg-white border border-cyan-200 text-xs font-black text-cyan-800">${data.pins.length} / ${MAX_PINS}</span>
               </div>
 
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
                 <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-2.5 flex flex-col items-center gap-2">
-                  <div class="text-[11px] font-extrabold text-cyan-800">📍 Nuqta qo'shish uchun rasm / sxema ustiga bosing:</div>
+                  <div class="text-[11px] font-extrabold text-cyan-800">${uiT("📍 Nuqta qo'shish uchun rasm / sxema ustiga bosing:")}</div>
                   <div id="gm-dg-canvas" class="relative inline-flex items-center justify-center max-w-full cursor-crosshair select-none rounded-xl overflow-hidden border border-slate-200 bg-white">
                     ${data.image ? `
                       <img src="${data.image}" class="max-w-full max-h-[300px] object-contain pointer-events-none block" />
@@ -11883,11 +12512,11 @@
                   ${data.pins.map((p, i) => `
                     <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
                       <span class="w-6 h-6 rounded-full bg-cyan-600 text-white font-black text-xs flex items-center justify-center shrink-0">${p.id}</span>
-                      <input type="text" value="${escHtml(p.label || '')}" placeholder="Nuqta nomi..." data-i="${i}" class="gm-dg-lbl flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                      <input type="text" value="${escHtml(p.label || '')}" placeholder="${uiT("Nuqta nomi...")}" data-i="${i}" class="gm-dg-lbl flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                       <button type="button" data-del="${i}" class="gm-dg-del btn-game px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
                     </div>
                   `).join('')}
-                  <button id="gm-dg-add" type="button" ${data.pins.length >= MAX_PINS ? 'disabled' : ''} class="btn-game w-full py-2 border-2 border-dashed text-xs sm:text-sm ${data.pins.length >= MAX_PINS ? 'bg-slate-100 text-slate-400 border-slate-300' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">+ Yangi nuqta qo'shish (${data.pins.length}/${MAX_PINS})</button>
+                  <button id="gm-dg-add" type="button" ${data.pins.length >= MAX_PINS ? 'disabled' : ''} class="btn-game w-full py-2 border-2 border-dashed text-xs sm:text-sm ${data.pins.length >= MAX_PINS ? 'bg-slate-100 text-slate-400 border-slate-300' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${uiT("+ Yangi nuqta qo'shish")} (${data.pins.length}/${MAX_PINS})</button>
                 </div>
               </div>
             `;
@@ -11937,7 +12566,7 @@
             const recSz = GameEngines.getRecommendedWsSize(fresh);
             if (recSz > curRule.size) {
               data.size = recSz;
-              showToast(`So'zlar soni va uzunligiga mos ravishda setka ${recSz}×${recSz} ga o'tkazildi.`, 'info');
+              showToast(uiT("So'zlar soni va uzunligiga mos ravishda setka {s}×{s} ga o'tkazildi.", { s: recSz }), 'info');
             }
             return fresh.length;
           },
@@ -11961,9 +12590,9 @@
               <!-- 1. GRID SIZE SELECTOR (5 PROPORTIONAL OPTIONS) -->
               <div class="p-3 rounded-2xl bg-lime-50 border border-lime-200 flex flex-col gap-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-black uppercase text-lime-900">📐 Setka o'lchamini tanlang:</span>
+                  <span class="text-xs font-black uppercase text-lime-900">${uiT("📐 Setka o'lchamini tanlang:")}</span>
                   <span id="gm-ws-counter" class="px-3 py-1 rounded-full font-black text-xs border ${atLimit ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white text-lime-800 border-lime-300'}">
-                    Kiritildi: ${filledCount} / ${rule.maxWords} ta so'z
+                    ${uiT("Kiritildi: {n} / {m} ta so'z", { n: filledCount, m: rule.maxWords })}
                   </span>
                 </div>
 
@@ -11979,18 +12608,18 @@
                 <!-- 2. DYNAMIC PROPORTIONAL HINT BADGE -->
                 <div class="px-3 py-2 rounded-xl bg-white border border-lime-300 text-xs font-extrabold text-lime-900 flex items-center gap-2">
                   <span>💡</span>
-                  <span>${escHtml(rule.hint)}</span>
+                  <span>${escHtml(uiT("Tanlangan {s}x{s} setka uchun maksimum {w} ta so'z (har biri {a}–{b} harfdan iborat) kiritish mumkin.", { s: rule.size, w: rule.maxWords, a: rule.recMin, b: rule.recMax }))}</span>
                 </div>
 
                 <!-- 3. AUTOMATIC OVERFLOW / LENGTH CONFLICT WARNING -->
                 ${hasConflict ? `
                   <div class="p-2.5 rounded-xl bg-amber-50 border-2 border-amber-400 flex flex-wrap items-center justify-between gap-2">
                     <div class="text-xs font-extrabold text-amber-950">
-                      ⚠️ Tanlangan ${rule.size}x${rule.size} setkaga faqat dastlabki ${rule.maxWords} ta mos so'z (maksimum ${rule.maxLen} harfgacha) joylashtiriladi, qolganlari sig'maydi.
+                      ${escHtml(uiT("⚠️ Tanlangan {s}x{s} setkaga faqat dastlabki {w} ta mos so'z (maksimum {l} harfgacha) joylashtiriladi, qolganlari sig'maydi.", { s: rule.size, w: rule.maxWords, l: rule.maxLen }))}
                     </div>
                     ${recSize > rule.size ? `
                       <button id="gm-ws-autofit" type="button" class="btn-game px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs shadow-sm shrink-0">
-                        ✨ Setkani ${recSize}×${recSize} ga o'zgartirish
+                        ${escHtml(uiT("✨ Setkani {s}×{s} ga o'zgartirish", { s: recSize }))}
                       </button>
                     ` : ''}
                   </div>
@@ -12009,9 +12638,9 @@
                   return `
                     <div class="p-2 rounded-xl border flex items-center gap-2 ${rowCls}">
                       <span class="font-black text-xs w-6 text-center shrink-0 ${isOverCount ? 'text-rose-600' : 'text-slate-400'}">${i + 1}.</span>
-                      <input type="text" maxlength="${rule.maxLen}" value="${escHtml(w)}" placeholder="SO'Z (${rule.recMin}–${rule.recMax} harf)" data-i="${i}" class="gm-ws-inp uppercase flex-1 min-w-0 px-3 py-1.5 rounded-lg border ${isTooLong ? 'border-rose-400 bg-rose-50 text-rose-800' : 'border-slate-300 bg-white text-slate-900'} font-black text-sm focus:outline-none focus:border-lime-600" />
+                      <input type="text" maxlength="${rule.maxLen}" value="${escHtml(w)}" placeholder="${uiT("SO'Z ({a}–{b} harf)", { a: rule.recMin, b: rule.recMax })}" data-i="${i}" class="gm-ws-inp uppercase flex-1 min-w-0 px-3 py-1.5 rounded-lg border ${isTooLong ? 'border-rose-400 bg-rose-50 text-rose-800' : 'border-slate-300 bg-white text-slate-900'} font-black text-sm focus:outline-none focus:border-lime-600" />
                       <span data-len-badge="${i}" class="text-[10px] font-black px-1.5 py-0.5 rounded-md shrink-0 ${isTooLong ? 'bg-rose-600 text-white' : isOverCount ? 'bg-amber-200 text-amber-900' : 'bg-slate-200 text-slate-600'}">
-                        ${isOverCount ? "Sig'maydi" : `${cleanW.length}/${rule.maxLen}`}
+                        ${isOverCount ? uiT("Sig'maydi") : `${cleanW.length}/${rule.maxLen}`}
                       </span>
                       <button type="button" data-del="${i}" class="gm-ws-del btn-game px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs shrink-0">✕</button>
                     </div>
@@ -12020,7 +12649,7 @@
               </div>
 
               <button id="gm-ws-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">
-                ${atLimit ? `Limitga yetildi (${rule.maxWords} / ${rule.maxWords} ta so'z)` : `+ Yangi so'z qo'shish (${data.words.length} / ${rule.maxWords})`}
+                ${atLimit ? uiT("Limitga yetildi ({n} / {n} ta so'z)", { n: rule.maxWords }) : `${uiT("+ Yangi so'z qo'shish")} (${data.words.length} / ${rule.maxWords})`}
               </button>
             `;
 
@@ -12031,7 +12660,7 @@
               const over = data.words.filter(w => String(w || '').replace(/\s+/g, '').length > 0).length > nextRule.maxWords;
               const longW = data.words.some(w => String(w || '').replace(/\s+/g, '').length > nextRule.maxLen);
               if (over || longW) {
-                showToast(`Tanlangan ${nextRule.size}x${nextRule.size} setkaga faqat dastlabki ${nextRule.maxWords} ta mos so'z joylashtiriladi, qolganlari sig'maydi`, 'warn');
+                showToast(uiT("Tanlangan {s}x{s} setkaga faqat dastlabki {w} ta mos so'z joylashtiriladi, qolganlari sig'maydi", { s: nextRule.size, w: nextRule.maxWords }), 'warn');
               }
               AudioEngine.click();
               rerender();
@@ -12052,7 +12681,7 @@
                 let val = el.value.toUpperCase().replace(/\s+/g, '');
                 if (val.length > rule.maxLen) {
                   val = val.slice(0, rule.maxLen);
-                  showToast(`Ushbu ${rule.size}x${rule.size} setkada so'z uzunligi ${rule.maxLen} ta harfdan oshmasligi shart!`, 'warn');
+                  showToast(uiT("Ushbu {s}x{s} setkada so'z uzunligi {l} ta harfdan oshmasligi shart!", { s: rule.size, l: rule.maxLen }), 'warn');
                 }
                 el.value = val;
                 data.words[idx] = val;
@@ -12060,7 +12689,7 @@
                 // Live update counter & per-word length badge without losing focus
                 const cntNow = data.words.filter(w => String(w || '').trim().length > 0).length;
                 const ctr = document.getElementById('gm-ws-counter');
-                if (ctr) ctr.textContent = `Kiritildi: ${cntNow} / ${rule.maxWords} ta so'z`;
+                if (ctr) ctr.textContent = uiT("Kiritildi: {n} / {m} ta so'z", { n: cntNow, m: rule.maxWords });
                 const badge = host.querySelector(`[data-len-badge="${idx}"]`);
                 if (badge && idx < rule.maxWords) {
                   badge.textContent = `${val.length}/${rule.maxLen}`;
@@ -12094,7 +12723,7 @@
             const limited = fresh.slice(0, MAX_HM);
             data.length = 0; limited.forEach(x => data.push(x));
             if (fresh.length > MAX_HM) {
-              showToast(`Maksimum ${MAX_HM} tagacha savol saqlandi (${fresh.length - MAX_HM} ta ortiqcha qator kiritilmadi).`, 'warn');
+              showToast(uiT("Maksimum {n} tagacha saqlandi ({m} ta ortiqcha qator kiritilmadi).", { n: MAX_HM, m: fresh.length - MAX_HM }), 'warn');
             }
             return limited.length;
           },
@@ -12102,19 +12731,31 @@
             const MAX_HM = 20;
             if (data.length > MAX_HM) data.length = MAX_HM;
             const atLimit = data.length >= MAX_HM;
+            const hmLang = HANGMAN_KEYS[GameMenu.hangmanLang] ? GameMenu.hangmanLang : 'uzb';
             host.innerHTML = `
-              <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-between gap-2">
-                <span class="text-xs font-black uppercase text-sky-900">🐻‍❄️ Global isish savollari</span>
+              <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-black uppercase text-sky-900">${uiT('🐻‍❄️ Global isish savollari')}</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-white border border-sky-200 text-xs font-black text-sky-800">${data.length} / ${MAX_HM}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white border border-sky-200 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-black text-sky-900">${uiT('🔤 Alifbo (klaviatura harflari):')}</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-sky-50 p-1 rounded-xl border border-sky-200">
+                  ${['uzb', 'uzb_new', 'rus', 'eng'].map(lk => `
+                    <button type="button" data-hlk="${lk}" class="gm-hm-lang btn-game px-2.5 py-1.5 text-[11px] sm:text-xs font-black ${hmLang === lk ? 'bg-sky-600 text-white shadow' : 'text-slate-700 hover:bg-sky-100'}">${ALPHABET_LANG_CONFIG[lk].code}</button>
+                  `).join('')}
+                </div>
+                <div class="w-full flex flex-wrap gap-1">
+                  ${HANGMAN_KEYS[hmLang].map(k => `<span class="px-1.5 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-[11px] font-black text-sky-900">${escHtml(hangmanKeyLabel(k))}</span>`).join('')}
+                </div>
               </div>
             ` + data.map((it, i) => `
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap sm:flex-nowrap items-center gap-2">
                 <span class="font-black text-xs text-slate-400 w-5">${i + 1}.</span>
-                <input type="text" value="${escHtml(it.word || '')}" placeholder="YASHIRIN SO'Z" data-i="${i}" data-k="word" class="gm-hm-inp uppercase w-44 px-3 py-2 rounded-lg border border-sky-300 bg-white font-black text-sm" />
-                <input type="text" value="${escHtml(it.hint || '')}" placeholder="Ta'rif / maslahat matni..." data-i="${i}" data-k="hint" class="gm-hm-inp flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
+                <input type="text" value="${escHtml(it.word || '')}" placeholder="${uiT("YASHIRIN SO'Z")}" data-i="${i}" data-k="word" class="gm-hm-inp uppercase w-44 px-3 py-2 rounded-lg border border-sky-300 bg-white font-black text-sm" />
+                <input type="text" value="${escHtml(it.hint || '')}" placeholder="${uiT("Ta'rif / maslahat matni...")}" data-i="${i}" data-k="hint" class="gm-hm-inp flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
                 <button type="button" data-del="${i}" class="gm-hm-del btn-game px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
               </div>
-            `).join('') + `<button id="gm-hm-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? `Maksimum ${MAX_HM} ta savol to'ldi` : `+ Yangi so'z qo'shish (${data.length}/${MAX_HM})`}</button>`;
+            `).join('') + `<button id="gm-hm-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? uiT("Maksimum {n} ta to'ldi", { n: MAX_HM }) : `${uiT("+ Yangi so'z qo'shish")} (${data.length}/${MAX_HM})`}</button>`;
 
             host.querySelectorAll('.gm-hm-inp').forEach(el => el.oninput = () => {
               const k = el.dataset.k;
@@ -12122,6 +12763,7 @@
               data[Number(el.dataset.i)][k] = el.value;
             });
             host.querySelectorAll('.gm-hm-del').forEach(b => b.onclick = () => { data.splice(Number(b.dataset.del), 1); AudioEngine.click(); rerender(); });
+            host.querySelectorAll('.gm-hm-lang').forEach(b => b.onclick = () => { GameMenu.hangmanLang = b.dataset.hlk; AudioEngine.click(); rerender(); });
             document.getElementById('gm-hm-add').onclick = () => {
               if (data.length >= MAX_HM) return;
               data.push({ word: '', hint: '' });
@@ -12165,23 +12807,23 @@
             host.innerHTML = `
               <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-black uppercase text-slate-800">🧩 Geokrossvord shakli:</span>
+                  <span class="text-xs font-black uppercase text-slate-800">${uiT('🧩 Geokrossvord shakli:')}</span>
                   <div class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
-                    <button id="gm-cw-port" type="button" class="btn-game px-3 py-1.5 text-xs ${orient === 'portrait' ? 'bg-slate-800 text-white shadow' : 'text-slate-700 hover:bg-slate-100'}">📄 Kitob (Vertikal)</button>
-                    <button id="gm-cw-land" type="button" class="btn-game px-3 py-1.5 text-xs ${orient === 'landscape' ? 'bg-slate-800 text-white shadow' : 'text-slate-700 hover:bg-slate-100'}">🖼️ Albom (Gorizontal)</button>
+                    <button id="gm-cw-port" type="button" class="btn-game px-3 py-1.5 text-xs ${orient === 'portrait' ? 'bg-slate-800 text-white shadow' : 'text-slate-700 hover:bg-slate-100'}">${uiT('📄 Kitob (Vertikal)')}</button>
+                    <button id="gm-cw-land" type="button" class="btn-game px-3 py-1.5 text-xs ${orient === 'landscape' ? 'bg-slate-800 text-white shadow' : 'text-slate-700 hover:bg-slate-100'}">${uiT('🖼️ Albom (Gorizontal)')}</button>
                   </div>
                 </div>
                 <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-300 text-xs font-black text-slate-700">${data.entries.length} / ${MAX_CW}</span>
               </div>
-              <div class="text-xs font-bold text-slate-500 px-1">💡 Javob so'zi va uning ta'rifini kiriting — krossvord kataklari avtomatik kesishib joylashadi:</div>
+              <div class="text-xs font-bold text-slate-500 px-1">${uiT("💡 Javob so'zi va uning ta'rifini kiriting — krossvord kataklari avtomatik kesishib joylashadi:")}</div>
             ` + data.entries.map((e, i) => `
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap sm:flex-nowrap items-center gap-2">
                 <span class="font-black text-xs text-slate-400 w-5">${i + 1}.</span>
-                <input type="text" value="${escHtml(e.answer || '')}" placeholder="JAVOB SO'ZI" data-i="${i}" data-k="answer" class="gm-cw-inp uppercase w-40 px-3 py-2 rounded-lg border border-slate-400 bg-white font-black text-sm" />
-                <input type="text" value="${escHtml(e.clue || '')}" placeholder="Savol / ta'rif matni..." data-i="${i}" data-k="clue" class="gm-cw-inp flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
+                <input type="text" value="${escHtml(e.answer || '')}" placeholder="${uiT("JAVOB SO'ZI")}" data-i="${i}" data-k="answer" class="gm-cw-inp uppercase w-40 px-3 py-2 rounded-lg border border-slate-400 bg-white font-black text-sm" />
+                <input type="text" value="${escHtml(e.clue || '')}" placeholder="${uiT("Savol / ta'rif matni...")}" data-i="${i}" data-k="clue" class="gm-cw-inp flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
                 <button type="button" data-del="${i}" class="gm-cw-del btn-game px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
               </div>
-            `).join('') + `<button id="gm-cw-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? `Maksimum ${MAX_CW} ta so'z to'ldi` : `+ Yangi so'z va savol qo'shish (${data.entries.length}/${MAX_CW})`}</button>`;
+            `).join('') + `<button id="gm-cw-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? uiT("Maksimum {n} ta to'ldi", { n: MAX_CW }) : `${uiT("+ Yangi so'z va savol qo'shish")} (${data.entries.length}/${MAX_CW})`}</button>`;
 
             document.getElementById('gm-cw-port').onclick = () => { data.orientation = 'portrait'; AudioEngine.click(); rerender(); };
             document.getElementById('gm-cw-land').onclick = () => { data.orientation = 'landscape'; AudioEngine.click(); rerender(); };
@@ -12214,7 +12856,7 @@
             const limited = fresh.slice(0, MAX_TF);
             data.length = 0; limited.forEach(x => data.push(x));
             if (fresh.length > MAX_TF) {
-              showToast(`Maksimum ${MAX_TF} tagacha savol saqlandi (${fresh.length - MAX_TF} ta ortiqcha qator kiritilmadi).`, 'warn');
+              showToast(uiT("Maksimum {n} tagacha saqlandi ({m} ta ortiqcha qator kiritilmadi).", { n: MAX_TF, m: fresh.length - MAX_TF }), 'warn');
             }
             return limited.length;
           },
@@ -12224,7 +12866,7 @@
             const atLimit = data.length >= MAX_TF;
             host.innerHTML = `
               <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-between gap-2">
-                <span class="text-xs font-black uppercase text-teal-900">✓ Geodetektor savollari</span>
+                <span class="text-xs font-black uppercase text-teal-900">${uiT('✓ Geodetektor savollari')}</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-white border border-teal-200 text-xs font-black text-teal-800">${data.length} / ${MAX_TF}</span>
               </div>
             ` + data.map((it, i) => `
@@ -12232,14 +12874,14 @@
                 <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
                   <span class="font-black text-xs text-slate-400 w-5">${i + 1}.</span>
                   ${ImageHelper.thumbHtml(it.image, `data-i="${i}"`, '🖼️')}
-                  <input type="text" value="${escHtml(it.statement || '')}" placeholder="Tasdiq matni..." data-i="${i}" data-k="statement" class="gm-tf-inp flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                  <input type="text" value="${escHtml(it.statement || '')}" placeholder="${uiT("Tasdiq matni...")}" data-i="${i}" data-k="statement" class="gm-tf-inp flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                   <button type="button" data-i="${i}" data-val="true" class="gm-tf-tog px-3 py-2 rounded-lg font-black text-xs ${it.isTrue ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-600'}">✓ ${I18n.t('trueBtn')}</button>
                   <button type="button" data-i="${i}" data-val="false" class="gm-tf-tog px-3 py-2 rounded-lg font-black text-xs ${!it.isTrue ? 'bg-rose-600 text-white' : 'bg-white border border-slate-300 text-slate-600'}">✗ ${I18n.t('falseBtn')}</button>
                   <button type="button" data-del="${i}" class="gm-tf-del btn-game px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
                 </div>
-                <input type="text" value="${escHtml(it.explanation || '')}" placeholder="Nega? (Izoh — javobdan so'ng ko'rsatiladi)" data-i="${i}" data-k="explanation" class="gm-tf-inp w-full px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm" />
+                <input type="text" value="${escHtml(it.explanation || '')}" placeholder="${uiT("Nega? (Izoh — javobdan so'ng ko'rsatiladi)")}" data-i="${i}" data-k="explanation" class="gm-tf-inp w-full px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm" />
               </div>
-            `).join('') + `<button id="gm-tf-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? `Maksimum ${MAX_TF} ta savol to'ldi` : `+ Yangi tasdiq qo'shish (${data.length}/${MAX_TF})`}</button>`;
+            `).join('') + `<button id="gm-tf-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? uiT("Maksimum {n} ta to'ldi", { n: MAX_TF }) : `${uiT("+ Yangi tasdiq qo'shish")} (${data.length}/${MAX_TF})`}</button>`;
 
             host.querySelectorAll('.gm-tf-inp').forEach(el => el.oninput = () => { data[Number(el.dataset.i)][el.dataset.k] = el.value; });
             host.querySelectorAll('.gm-tf-tog').forEach(b => b.onclick = () => { data[Number(b.dataset.i)].isTrue = (b.dataset.val === 'true'); AudioEngine.click(); rerender(); });
@@ -12271,7 +12913,7 @@
             const limited = fresh.slice(0, MAX_RO);
             data.items = limited;
             if (fresh.length > MAX_RO) {
-              showToast(`Maksimum ${MAX_RO} tagacha element saqlandi (${fresh.length - MAX_RO} ta ortiqcha qator kiritilmadi).`, 'warn');
+              showToast(uiT("Maksimum {n} tagacha saqlandi ({m} ta ortiqcha qator kiritilmadi).", { n: MAX_RO, m: fresh.length - MAX_RO }), 'warn');
             }
             return limited.length;
           },
@@ -12286,24 +12928,24 @@
             host.innerHTML = `
               <div class="p-3 rounded-xl bg-violet-50 border border-violet-200 flex flex-col gap-1.5">
                 <div class="flex items-center justify-between gap-2">
-                  <label class="text-xs font-black uppercase text-violet-800">Topshiriq sharti</label>
+                  <label class="text-xs font-black uppercase text-violet-800">${uiT('Topshiriq sharti')}</label>
                   <span class="px-2.5 py-0.5 rounded-full bg-white border border-violet-200 text-xs font-black text-violet-800">${data.items.length} / ${MAX_RO}</span>
                 </div>
-                <input id="gm-ro-prompt" type="text" value="${escHtml(data.prompt || '')}" placeholder="Tartiblash qoidasini yozing..." class="w-full px-3 py-2 rounded-lg border border-violet-300 bg-white font-bold text-sm" />
+                <input id="gm-ro-prompt" type="text" value="${escHtml(data.prompt || '')}" placeholder="${uiT("Tartiblash qoidasini yozing...")}" class="w-full px-3 py-2 rounded-lg border border-violet-300 bg-white font-bold text-sm" />
               </div>
-              <div class="text-xs font-bold text-slate-500 px-1">✋ Elementlarni to'g'ri tartibda (yuqoridan pastga) kiriting — joyini almashtirish uchun sichqoncha bilan bosib ko'taring yoki tushiring:</div>
+              <div class="text-xs font-bold text-slate-500 px-1">${uiT("✋ Elementlarni to'g'ri tartibda (yuqoridan pastga) kiriting — joyini almashtirish uchun sichqoncha bilan bosib ko'taring yoki tushiring:")}</div>
               <div id="gm-ro-list" class="flex flex-col gap-2">
                 ${data.items.map((it, i) => `
                   <div data-i="${i}" class="gm-ro-row p-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 hover:border-violet-300 flex items-center gap-2 transition select-none">
-                    <span class="gm-ro-handle cursor-grab active:cursor-grabbing px-1.5 py-1.5 rounded-lg bg-slate-200/80 hover:bg-violet-100 text-slate-500 hover:text-violet-700 font-black text-sm leading-none shrink-0" style="touch-action:none;" title="Sudrab joyini almashtirish">⋮⋮</span>
+                    <span class="gm-ro-handle cursor-grab active:cursor-grabbing px-1.5 py-1.5 rounded-lg bg-slate-200/80 hover:bg-violet-100 text-slate-500 hover:text-violet-700 font-black text-sm leading-none shrink-0" style="touch-action:none;" title="${uiT("Sudrab joyini almashtirish")}">⋮⋮</span>
                     <span class="gm-ro-num cursor-grab active:cursor-grabbing w-7 h-7 rounded-lg bg-violet-600 text-white font-black text-xs flex items-center justify-center shrink-0" style="touch-action:none;">${i + 1}</span>
                     ${ImageHelper.thumbHtml(it.image, `data-i="${i}"`, '🖼️')}
-                    <input type="text" value="${escHtml(it.text || '')}" placeholder="${i + 1}-o'rindagi element" data-i="${i}" class="gm-ro-inp flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                    <input type="text" value="${escHtml(it.text || '')}" placeholder="${uiT("{n}-o'rindagi element", { n: i + 1 })}" data-i="${i}" class="gm-ro-inp flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                     <button type="button" data-del="${i}" class="gm-ro-del btn-game px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs shrink-0">✕</button>
                   </div>
                 `).join('')}
               </div>
-              <button id="gm-ro-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? `Maksimum ${MAX_RO} ta element to'ldi` : `+ Yangi element qo'shish (${data.items.length}/${MAX_RO})`}</button>
+              <button id="gm-ro-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? uiT("Maksimum {n} ta to'ldi", { n: MAX_RO }) : `${uiT("+ Yangi element qo'shish")} (${data.items.length}/${MAX_RO})`}</button>
             `;
 
             host.scrollTop = savedScrollTop;
@@ -12443,7 +13085,7 @@
               })).filter(x => x.text.trim());
               if (!fresh.length) return 0;
               data.gapfill = fresh.slice(0, MAX_UJ);
-              if (fresh.length > MAX_UJ) showToast(`Maksimum ${MAX_UJ} ta savol saqlandi.`, 'warn');
+              if (fresh.length > MAX_UJ) showToast(uiT("Maksimum {n} ta saqlandi.", { n: MAX_UJ }), 'warn');
               return data.gapfill.length;
             }
             const fresh = rows.map(r => {
@@ -12453,7 +13095,7 @@
             }).filter(x => x.correct.length >= 2);
             if (!fresh.length) return 0;
             data.words = fresh.slice(0, MAX_UJ);
-            if (fresh.length > MAX_UJ) showToast(`Maksimum ${MAX_UJ} ta savol saqlandi.`, 'warn');
+            if (fresh.length > MAX_UJ) showToast(uiT("Maksimum {n} ta saqlandi.", { n: MAX_UJ }), 'warn');
             return data.words.length;
           },
           renderEditor(host, data, rerender) {
@@ -12469,7 +13111,7 @@
             host.innerHTML = `
               <div class="p-3 rounded-xl bg-orange-50 border border-orange-200 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-black uppercase text-orange-900">🧩 Pangeya rejimini tanlang:</span>
+                  <span class="text-xs font-black uppercase text-orange-900">${uiT('🧩 Pangeya rejimini tanlang:')}</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-white border border-orange-200 text-xs font-black text-orange-800">${curList.length} / ${MAX_UJ}</span>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-xl border border-orange-200">
@@ -12478,31 +13120,31 @@
                 </div>
               </div>
               ${isGap ? `
-                <div class="text-xs font-bold text-slate-500 px-1">💡 Bo'sh qolishi kerak bo'lgan so'zlarni <b>[kvadrat qavs]</b> ichiga yozing (masalan: <i>Poytaxt [Toshkent] shahri</i>):</div>
+                <div class="text-xs font-bold text-slate-500 px-1">${uiT("💡 Bo'sh qolishi kerak bo'lgan so'zlarni <b>[kvadrat qavs]</b> ichiga yozing (masalan: <i>Poytaxt [Toshkent] shahri</i>):")}</div>
                 ${data.gapfill.map((it, i) => `
                   <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
                     <div class="flex items-center gap-2">
                       <span class="font-black text-xs text-slate-400 w-5">${i + 1}.</span>
-                      <input type="text" value="${escHtml(it.hint || '')}" placeholder="Sarlavha / maslahat..." data-i="${i}" data-k="hint" class="gm-ujg-inp flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                      <input type="text" value="${escHtml(it.hint || '')}" placeholder="${uiT("Sarlavha / maslahat...")}" data-i="${i}" data-k="hint" class="gm-ujg-inp flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                       <button type="button" data-del="${i}" class="gm-ujg-del btn-game px-3 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
                     </div>
-                    <textarea rows="2" placeholder="Matn ichida [yashirin so'z] shaklida yozing..." data-i="${i}" data-k="text" class="gm-ujg-inp w-full px-3 py-2 rounded-lg border border-orange-300 bg-white text-sm resize-y">${escHtml(it.text || '')}</textarea>
+                    <textarea rows="2" placeholder="${uiT("Matn ichida [yashirin so'z] shaklida yozing...")}" data-i="${i}" data-k="text" class="gm-ujg-inp w-full px-3 py-2 rounded-lg border border-orange-300 bg-white text-sm resize-y">${escHtml(it.text || '')}</textarea>
                   </div>
                 `).join('')}
-                <button id="gm-ujg-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? `Maksimum ${MAX_UJ} ta savol to'ldi` : `+ Yangi matn qo'shish (${data.gapfill.length}/${MAX_UJ})`}</button>
+                <button id="gm-ujg-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? uiT("Maksimum {n} ta to'ldi", { n: MAX_UJ }) : `${uiT("+ Yangi matn qo'shish")} (${data.gapfill.length}/${MAX_UJ})`}</button>
               ` : `
-                <div class="text-xs font-bold text-slate-500 px-1">💡 To'g'ri gapni yozing — o'yin paytida so'zlar avtomatik aralashtiriladi:</div>
+                <div class="text-xs font-bold text-slate-500 px-1">${uiT("💡 To'g'ri gapni yozing — o'yin paytida so'zlar avtomatik aralashtiriladi:")}</div>
                 ${data.words.map((it, i) => `
                   <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
                     <div class="flex items-center gap-2">
                       <span class="font-black text-xs text-slate-400 w-5">${i + 1}.</span>
-                      <input type="text" value="${escHtml(it.hint || '')}" placeholder="Maslahat / mavzu..." data-i="${i}" class="gm-ujw-hint flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-xs sm:text-sm" />
+                      <input type="text" value="${escHtml(it.hint || '')}" placeholder="${uiT("Maslahat / mavzu...")}" data-i="${i}" class="gm-ujw-hint flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-xs sm:text-sm" />
                       <button type="button" data-del="${i}" class="gm-ujw-del btn-game px-3 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
                     </div>
-                    <input type="text" value="${escHtml((it.correct || []).join(' '))}" placeholder="To'g'ri gapni bo'sh joy bilan yozing..." data-i="${i}" class="gm-ujw-sent w-full px-3 py-2 rounded-lg border border-orange-300 bg-white font-bold text-sm" />
+                    <input type="text" value="${escHtml((it.correct || []).join(' '))}" placeholder="${uiT("To'g'ri gapni bo'sh joy bilan yozing...")}" data-i="${i}" class="gm-ujw-sent w-full px-3 py-2 rounded-lg border border-orange-300 bg-white font-bold text-sm" />
                   </div>
                 `).join('')}
-                <button id="gm-ujw-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? `Maksimum ${MAX_UJ} ta savol to'ldi` : `+ Yangi gap qo'shish (${data.words.length}/${MAX_UJ})`}</button>
+                <button id="gm-ujw-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atLimit ? uiT("Maksimum {n} ta to'ldi", { n: MAX_UJ }) : `${uiT("+ Yangi gap qo'shish")} (${data.words.length}/${MAX_UJ})`}</button>
               `}
             `;
 
@@ -12588,7 +13230,7 @@
             host.innerHTML = `
               <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-black uppercase text-blue-900">🧭 Alifbo tili (harfni o'chirish / o'zgartirish mumkin):</span>
+                  <span class="text-xs font-black uppercase text-blue-900">${uiT("🧭 Alifbo tili (harfni o'chirish / o'zgartirish mumkin):")}</span>
                   <span id="gm-ab-cnt" class="px-2.5 py-0.5 rounded-full bg-white border border-blue-200 text-xs font-black text-blue-800">${filledCnt} / ${data.length}</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -12597,17 +13239,17 @@
                       <button type="button" data-lk="${lk}" class="gm-ab-lang btn-game px-2.5 py-1.5 text-[11px] sm:text-xs font-black ${curLang === lk ? 'bg-blue-600 text-white shadow' : 'text-slate-700 hover:bg-blue-50'}">${ALPHABET_LANG_CONFIG[lk].code}</button>
                     `).join('')}
                   </div>
-                  <button id="gm-ab-restore" type="button" title="Tanlangan til alifbosini to'liq tiklash" class="btn-game px-2.5 py-1.5 bg-white hover:bg-blue-100 text-blue-800 border border-blue-200 text-[11px] font-extrabold">↻ Tiklash</button>
+                  <button id="gm-ab-restore" type="button" title="${uiT("Tanlangan til alifbosini to'liq tiklash")}" class="btn-game px-2.5 py-1.5 bg-white hover:bg-blue-100 text-blue-800 border border-blue-200 text-[11px] font-extrabold">${uiT('↻ Tiklash')}</button>
                 </div>
               </div>
 
               <!-- Multi-Select & Mouse Drag-Select Bar for Batch Letter Deletion -->
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2 select-none">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-[11px] font-extrabold text-slate-600">🖱️ Sichqonchani bosib yurgazib bir nechta harfni tanlang va birdaniga o'chiring:</span>
+                  <span class="text-[11px] font-extrabold text-slate-600">${uiT("🖱️ Sichqonchani bosib yurgazib bir nechta harfni tanlang va birdaniga o'chiring:")}</span>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <button id="gm-ab-selall" type="button" class="btn-game px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-extrabold">${selCnt === data.length && data.length > 0 ? 'Bekor qilish' : 'Barchasini tanlash'}</button>
-                    <button id="gm-ab-del-sel" type="button" ${selCnt === 0 ? 'disabled' : ''} class="btn-game px-3 py-1 text-[11px] font-black transition ${selCnt > 0 ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">🗑 Tanlanganlarni o'chirish (${selCnt})</button>
+                    <button id="gm-ab-selall" type="button" class="btn-game px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-extrabold">${selCnt === data.length && data.length > 0 ? uiT('Bekor qilish') : uiT('Barchasini tanlash')}</button>
+                    <button id="gm-ab-del-sel" type="button" ${selCnt === 0 ? 'disabled' : ''} class="btn-game px-3 py-1 text-[11px] font-black transition ${selCnt > 0 ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">${uiT("🗑 Tanlanganlarni o'chirish ({n})", { n: selCnt })}</button>
                   </div>
                 </div>
                 <div id="gm-ab-chip-strip" class="flex flex-wrap gap-1.5" style="touch-action:none;">
@@ -12622,16 +13264,16 @@
               const isSel = GameMenu._abSelected.has(i);
               return `
               <div data-row-i="${i}" class="gm-ab-row p-2.5 rounded-xl border flex flex-wrap sm:flex-nowrap items-center gap-2 transition ${isSel ? 'bg-rose-50/80 border-rose-300' : 'bg-slate-50 border-slate-200'}">
-                <button type="button" data-sel-i="${i}" title="Tanlash (yoki sichqonchani yurgazib belgilash)" class="gm-ab-row-chk w-6 h-6 rounded-md border-2 flex items-center justify-center text-xs font-black shrink-0 cursor-pointer select-none transition ${isSel ? 'bg-rose-600 border-rose-700 text-white' : 'bg-white border-slate-300 text-transparent hover:border-rose-400'}">✓</button>
-                <input type="text" maxlength="2" value="${escHtml(String(it.letter || '').toUpperCase().slice(0, 2))}" placeholder="?" title="Harfni o'zgartirish (1–2 ta bosh harf)" data-i="${i}" class="gm-ab-ltr uppercase w-12 h-9 rounded-xl bg-blue-600 focus:bg-blue-700 text-white text-center font-black text-sm border-2 border-blue-400 focus:border-amber-300 focus:outline-none shrink-0" />
+                <button type="button" data-sel-i="${i}" title="${uiT("Tanlash (yoki sichqonchani yurgazib belgilash)")}" class="gm-ab-row-chk w-6 h-6 rounded-md border-2 flex items-center justify-center text-xs font-black shrink-0 cursor-pointer select-none transition ${isSel ? 'bg-rose-600 border-rose-700 text-white' : 'bg-white border-slate-300 text-transparent hover:border-rose-400'}">✓</button>
+                <input type="text" maxlength="2" value="${escHtml(String(it.letter || '').toUpperCase().slice(0, 2))}" placeholder="?" title="${uiT("Harfni o'zgartirish (1–2 ta bosh harf)")}" data-i="${i}" class="gm-ab-ltr uppercase w-12 h-9 rounded-xl bg-blue-600 focus:bg-blue-700 text-white text-center font-black text-sm border-2 border-blue-400 focus:border-amber-300 focus:outline-none shrink-0" />
                 ${ImageHelper.thumbHtml(it.image, `data-i="${i}"`, '🖼️')}
-                <input type="text" value="${escHtml(it.clue || '')}" placeholder="Savol / ta'rif..." data-i="${i}" data-k="clue" class="gm-ab-inp flex-[1.5] min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
-                <input type="text" value="${escHtml(it.answer || '')}" placeholder="Javob (${escHtml(String(it.letter || '?').toUpperCase().slice(0, 2))}...)" data-i="${i}" data-k="answer" class="gm-ab-inp flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-emerald-300 bg-white font-bold text-sm" />
-                <button type="button" data-del="${i}" ${data.length <= 1 ? 'disabled' : ''} title="Harfni o'chirish" class="gm-ab-del btn-game px-2.5 py-2 text-xs shrink-0 ${data.length <= 1 ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-rose-100 hover:bg-rose-200 text-rose-700'}">✕</button>
+                <input type="text" value="${escHtml(it.clue || '')}" placeholder="${uiT("Savol / ta'rif...")}" data-i="${i}" data-k="clue" class="gm-ab-inp flex-[1.5] min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm" />
+                <input type="text" value="${escHtml(it.answer || '')}" placeholder="${escHtml(uiT('Javob ({l}...)', { l: String(it.letter || '?').toUpperCase().slice(0, 2) }))}" data-i="${i}" data-k="answer" class="gm-ab-inp flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-emerald-300 bg-white font-bold text-sm" />
+                <button type="button" data-del="${i}" ${data.length <= 1 ? 'disabled' : ''} title="${uiT("Harfni o'chirish")}" class="gm-ab-del btn-game px-2.5 py-2 text-xs shrink-0 ${data.length <= 1 ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-rose-100 hover:bg-rose-200 text-rose-700'}">✕</button>
               </div>
             `;
             }).join('') + `
-              <button id="gm-ab-add" type="button" ${data.length >= MAX_LETTERS ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_LETTERS ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">+ Yangi harf qo'shish (${data.length}/${MAX_LETTERS})</button>
+              <button id="gm-ab-add" type="button" ${data.length >= MAX_LETTERS ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.length >= MAX_LETTERS ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${uiT("+ Yangi harf qo'shish")} (${data.length}/${MAX_LETTERS})</button>
             `;
 
             const updateCounter = () => {
@@ -12644,12 +13286,12 @@
               const delSelBtn = document.getElementById('gm-ab-del-sel');
               if (delSelBtn) {
                 delSelBtn.disabled = cnt === 0;
-                delSelBtn.textContent = `🗑 Tanlanganlarni o'chirish (${cnt})`;
+                delSelBtn.textContent = uiT("🗑 Tanlanganlarni o'chirish ({n})", { n: cnt });
                 delSelBtn.className = `btn-game px-3 py-1 text-[11px] font-black transition ${cnt > 0 ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`;
               }
               const selAllBtn = document.getElementById('gm-ab-selall');
               if (selAllBtn) {
-                selAllBtn.textContent = (cnt === data.length && data.length > 0) ? 'Bekor qilish' : 'Barchasini tanlash';
+                selAllBtn.textContent = (cnt === data.length && data.length > 0) ? uiT('Bekor qilish') : uiT('Barchasini tanlash');
               }
               host.querySelectorAll('.gm-ab-chip').forEach(ch => {
                 const idx = Number(ch.dataset.selI);
@@ -12739,7 +13381,7 @@
               toRemove.forEach(idx => data.splice(idx, 1));
               GameMenu._abSelected.clear();
               AudioEngine.click();
-              showToast(`${toRemove.length} ta harf o'chirildi`, 'info');
+              showToast(uiT("{n} ta harf o'chirildi", { n: toRemove.length }), 'info');
               rerender();
             };
 
@@ -12780,7 +13422,7 @@
                 data[idx].letter = val;
                 el.classList.toggle('!bg-rose-600', isDup);
                 el.classList.toggle('!border-rose-300', isDup);
-                if (isDup) showToast(`"${val}" harfi ro'yxatda allaqachon mavjud!`, 'warn');
+                if (isDup) showToast(uiT('"{v}" harfi ro\'yxatda allaqachon mavjud!', { v: val }), 'warn');
                 const chip = host.querySelector(`.gm-ab-chip[data-sel-i="${idx}"]`);
                 if (chip) chip.textContent = val || '?';
                 const ansEl = host.querySelector(`.gm-ab-inp[data-i="${idx}"][data-k="answer"]`);
@@ -12869,7 +13511,7 @@
             host.innerHTML = `
               <div class="p-3 rounded-xl bg-pink-50 border border-pink-200 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-black uppercase text-pink-900">🗂️ Geoklassifikatsiya (${data.items.length} / ${MAX_TOTAL})</span>
+                  <span class="text-xs font-black uppercase text-pink-900">${uiT('🗂️ Geoklassifikatsiya ({n} / {m})', { n: data.items.length, m: MAX_TOTAL })}</span>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-xl border border-pink-200">
                   <button id="gm-gr-cards" type="button" class="btn-game px-3 py-1 text-xs ${!isTable ? 'bg-pink-600 text-white shadow' : 'text-slate-700'}">${I18n.t('gm.groupsModeCards')}</button>
@@ -12881,13 +13523,13 @@
                 ${data.categories.map((cat, gi) => `
                   <div class="p-2.5 rounded-xl bg-pink-50/60 border border-pink-200 flex items-center gap-2">
                     ${ImageHelper.thumbHtml(data.categoryImages[gi], `data-gi="${gi}"`, '🖼️')}
-                    <input type="text" value="${escHtml(cat)}" placeholder="${gi + 1}-guruh nomi" data-gi="${gi}" class="gm-gr-cat flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-pink-300 bg-white font-black text-xs sm:text-sm text-pink-900" />
+                    <input type="text" value="${escHtml(cat)}" placeholder="${uiT('{n}-guruh nomi', { n: gi + 1 })}" data-gi="${gi}" class="gm-gr-cat flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-pink-300 bg-white font-black text-xs sm:text-sm text-pink-900" />
                     <span data-gcnt="${gi}" class="px-2 py-0.5 rounded-full bg-white border border-pink-200 text-[11px] font-black text-pink-700 shrink-0">${groupCounts[gi]}/${MAX_PER_GROUP}</span>
                     ${data.categories.length > 2 ? `<button type="button" data-delg="${gi}" class="gm-gr-delg px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-black shrink-0">✕</button>` : ''}
                   </div>
                 `).join('')}
                 ${data.categories.length < MAX_GROUPS ? `
-                  <button id="gm-gr-addg" type="button" class="btn-game p-2.5 rounded-xl border-2 border-dashed border-pink-300 bg-white hover:bg-pink-50 text-pink-700 text-xs font-black">+ Guruh qo'shish (${data.categories.length}/${MAX_GROUPS})</button>
+                  <button id="gm-gr-addg" type="button" class="btn-game p-2.5 rounded-xl border-2 border-dashed border-pink-300 bg-white hover:bg-pink-50 text-pink-700 text-xs font-black">${uiT("+ Guruh qo'shish")} (${data.categories.length}/${MAX_GROUPS})</button>
                 ` : ''}
               </div>
 
@@ -12895,7 +13537,7 @@
                 ${data.items.map((it, i) => `
                   <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap sm:flex-nowrap items-center gap-2">
                     <span class="font-black text-xs text-slate-400 w-5">${i + 1}.</span>
-                    <input type="text" value="${escHtml(it.text || '')}" placeholder="Element nomi..." data-i="${i}" class="gm-gr-it flex-1 min-w-[150px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                    <input type="text" value="${escHtml(it.text || '')}" placeholder="${uiT("Element nomi...")}" data-i="${i}" class="gm-gr-it flex-1 min-w-[150px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                     <select data-i="${i}" class="gm-gr-sel px-3 py-1.5 rounded-lg border border-pink-300 bg-white font-extrabold text-xs sm:text-sm text-pink-900">
                       ${data.categories.map((c, gi) => `<option value="${gi}" ${Number(it.group) === gi ? 'selected' : ''}>${escHtml(c || `${gi + 1}-guruh`)}</option>`).join('')}
                     </select>
@@ -12903,7 +13545,7 @@
                   </div>
                 `).join('')}
               </div>
-              <button id="gm-gr-add" type="button" ${data.items.length >= MAX_TOTAL ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.items.length >= MAX_TOTAL ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">+ Yangi element qo'shish (${data.items.length}/${MAX_TOTAL})</button>
+              <button id="gm-gr-add" type="button" ${data.items.length >= MAX_TOTAL ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${data.items.length >= MAX_TOTAL ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${uiT("+ Yangi element qo'shish")} (${data.items.length}/${MAX_TOTAL})</button>
             `;
 
             document.getElementById('gm-gr-cards').onclick = () => { GameMenu.groupsEditorMode = 'cards'; AudioEngine.click(); rerender(); };
@@ -12952,7 +13594,7 @@
               const nextGrp = Number(sel.value);
               const cntInTarget = data.items.filter((x, j) => j !== idx && Number(x.group) === nextGrp).length;
               if (cntInTarget >= MAX_PER_GROUP) {
-                showToast(`Har bir guruhga maksimum ${MAX_PER_GROUP} ta so'z qo'shish mumkin!`, 'warn');
+                showToast(uiT("Har bir guruhga maksimum {n} ta so'z qo'shish mumkin!", { n: MAX_PER_GROUP }), 'warn');
                 sel.value = String(data.items[idx].group);
                 return;
               }
@@ -13000,19 +13642,19 @@
 
             host.innerHTML = `
               <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-between gap-2">
-                <input id="gm-tl-title" type="text" value="${escHtml(data.title || '')}" placeholder="Xronologiya sarlavhasi..." class="flex-1 px-3 py-1.5 rounded-lg border border-sky-300 bg-white font-bold text-sm" />
+                <input id="gm-tl-title" type="text" value="${escHtml(data.title || '')}" placeholder="${uiT("Xronologiya sarlavhasi...")}" class="flex-1 px-3 py-1.5 rounded-lg border border-sky-300 bg-white font-bold text-sm" />
                 <span class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-xs font-black text-sky-800">${data.events.length} / ${MAX_TL}</span>
               </div>
               ${data.events.map((ev, i) => `
                 <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap sm:flex-nowrap items-center gap-2">
                   <span class="font-black text-xs text-slate-400 w-5">${i + 1}.</span>
-                  <input type="text" value="${escHtml(ev.year || '')}" placeholder="Yil / Sana" data-i="${i}" data-k="year" class="gm-tl-inp w-28 px-3 py-2 rounded-lg border border-amber-400 bg-white font-black text-sm text-center" />
+                  <input type="text" value="${escHtml(ev.year || '')}" placeholder="${uiT("Yil / Sana")}" data-i="${i}" data-k="year" class="gm-tl-inp w-28 px-3 py-2 rounded-lg border border-amber-400 bg-white font-black text-sm text-center" />
                   ${ImageHelper.thumbHtml(ev.image, `data-i="${i}"`, '🖼️')}
-                  <input type="text" value="${escHtml(ev.label || '')}" placeholder="Voqea tavsifi..." data-i="${i}" data-k="label" class="gm-tl-inp flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                  <input type="text" value="${escHtml(ev.label || '')}" placeholder="${uiT("Voqea tavsifi...")}" data-i="${i}" data-k="label" class="gm-tl-inp flex-1 min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                   <button type="button" data-del="${i}" class="gm-tl-del btn-game px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
                 </div>
               `).join('')}
-              <button id="gm-tl-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">+ Yangi voqea qo'shish (${data.events.length}/${MAX_TL})</button>
+              <button id="gm-tl-add" type="button" ${atLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${uiT("+ Yangi voqea qo'shish")} (${data.events.length}/${MAX_TL})</button>
             `;
 
             document.getElementById('gm-tl-title').oninput = (e) => { data.title = e.target.value; };
@@ -13061,7 +13703,7 @@
               })
             }));
             if (bodyRows.length > MAX_ROWS) {
-              showToast(`Maksimum ${MAX_ROWS} tagacha qator saqlandi (${bodyRows.length - MAX_ROWS} ta ortiqcha qator kiritilmadi).`, 'warn');
+              showToast(uiT("Maksimum {n} tagacha saqlandi ({m} ta ortiqcha qator kiritilmadi).", { n: MAX_ROWS, m: bodyRows.length - MAX_ROWS }), 'warn');
             }
             return data.rows.length;
           },
@@ -13081,15 +13723,15 @@
 
             host.innerHTML = `
               <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
-                <input id="gm-ft-title" type="text" value="${escHtml(data.title || '')}" placeholder="Jadval sarlavhasi..." class="flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-bold text-sm" />
+                <input id="gm-ft-title" type="text" value="${escHtml(data.title || '')}" placeholder="${uiT("Jadval sarlavhasi...")}" class="flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-bold text-sm" />
                 <div class="grid grid-cols-2 gap-1 bg-white p-1 rounded-xl border border-emerald-200">
                   <button id="gm-ft-drag" type="button" class="btn-game px-3 py-1 text-xs ${!isTyping ? 'bg-emerald-600 text-white shadow' : 'text-slate-700'}">${I18n.t('gm.ftModeDrag')}</button>
                   <button id="gm-ft-type" type="button" class="btn-game px-3 py-1 text-xs ${isTyping ? 'bg-emerald-600 text-white shadow' : 'text-slate-700'}">${I18n.t('gm.ftModeType')}</button>
                 </div>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-xs font-black text-emerald-800">${data.rows.length} / ${MAX_ROWS} qator</span>
-                <button id="gm-ft-addcol" type="button" ${data.headers.length >= 10 ? 'disabled' : ''} class="btn-game px-3 py-1.5 bg-emerald-600 text-white text-xs disabled:opacity-40">+ Ustun (${data.headers.length}/10)</button>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-xs font-black text-emerald-800">${uiT('{n} / {m} qator', { n: data.rows.length, m: MAX_ROWS })}</span>
+                <button id="gm-ft-addcol" type="button" ${data.headers.length >= 10 ? 'disabled' : ''} class="btn-game px-3 py-1.5 bg-emerald-600 text-white text-xs disabled:opacity-40">${uiT("+ Ustun")} (${data.headers.length}/10)</button>
               </div>
-              <div class="text-xs font-bold text-slate-500 px-1">💡 Har bir katak yonidagi <b>?</b> tugmasini bosib uni <b>bo'sh (topiladigan)</b> katakka aylantiring:</div>
+              <div class="text-xs font-bold text-slate-500 px-1">${uiT("💡 Har bir katak yonidagi <b>?</b> tugmasini bosib uni <b>bo'sh (topiladigan)</b> katakka aylantiring:")}</div>
               <div class="overflow-x-auto bg-slate-50 rounded-xl border border-slate-200 p-2">
                 <table class="w-full border-collapse">
                   <thead>
@@ -13116,8 +13758,8 @@
                           return `
                             <td class="p-1">
                               <div class="flex items-center gap-1">
-                                <input type="text" value="${escHtml(val)}" data-ri="${ri}" data-ci="${ci}" placeholder="${isBlank ? 'Javob...' : 'Matn...'}" class="gm-ft-cell w-full px-2 py-1.5 rounded-lg border text-xs font-semibold ${isBlank ? 'border-amber-400 bg-amber-50 text-amber-950' : 'border-slate-300 bg-white text-slate-800'}" />
-                                <button type="button" data-ri="${ri}" data-ci="${ci}" title="Bo'sh katak qilib belgilash" class="gm-ft-tog px-2 py-1.5 rounded-lg font-black text-xs shrink-0 ${isBlank ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-600'}">?</button>
+                                <input type="text" value="${escHtml(val)}" data-ri="${ri}" data-ci="${ci}" placeholder="${isBlank ? uiT('Javob...') : uiT('Matn...')}" class="gm-ft-cell w-full px-2 py-1.5 rounded-lg border text-xs font-semibold ${isBlank ? 'border-amber-400 bg-amber-50 text-amber-950' : 'border-slate-300 bg-white text-slate-800'}" />
+                                <button type="button" data-ri="${ri}" data-ci="${ci}" title="${uiT("Bo'sh katak qilib belgilash")}" class="gm-ft-tog px-2 py-1.5 rounded-lg font-black text-xs shrink-0 ${isBlank ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-600'}">?</button>
                               </div>
                             </td>
                           `;
@@ -13128,7 +13770,7 @@
                   </tbody>
                 </table>
               </div>
-              <button id="gm-ft-addrow" type="button" ${atRowLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atRowLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atRowLimit ? `Maksimum ${MAX_ROWS} ta qator to'ldi` : `+ Yangi qator qo'shish (${data.rows.length}/${MAX_ROWS})`}</button>
+              <button id="gm-ft-addrow" type="button" ${atRowLimit ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${atRowLimit ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-300'}">${atRowLimit ? uiT("Maksimum {n} ta to'ldi", { n: MAX_ROWS }) : `${uiT("+ Yangi qator qo'shish")} (${data.rows.length}/${MAX_ROWS})`}</button>
             `;
 
             document.getElementById('gm-ft-title').oninput = (e) => { data.title = e.target.value; };
@@ -13484,7 +14126,7 @@
               <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5">
                   ${data.categories.map((c, idx) => `
-                    <button type="button" data-ci="${idx}" class="gm-jp-catbtn btn-game px-3 py-1.5 text-xs ${idx === ci ? 'bg-indigo-600 text-white shadow' : 'bg-white border border-amber-200 text-slate-700'}">${idx + 1}. ${escHtml(c.name || `Mavzu ${idx + 1}`)}</button>
+                    <button type="button" data-ci="${idx}" class="gm-jp-catbtn btn-game px-3 py-1.5 text-xs ${idx === ci ? 'bg-indigo-600 text-white shadow' : 'bg-white border border-amber-200 text-slate-700'}">${idx + 1}. ${escHtml(c.name || uiT('Mavzu {n}', { n: idx + 1 }))}</button>
                   `).join('')}
                 </div>
                 <div class="flex items-center gap-2 text-xs font-extrabold">
@@ -13494,7 +14136,7 @@
               </div>
 
               <div class="flex items-center gap-2">
-                <span class="text-xs font-black uppercase text-slate-500 shrink-0">Mavzu nomi:</span>
+                <span class="text-xs font-black uppercase text-slate-500 shrink-0">${uiT('Mavzu nomi:')}</span>
                 <input id="gm-jp-catname" type="text" value="${escHtml(cat.name || '')}" class="flex-1 px-3 py-2 rounded-xl border-2 border-indigo-200 bg-white font-black text-sm text-slate-900" />
               </div>
 
@@ -13505,7 +14147,7 @@
                   return `
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
                       <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="px-3 py-1 rounded-lg bg-indigo-600 text-amber-300 font-black text-xs">${tile.points || ((ti + 1) * 100)} ball</span>
+                        <span class="px-3 py-1 rounded-lg bg-indigo-600 text-amber-300 font-black text-xs">${uiT('{n} ball', { n: tile.points || ((ti + 1) * 100) })}</span>
                         <div class="flex items-center gap-1">
                           ${[
                             { k: 'open', lbl: I18n.t('jp.qTypeOpen') },
@@ -13518,16 +14160,16 @@
                       </div>
                       <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
                         ${ImageHelper.thumbHtml(tile.image, `data-ti="${ti}"`, '🖼️')}
-                        <input type="text" value="${escHtml(tile.q || '')}" placeholder="Savol matni..." data-ti="${ti}" data-k="q" class="gm-jp-inp flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                        <input type="text" value="${escHtml(tile.q || '')}" placeholder="${uiT("Savol matni...")}" data-ti="${ti}" data-k="q" class="gm-jp-inp flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                       </div>
                       ${tp === 'open' ? `
-                        <input type="text" value="${escHtml(tile.a || '')}" placeholder="Javob..." data-ti="${ti}" data-k="a" class="gm-jp-inp w-full px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-semibold text-sm" />
+                        <input type="text" value="${escHtml(tile.a || '')}" placeholder="${uiT("Javob...")}" data-ti="${ti}" data-k="a" class="gm-jp-inp w-full px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-semibold text-sm" />
                       ` : tp === 'mcq' ? `
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                           ${[0, 1, 2, 3].map(oi => `
                             <div class="flex items-center gap-1.5">
                               <input type="radio" name="gm-jp-mcq-${ci}-${ti}" ${Number(tile.correct) === oi ? 'checked' : ''} data-ti="${ti}" data-oi="${oi}" class="gm-jp-rad w-4 h-4 accent-emerald-600" />
-                              <input type="text" value="${escHtml(tile.options[oi] || '')}" placeholder="Variant ${String.fromCharCode(65 + oi)}" data-ti="${ti}" data-oi="${oi}" class="gm-jp-opt flex-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                              <input type="text" value="${escHtml(tile.options[oi] || '')}" placeholder="${uiT('Variant')} ${String.fromCharCode(65 + oi)}" data-ti="${ti}" data-oi="${oi}" class="gm-jp-opt flex-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
                             </div>
                           `).join('')}
                         </div>
@@ -13535,7 +14177,7 @@
                         <div class="flex flex-wrap items-center gap-2">
                           <button type="button" data-ti="${ti}" data-val="true" class="gm-jp-tf px-3 py-1.5 rounded-lg font-black text-xs ${tile.isTrue ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700'}">✓ ${I18n.t('trueBtn')}</button>
                           <button type="button" data-ti="${ti}" data-val="false" class="gm-jp-tf px-3 py-1.5 rounded-lg font-black text-xs ${!tile.isTrue ? 'bg-rose-600 text-white' : 'bg-white border border-slate-300 text-slate-700'}">✗ ${I18n.t('falseBtn')}</button>
-                          <input type="text" value="${escHtml(tile.explanation || '')}" placeholder="Izoh..." data-ti="${ti}" data-k="explanation" class="gm-jp-inp flex-1 min-w-[140px] px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm" />
+                          <input type="text" value="${escHtml(tile.explanation || '')}" placeholder="${uiT("Izoh...")}" data-ti="${ti}" data-k="explanation" class="gm-jp-inp flex-1 min-w-[140px] px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm" />
                         </div>
                       `}
                     </div>
@@ -13940,16 +14582,16 @@
                           <button type="button" data-i="${i}" data-tp="tf" class="gm-a80-tp px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${qType === 'tf' ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-white text-slate-600 border-slate-200'}">${I18n.t('jp.qTypeTf')}</button>
                         </div>
                       </div>
-                      <input type="text" value="${escHtml(q.q || '')}" placeholder="${i + 1}-savol matni..." data-i="${i}" class="gm-a80-q w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-sm" />
+                      <input type="text" value="${escHtml(q.q || '')}" placeholder="${uiT('{n}-savol matni...', { n: i + 1 })}" data-i="${i}" class="gm-a80-q w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-sm" />
                       ${qType === 'open' ? `
-                        <input type="text" value="${escHtml(q.a || '')}" placeholder="To'g'ri javob..." data-i="${i}" class="gm-a80-ans w-full px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-semibold text-sm" />
+                        <input type="text" value="${escHtml(q.a || '')}" placeholder="${uiT("To'g'ri javob...")}" data-i="${i}" class="gm-a80-ans w-full px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-semibold text-sm" />
                       ` : qType === 'mcq' ? `
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                           ${[0, 1, 2, 3].map(oi => `
                             <div class="flex items-center gap-1.5">
                               <input type="radio" name="gm-a80-mcq-${i}" ${Number(q.correct) === oi ? 'checked' : ''} data-i="${i}" data-oi="${oi}" class="gm-a80-rad w-4 h-4 accent-emerald-600 cursor-pointer" />
                               <span class="font-black text-xs text-slate-500">${String.fromCharCode(65 + oi)}</span>
-                              <input type="text" value="${escHtml(q.options[oi] || '')}" placeholder="Variant ${String.fromCharCode(65 + oi)}" data-i="${i}" data-oi="${oi}" class="gm-a80-opt flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
+                              <input type="text" value="${escHtml(q.options[oi] || '')}" placeholder="${uiT('Variant')} ${String.fromCharCode(65 + oi)}" data-i="${i}" data-oi="${oi}" class="gm-a80-opt flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm" />
                             </div>
                           `).join('')}
                         </div>
@@ -14617,9 +15259,9 @@
                   </div>
                 </div>
                 <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900 flex flex-col gap-1">
-                  <div>🌬️ <b>Passat (+1):</b> To'g'ri javob — kemangiz arqonni +1 tortadi</div>
-                  <div>⚡ <b>Bo'ron (3 seriya):</b> Ketma-ket 3 to'g'ri javob — keyingi javob +2 tortadi!</div>
-                  <div>⚓ <b>Boshqaruvni yo'qotish (3s):</b> Ketma-ket 3 ta noto'g'ri javobda 3 soniya tanaffus</div>
+                  <div>${uiT("🌬️ <b>Passat (+1):</b> To'g'ri javob — kemangiz arqonni +1 tortadi")}</div>
+                  <div>${uiT("⚡ <b>Bo'ron (3 seriya):</b> Ketma-ket 3 to'g'ri javob — keyingi javob +2 tortadi!")}</div>
+                  <div>${uiT("⚓ <b>Boshqaruvni yo'qotish (3s):</b> Ketma-ket 3 ta noto'g'ri javobda 3 soniya tanaffus")}</div>
                 </div>
               </div>
 
@@ -14695,7 +15337,7 @@
 
             <div id="gd-paste-box" class="${pasteOpen ? '' : 'hidden'} p-3 rounded-xl bg-emerald-50 border-2 border-emerald-300 flex flex-col gap-2 shrink-0">
               <div class="text-xs font-extrabold text-emerald-900">${t('pasteHint')}</div>
-              <textarea id="gd-paste-ta" rows="4" placeholder="${optCount === 2 ? "Savol | Variant A | Variant B | A/B" : "Savol | Variant A | Variant B | Variant C | Variant D | A/B/C/D"}" class="w-full p-2.5 rounded-xl border border-emerald-300 bg-white font-mono text-xs resize-none"></textarea>
+              <textarea id="gd-paste-ta" rows="4" placeholder="${optCount === 2 ? uiT('Savol | Variant A | Variant B | A/B') : uiT('Savol | Variant A | Variant B | Variant C | Variant D | A/B/C/D')}" class="w-full p-2.5 rounded-xl border border-emerald-300 bg-white font-mono text-xs resize-none"></textarea>
               <div class="flex justify-end gap-2">
                 <button id="gd-paste-cancel" type="button" class="btn-game px-3 py-1.5 bg-white border border-slate-300 text-slate-700 text-xs">${I18n.t('cancel')}</button>
                 <button id="gd-paste-go" type="button" class="btn-game px-4 py-1.5 bg-emerald-600 text-white text-xs">${t('pasteApply')}</button>
@@ -14703,7 +15345,7 @@
             </div>
 
             <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 px-1 shrink-0">
-              <span>💡 To'g'ri javob variantini belgilang — Excel / Word'dan yuklanganda to'g'ri javob o'z joyida qoladi!</span>
+              <span>${uiT("💡 To'g'ri javob variantini belgilang — Excel / Word'dan yuklanganda to'g'ri javob o'z joyida qoladi!")}</span>
               <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">${draftQuestions.length} / 50 (min 10)</span>
             </div>
 
@@ -14715,7 +15357,7 @@
                   <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
                     <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-black text-xs flex items-center justify-center shrink-0">${i + 1}</span>
                     ${ImageHelper.thumbHtml(q.image, `data-gdi="${i}"`, '🖼️')}
-                    <input type="text" value="${escHtml(q.q || '')}" placeholder="Savol matni..." data-gdi="${i}" class="gd-ed-q flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                    <input type="text" value="${escHtml(q.q || '')}" placeholder="${uiT("Savol matni...")}" data-gdi="${i}" class="gd-ed-q flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                     <button type="button" data-gddel="${i}" class="gd-ed-del btn-game px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs">✕</button>
                   </div>
                   <div class="grid grid-cols-1 ${optCount === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'} gap-1.5">
@@ -14723,9 +15365,9 @@
                       const isCorr = corrIdx === oi;
                       return `
                       <div class="flex items-center gap-1.5 px-2 py-1 rounded-lg border transition ${isCorr ? 'border-emerald-400 bg-emerald-50/80' : 'border-slate-300 bg-white'}">
-                        <input type="radio" name="gd-ed-corr-${i}" ${isCorr ? 'checked' : ''} data-gdi="${i}" data-gdoi="${oi}" title="To'g'ri javob" class="gd-ed-rad w-4 h-4 accent-emerald-600 cursor-pointer shrink-0" />
+                        <input type="radio" name="gd-ed-corr-${i}" ${isCorr ? 'checked' : ''} data-gdi="${i}" data-gdoi="${oi}" title="${uiT("To'g'ri javob")}" class="gd-ed-rad w-4 h-4 accent-emerald-600 cursor-pointer shrink-0" />
                         <span class="font-black text-[11px] shrink-0 ${isCorr ? 'text-emerald-700' : 'text-slate-500'}">${String.fromCharCode(65 + oi)}</span>
-                        <input type="text" value="${escHtml((q.options && q.options[oi]) || '')}" placeholder="Variant ${String.fromCharCode(65 + oi)}" data-gdi="${i}" data-gdoi="${oi}" class="gd-ed-opt flex-1 min-w-0 py-0.5 bg-transparent text-xs font-semibold focus:outline-none ${isCorr ? 'text-emerald-950' : 'text-slate-800'}" />
+                        <input type="text" value="${escHtml((q.options && q.options[oi]) || '')}" placeholder="${uiT('Variant')} ${String.fromCharCode(65 + oi)}" data-gdi="${i}" data-gdoi="${oi}" class="gd-ed-opt flex-1 min-w-0 py-0.5 bg-transparent text-xs font-semibold focus:outline-none ${isCorr ? 'text-emerald-950' : 'text-slate-800'}" />
                       </div>
                     `;
                     }).join('')}
@@ -15239,7 +15881,7 @@
               </div>
               <div class="flex items-center gap-1.5 shrink-0 text-[11px] font-black">
                 ${s.streak >= 3 ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 animate-pulse">⚡ ×2</span>` : ''}
-                ${s.wrongStreak > 0 && !isLocked ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700" title="Ketma-ket 3 ta xato = Boshqaruvni yo'qotish">✗ ${s.wrongStreak}/3</span>` : ''}
+                ${s.wrongStreak > 0 && !isLocked ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700" title="${uiT("Ketma-ket 3 ta xato = Boshqaruvni yo'qotish")}">✗ ${s.wrongStreak}/3</span>` : ''}
                 <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ ${s.correct}</span>
               </div>
             </div>
@@ -15508,6 +16150,7 @@
        ========================================================================= */
     window.ZakovatGeoArenaGame = (function () {
       const STORAGE_KEY = 'edugame_zakovat_geo_arena_saves';
+      const ZGA_MIN = 10, ZGA_MAX = 24; // rounds per pack (client)
 
       const ZGA_I18N = {
         uz: {
@@ -15569,7 +16212,7 @@
           pasteApply: "✨ Raundlarni joylash",
           setNamePh: "Paket nomini kiriting...",
           addRound: "+ Yangi raund qo'shish",
-          needFive: "Kamida 5 ta to'ldirilgan raund kiriting (maksimum 25 ta)!",
+          needFive: "Kamida 10 ta to'ldirilgan raund kiriting (maksimum 24 ta)!",
           savedOk: "Zakovat paketi muvaffaqiyatli saqlandi!",
           playPack: "▶ O'ynash",
           editPack: "✏️ Tahrirlash",
@@ -15637,7 +16280,7 @@
           pasteApply: "✨ Импортировать раунды",
           setNamePh: "Введите название пакета...",
           addRound: "+ Добавить раунд",
-          needFive: "Добавьте минимум 5 заполненных раундов (максимум 25)!",
+          needFive: "Добавьте минимум 10 заполненных раундов (максимум 24)!",
           savedOk: "Пакет Заковат успешно сохранён!",
           playPack: "▶ Играть",
           editPack: "✏️ Изменить",
@@ -15705,7 +16348,7 @@
           pasteApply: "✨ Import Rounds",
           setNamePh: "Enter pack name...",
           addRound: "+ Add Round",
-          needFive: "Please enter at least 5 filled rounds (max 25)!",
+          needFive: "Please enter at least 10 filled rounds (max 24)!",
           savedOk: "Zakovat pack saved!",
           playPack: "▶ Play",
           editPack: "✏️ Edit",
@@ -15944,7 +16587,7 @@
         } else {
           editingPackId = null;
           draftName = `${t('title')} #${customPacks.length + 1}`;
-          draftRounds = Array.from({ length: 5 }, (_, i) => blankRound(i === 2 ? 'blitz' : 'classic'));
+          draftRounds = Array.from({ length: ZGA_MIN }, (_, i) => blankRound(i === 2 || i === 7 ? 'blitz' : 'classic'));
         }
       }
 
@@ -15971,7 +16614,7 @@
             fresh.push(r);
           }
         });
-        return fresh.slice(0, 25);
+        return fresh.slice(0, ZGA_MAX);
       }
 
       /* 3-TAB UNIFIED MENU */
@@ -16087,9 +16730,9 @@
                   </select>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-slate-900 text-slate-200 border border-amber-500/40 text-xs font-semibold flex flex-col gap-1.5">
-                  <div class="text-amber-300 font-black">🧭 Zakovat raund turlari:</div>
-                  <div>⏳ <b>Klassik Mantiqiy Savol</b> — 1 daqiqalik chuqur geografik mantiq</div>
-                  <div>⚡ <b>Geografik Blits (3×20s)</b> — 3 ta ketma-ket 20 soniyalik savol</div>
+                  <div class="text-amber-300 font-black">${uiT('🧭 Zakovat raund turlari:')}</div>
+                  <div>${uiT('⏳ <b>Klassik Mantiqiy Savol</b> — 1 daqiqalik chuqur geografik mantiq')}</div>
+                  <div>${uiT('⚡ <b>Geografik Blits (3×20s)</b> — 3 ta ketma-ket 20 soniyalik savol')}</div>
                 </div>
               </div>
             </div>
@@ -16114,9 +16757,9 @@
 
       function renderCreateBody(body) {
         if (!draftRounds.length) initDraft(null);
-        if (draftRounds.length > 25) draftRounds.length = 25;
+        if (draftRounds.length > ZGA_MAX) draftRounds.length = ZGA_MAX;
 
-        const typeBadge = (tp) => tp === 'blitz' ? '⚡ Blits (3×20s)' : '⏳ Klassik';
+        const typeBadge = (tp) => tp === 'blitz' ? uiT('⚡ Blits (3×20s)') : uiT('⏳ Klassik');
 
         body.innerHTML = `
           <div class="w-full h-full bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col gap-3 min-h-0">
@@ -16129,7 +16772,7 @@
 
             <div id="zga-paste-box" class="${pasteOpen ? '' : 'hidden'} p-3 rounded-xl bg-emerald-50 border-2 border-emerald-300 flex flex-col gap-2 shrink-0">
               <div class="text-xs font-extrabold text-emerald-900">${t('pasteHint')}</div>
-              <textarea id="zga-paste-ta" rows="4" placeholder="Savol | Javob | Geografik izoh | classic" class="w-full p-2.5 rounded-xl border border-emerald-300 bg-white font-mono text-xs resize-none"></textarea>
+              <textarea id="zga-paste-ta" rows="4" placeholder="${uiT("Savol | Javob | Geografik izoh | classic")}" class="w-full p-2.5 rounded-xl border border-emerald-300 bg-white font-mono text-xs resize-none"></textarea>
               <div class="flex justify-end gap-2">
                 <button id="zga-paste-cancel" type="button" class="btn-game px-3 py-1.5 bg-white border border-slate-300 text-slate-700 text-xs">${I18n.t('cancel')}</button>
                 <button id="zga-paste-go" type="button" class="btn-game px-4 py-1.5 bg-emerald-600 text-white text-xs">${t('pasteApply')}</button>
@@ -16137,8 +16780,8 @@
             </div>
 
             <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 px-1 shrink-0">
-              <span>🧭 5 tadan 25 tagacha raund tuzing (Klassik / Blits)</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">${draftRounds.length} / 25 (min 5)</span>
+              <span>${uiT('🧭 {a} tadan {b} tagacha raund tuzing (Klassik / Blits)', { a: ZGA_MIN, b: ZGA_MAX })}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">${draftRounds.length} / ${ZGA_MAX} (min ${ZGA_MIN})</span>
             </div>
 
             <div class="flex-1 min-h-0 inner-scroll flex flex-col gap-3 pr-1">
@@ -16163,25 +16806,25 @@
                       <div class="flex flex-col gap-1.5">
                         ${[0, 1, 2].map(bi => `
                           <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5">
-                            <input type="text" value="${escHtml(r.blitz[bi].q || '')}" placeholder="${bi + 1}-blits savoli (20s)..." data-zi="${i}" data-bi="${bi}" data-bk="q" class="zga-ed-bl sm:col-span-8 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs sm:text-sm" />
-                            <input type="text" value="${escHtml(r.blitz[bi].a || '')}" placeholder="${bi + 1}-javob" data-zi="${i}" data-bi="${bi}" data-bk="a" class="zga-ed-bl sm:col-span-4 px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-semibold text-xs sm:text-sm" />
+                            <input type="text" value="${escHtml(r.blitz[bi].q || '')}" placeholder="${uiT('{n}-blits savoli (20s)...', { n: bi + 1 })}" data-zi="${i}" data-bi="${bi}" data-bk="q" class="zga-ed-bl sm:col-span-8 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs sm:text-sm" />
+                            <input type="text" value="${escHtml(r.blitz[bi].a || '')}" placeholder="${uiT('{n}-javob', { n: bi + 1 })}" data-zi="${i}" data-bi="${bi}" data-bk="a" class="zga-ed-bl sm:col-span-4 px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-semibold text-xs sm:text-sm" />
                           </div>
                         `).join('')}
                       </div>
                     ` : `
                       <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-                        ${ImageHelper.thumbHtml(r.image, `data-zi="${i}" data-zimg="image"`, '🖼️ Savol rasmi')}
-                        <input type="text" value="${escHtml(r.q || '')}" placeholder="Raund savoli / jumboq matni..." data-zi="${i}" data-zk="q" class="zga-ed-inp flex-1 min-w-[180px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+                        ${ImageHelper.thumbHtml(r.image, `data-zi="${i}" data-zimg="image"`, uiT('🖼️ Savol rasmi'))}
+                        <input type="text" value="${escHtml(r.q || '')}" placeholder="${uiT("Raund savoli / jumboq matni...")}" data-zi="${i}" data-zk="q" class="zga-ed-inp flex-1 min-w-[180px] px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
                       </div>
                       <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-                        <input type="text" value="${escHtml(r.a || '')}" placeholder="Rasmiy javob..." data-zi="${i}" data-zk="a" class="zga-ed-inp flex-1 min-w-[140px] px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-bold text-sm" />
+                        <input type="text" value="${escHtml(r.a || '')}" placeholder="${uiT("Rasmiy javob...")}" data-zi="${i}" data-zk="a" class="zga-ed-inp flex-1 min-w-[140px] px-3 py-1.5 rounded-lg border border-emerald-300 bg-white font-bold text-sm" />
                       </div>
                     `}
-                    <input type="text" value="${escHtml(r.fact || '')}" placeholder="Geografik fakt / mantiqiy izoh..." data-zi="${i}" data-zk="fact" class="zga-ed-inp w-full px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm" />
+                    <input type="text" value="${escHtml(r.fact || '')}" placeholder="${uiT("Geografik fakt / mantiqiy izoh...")}" data-zi="${i}" data-zk="fact" class="zga-ed-inp w-full px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm" />
                   </div>
                 `;
               }).join('')}
-              <button id="zga-ed-add" type="button" ${draftRounds.length >= 25 ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${draftRounds.length >= 25 ? 'bg-slate-100 text-slate-400 border-slate-300' : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-400'}">${t('addRound')} (${draftRounds.length}/25)</button>
+              <button id="zga-ed-add" type="button" ${draftRounds.length >= ZGA_MAX ? 'disabled' : ''} class="btn-game w-full py-2.5 border-2 border-dashed text-sm ${draftRounds.length >= ZGA_MAX ? 'bg-slate-100 text-slate-400 border-slate-300' : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-400'}">${t('addRound')} (${draftRounds.length}/${ZGA_MAX})</button>
             </div>
           </div>
         `;
@@ -16204,16 +16847,16 @@
             if (r.type === 'blitz') return Array.isArray(r.blitz) && r.blitz.every(b => (b.q || '').trim() && (b.a || '').trim());
             return ((r.q || '').trim() || r.image) && (r.a || '').trim();
           });
-          if (valid.length < 5) { AudioEngine.wrong(); showToast(t('needFive'), 'error'); return; }
+          if (valid.length < ZGA_MIN) { AudioEngine.wrong(); showToast(t('needFive'), 'error'); return; }
           const name = (draftName || '').trim() || `${t('title')} #${customPacks.length + 1}`;
           if (editingPackId && customPacks.some(p => p.id === editingPackId)) {
             const target = customPacks.find(p => p.id === editingPackId);
             target.name = name;
-            target.rounds = JSON.parse(JSON.stringify(valid.slice(0, 25)));
+            target.rounds = JSON.parse(JSON.stringify(valid.slice(0, ZGA_MAX)));
             activePackId = target.id;
           } else {
             const nid = 'zga_custom_' + Date.now();
-            customPacks.push({ id: nid, builtIn: false, name, rounds: JSON.parse(JSON.stringify(valid.slice(0, 25))) });
+            customPacks.push({ id: nid, builtIn: false, name, rounds: JSON.parse(JSON.stringify(valid.slice(0, ZGA_MAX))) });
             editingPackId = nid;
             activePackId = nid;
           }
@@ -16245,7 +16888,7 @@
           draftRounds.splice(Number(b.dataset.zdel), 1); AudioEngine.click(); renderMenuBody();
         });
         document.getElementById('zga-ed-add').onclick = () => {
-          if (draftRounds.length >= 25) return;
+          if (draftRounds.length >= ZGA_MAX) return;
           draftRounds.push(blankRound('classic'));
           AudioEngine.click(); renderMenuBody();
         };
@@ -16266,7 +16909,7 @@
                   <div class="rounded-2xl border-2 p-4 flex flex-col justify-between gap-3 ${p.id === activePackId ? 'bg-amber-50/70 border-amber-400 shadow-md' : 'bg-slate-50 border-slate-200'}">
                     <div>
                       <div class="font-black text-base text-slate-900 break-words">${escHtml(p.name)}</div>
-                      <div class="text-xs font-bold text-slate-500 mt-1">${(p.rounds || []).length} raund ${p.builtIn ? `• <span class="text-amber-700">${t('builtIn')}</span>` : ''}</div>
+                      <div class="text-xs font-bold text-slate-500 mt-1">${uiT('{n} raund', { n: (p.rounds || []).length })} ${p.builtIn ? `• <span class="text-amber-700">${t('builtIn')}</span>` : ''}</div>
                     </div>
                     <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-slate-200">
                       <button type="button" data-zplay="${escHtml(p.id)}" class="zga-pk-play btn-game py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs">${t('playPack')}</button>
@@ -17051,6 +17694,24 @@
     /* Bootstrap Application (Auto-detects #play=... Guest Mode) */
     State.init();
     I18n.setLang(I18n.getSavedLang());
+
+    /* Embedded inside the GeoO'yin site: language & sound come from the site header */
+    (function setupEmbedded() {
+      let embedded = false;
+      try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+      if (!embedded) return;
+      document.documentElement.classList.add('geo-embedded');
+      window.addEventListener('message', (ev) => {
+        if (ev.origin !== window.location.origin) return;
+        const d = ev.data;
+        if (!d || d.type !== 'geoapp-settings') return;
+        if (typeof d.lang === 'string' && I18n.SUPPORTED_LANGS.includes(d.lang) && d.lang !== I18n.lang) {
+          I18n.setLang(d.lang);
+        }
+        if (typeof d.muted === 'boolean' && d.muted !== AudioEngine.muted) AudioEngine.toggleMute();
+      });
+      try { window.parent.postMessage({ type: 'metodik-ready' }, window.location.origin); } catch (e) {}
+    })();
     const __guestInitial = ShareLink.readFromUrl();
     if (__guestInitial) {
       ShareLink.launchGuest(__guestInitial);

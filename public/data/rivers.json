@@ -370,7 +370,7 @@
    65.4
   ],
   "provinceId": "kashkadarya",
-  "group": "Amudaryo havzasi",
+  "group": "Qashqadaryo havzasi",
   "tier": 1,
   "parentId": null,
   "info": [
@@ -1043,7 +1043,7 @@
    67.15
   ],
   "provinceId": "kashkadarya",
-  "group": "Amudaryo havzasi",
+  "group": "Qashqadaryo havzasi",
   "tier": 2,
   "parentId": "river-qashqadaryo",
   "info": [
@@ -1107,7 +1107,7 @@
    66.18
   ],
   "provinceId": "kashkadarya",
-  "group": "Amudaryo havzasi",
+  "group": "Qashqadaryo havzasi",
   "tier": 2,
   "parentId": "river-qashqadaryo",
   "info": [
@@ -2064,7 +2064,7 @@
    67.32
   ],
   "provinceId": "kashkadarya",
-  "group": "Amudaryo havzasi",
+  "group": "Qashqadaryo havzasi",
   "tier": 3,
   "parentId": "river-qashqadaryo",
   "info": [
@@ -2125,7 +2125,7 @@
    67.22
   ],
   "provinceId": "kashkadarya",
-  "group": "Amudaryo havzasi",
+  "group": "Qashqadaryo havzasi",
   "tier": 3,
   "parentId": "river-qashqadaryo",
   "info": [
@@ -2189,7 +2189,7 @@
    67.18
   ],
   "provinceId": "kashkadarya",
-  "group": "Amudaryo havzasi",
+  "group": "Qashqadaryo havzasi",
   "tier": 3,
   "parentId": "river-tanxozdaryo",
   "info": [
@@ -2254,7 +2254,7 @@
    66.95
   ],
   "provinceId": "kashkadarya",
-  "group": "Amudaryo havzasi",
+  "group": "Qashqadaryo havzasi",
   "tier": 3,
   "parentId": "river-guzordaryo",
   "info": [

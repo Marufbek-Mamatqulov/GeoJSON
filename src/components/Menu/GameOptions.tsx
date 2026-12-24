@@ -11,7 +11,6 @@ import { buildGameLink } from '../../utils/share';
 import type { GameConfig, GameMode, GameStrategy } from '../../types';
 
 export type CountOption = 10 | 15 | 20 | null;
-const COUNTS: CountOption[] = [10, 15, 20, null];
 
 const STRATEGIES: { id: GameStrategy; Icon: LucideIcon; color: string; ring: string; bg: string }[] = [
   { id: 'seterra',  Icon: Target, color: 'text-indigo-400', ring: 'border-indigo-500/50 shadow-[0_0_14px_rgba(99,102,241,.25)]', bg: 'from-indigo-600/20 to-violet-600/10' },
@@ -40,10 +39,6 @@ interface Props {
   hideStrategy?: boolean;
   /** Extra button under "Start" */
   secondaryAction?: { label: string; onClick: () => void };
-  count: CountOption;
-  onCountChange: (c: CountOption) => void;
-  /** Number of items available — used to show "Hammasi (N)" */
-  totalAvailable: number;
   onStart: (c: GameConfig) => void;
   onBack: () => void;
   backLabel: string;
@@ -61,20 +56,19 @@ function Toggle({ on, color }: { on: boolean; color: string }) {
 
 export function GameOptions({
   mode, modeTitle, scope, scopeValue, scopeTitle, extra, hideStrategy, secondaryAction,
-  count, onCountChange, totalAvailable, onStart, onBack, backLabel,
+  onStart, onBack, backLabel,
 }: Props) {
   const { setShowStats, showStats } = useGameStore();
   const { language, gameStrategy, setGameStrategy, showLabels, setShowLabels, showFoundNames, setShowFoundNames } = useSettingsStore();
   const [shareConfig, setShareConfig] = useState<GameConfig | null>(null);
 
-  const isScoped = !!scope?.value;
-  const showCount = !(isScoped && scope?.scopedPlaysAll);
+  // Client: no "number of questions" choice — a game asks every item of the chosen region.
 
   const makeConfig = (): GameConfig => ({
     mode,
     strategy: gameStrategy,
     scope: scope?.value || scopeValue || null,
-    count: showCount ? count : null,
+    count: null,
     labels: showLabels,
     foundNames: showFoundNames,
     seed: newSeed(),
@@ -96,34 +90,6 @@ export function GameOptions({
             <option value="">{scope.allLabel}</option>
             {scope.options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
-        </section>
-      )}
-
-      {showCount && (
-        <section>
-          <p className="section-label md:text-sm mb-2">{t(language, 'countLabel')}</p>
-          <div className="grid grid-cols-4 gap-1.5 md:gap-2">
-            {COUNTS.map(c => {
-              const label = c === null
-                ? `${t(language, 'count_all')} (${totalAvailable})`
-                : t(language, `count_${c}` as 'count_10');
-              const disabled = c !== null && c >= totalAvailable;
-              return (
-                <button
-                  key={String(c)}
-                  onClick={() => onCountChange(c)}
-                  disabled={disabled}
-                  className={`py-2.5 md:py-3.5 rounded-xl text-xs md:text-sm font-bold border-2 transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed ${
-                    count === c
-                      ? 'border-indigo-500/60 bg-indigo-500/15 text-indigo-300'
-                      : 'border-slate-700/40 bg-slate-800/40 text-slate-500 hover:text-slate-300 hover:border-slate-600/60'
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
         </section>
       )}
 

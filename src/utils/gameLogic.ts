@@ -184,14 +184,14 @@ export function buildProvinceQuestions(provinces: Province[], o: BuildOpts = {})
   }));
 }
 
-// Districts mode quizzes BOTH rural districts and the 25 cities of regional
-// significance (Nukus, Kogon, Xonobod, Quvasoy…). Leaving the cities out made
-// them look like grey unclickable holes inside the provinces.
+// Districts mode asks only the rural districts. The 25 cities of regional
+// significance (Nukus, Kogon, Xonobod, Quvasoy…) are cities, not districts —
+// the client asked for them to be left out of this game.
 export function buildDistrictQuestions(
   districts: District[],
   o: BuildOpts = {},
 ): Question[] {
-  const filtered = districts.filter(d => !o.scope || d.provinceId === o.scope);
+  const filtered = districts.filter(d => d.kind !== 'city' && (!o.scope || d.provinceId === o.scope));
   // Province-scoped games always ask every unit of that province.
   const count = o.scope ? null : o.count;
   return shuffle(filtered, o.seed).slice(0, pickCount(filtered.length, count)).map((d, i) => ({

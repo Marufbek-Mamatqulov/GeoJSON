@@ -109,6 +109,7 @@ const uz = {
   capital: 'Markaz',
   founded: 'Tashkil etilgan',
   districtsCount: 'Tumanlar',
+  citiesCount: 'Shaharlar',
   funFact: 'Qiziqarli fakt',
   majorCities: 'Asosiy shaharlar',
   findOnMap: 'Bu viloyatni topish',
@@ -124,10 +125,10 @@ const uz = {
 
   // Game strategy
   strategyLabel: "O'yin uslubi",
-  strategy_seterra: 'Seterra uslubi',
+  strategy_seterra: '3 imkoniyat',
   strategy_seterra_desc: "3 urinish · Rang ko'rsatmalari",
-  strategy_worldgeo: 'WorldGeo uslubi',
-  strategy_worldgeo_desc: "Cheksiz urinish · Rangli xarita",
+  strategy_worldgeo: 'Topguncha izla',
+  strategy_worldgeo_desc: "Topguncha cheksiz urinish",
 
   // Count selector
   countLabel: 'Savollar soni',

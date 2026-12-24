@@ -3,7 +3,6 @@ import { Globe } from 'lucide-react';
 import { useSettingsStore } from '../../store/settingsStore';
 import { ModeCard } from './ModeCard';
 import { GameOptions } from './GameOptions';
-import type { CountOption } from './GameOptions';
 import { t } from '../../i18n';
 import { MODES, MENU_CATEGORIES, isFeatureMode } from '../../config/modes';
 import type { GameMode, Province, GameConfig, FeatureMode, MapFeature } from '../../types';
@@ -11,18 +10,15 @@ import type { GameMode, Province, GameConfig, FeatureMode, MapFeature } from '..
 interface Props {
   provinces: Province[];
   features: Record<FeatureMode, MapFeature[]>;
-  districtCount: number;
-  cityCount: number;
   onStart: (c: GameConfig) => void;
   onBackToLanding: () => void;
 }
 
-export function MainMenu({ provinces, features, districtCount, cityCount, onStart, onBackToLanding }: Props) {
+export function MainMenu({ provinces, features, onStart, onBackToLanding }: Props) {
   const { language } = useSettingsStore();
   const [selectedMode, setSelectedMode] = useState<GameMode>('provinces');
   // Remembered per mode, so switching modes back and forth keeps the choice.
   const [scopes, setScopes] = useState<Partial<Record<GameMode, string>>>({});
-  const [countLimit, setCountLimit] = useState<CountOption>(15);
 
   const provinceLabel = (p: Province) => (language === 'ru' ? p.nameRu : language === 'en' ? p.nameEn : p.nameUz);
   const scopeValue = scopes[selectedMode] ?? '';
@@ -54,17 +50,6 @@ export function MainMenu({ provinces, features, districtCount, cityCount, onStar
     }
     return undefined;
   }, [selectedMode, scopeValue, provinces, features, language]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const totalAvailable = useMemo(() => {
-    if (isFeatureMode(selectedMode)) {
-      const all = features[selectedMode];
-      return scopeValue ? all.filter(f => f.group === scopeValue).length : all.length;
-    }
-    if (selectedMode === 'provinces' || selectedMode === 'capitals') return provinces.length;
-    if (selectedMode === 'districts') return districtCount;
-    if (selectedMode === 'cities') return cityCount;
-    return 15;
-  }, [selectedMode, scopeValue, features, provinces, districtCount, cityCount]);
 
   const modeTitle = t(language, `mode_${selectedMode}` as 'mode_provinces');
 
@@ -116,9 +101,6 @@ export function MainMenu({ provinces, features, districtCount, cityCount, onStar
           mode={selectedMode}
           modeTitle={modeTitle}
           scope={scope}
-          count={countLimit}
-          onCountChange={setCountLimit}
-          totalAvailable={totalAvailable}
           onStart={onStart}
           onBack={onBackToLanding}
           backLabel={t(language, 'backHome')}

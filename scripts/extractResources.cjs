@@ -90,6 +90,7 @@ const clean = (s) => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : s)
   const { RIVERS_DATA, MOUNTAIN_RANGES, PEAKS_DATA } = evalBlock(block, ['RIVERS_DATA', 'MOUNTAIN_RANGES', 'PEAKS_DATA']);
 
   const BASIN = { sirdaryo: 'Sirdaryo havzasi', amu: 'Amudaryo havzasi', other: 'Zarafshon va boshqa havzalar' };
+  const QASHQA_BASIN = new Set(['qashqadaryo', 'guzordaryo', 'katta_oradaryo', 'tanxozdaryo', 'yakkabog', 'oqdaryo', 'jinnidaryo']);
 
   const rivers = RIVERS_DATA.map((r) => ({
     id: `river-${r.id}`,
@@ -99,7 +100,8 @@ const clean = (s) => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : s)
     coords: r.coords.map(([a, b]) => [round(a), round(b)]),
     labelPos: r.labelPos,
     provinceId: provinceOfLine(r.coords),
-    group: BASIN[r.basin] || r.basin,
+    // Client: Qashqadaryo and the rivers that feed it form their own basin group.
+    group: QASHQA_BASIN.has(r.id) ? 'Qashqadaryo havzasi' : BASIN[r.basin] || r.basin,
     tier: r.tier,
     parentId: r.parentId ? `river-${r.parentId}` : null,
     info: [
@@ -174,7 +176,7 @@ const clean = (s) => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : s)
     chirchiq_bozsuv: "Chirchiq–Bo'zsuv kaskadi",
     regional_ges: 'Boshqa hududiy GESlar',
     reserve: "Davlat qo'riqxonalari",
-    biosphere: 'Davlat biosfera rezervati',
+    biosphere: "Davlat qo'riqxonalari", // client: the single biosphere reserve joins the reserves
     park: "Milliy tabiat bog'lari",
   };
 
@@ -224,6 +226,8 @@ const clean = (s) => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : s)
       if (key && GROUP[key]) f.group = GROUP[key];
     });
   }
+  // Client: Quyi Chotqol GES belongs to the Chirchiq–Bo'zsuv cascade (21 + 14).
+  for (const f of ges) if (f.id === 'ges-quyi_chotqol_ges') f.group = GROUP.chirchiq_bozsuv;
 
   const write = (name, arr) => fs.writeFileSync(path.join(OUT, name), JSON.stringify(arr, null, 1));
   write('ies.json', ies);

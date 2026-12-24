@@ -102,6 +102,7 @@ const ru = {
   capital: 'Центр',
   founded: 'Образован',
   districtsCount: 'Районы',
+  citiesCount: 'Города',
   funFact: 'Интересный факт',
   majorCities: 'Крупные города',
   findOnMap: 'Найти этот регион',
@@ -117,10 +118,10 @@ const ru = {
 
   // Game strategy
   strategyLabel: 'Стиль игры',
-  strategy_seterra: 'Стиль Seterra',
+  strategy_seterra: '3 попытки',
   strategy_seterra_desc: '3 попытки · Цветовые подсказки',
-  strategy_worldgeo: 'Стиль WorldGeo',
-  strategy_worldgeo_desc: 'Безлимитные попытки · Цветная карта',
+  strategy_worldgeo: 'Ищи до победы',
+  strategy_worldgeo_desc: 'Безлимитные попытки до верного ответа',
 
   // Count selector
   countLabel: 'Количество вопросов',

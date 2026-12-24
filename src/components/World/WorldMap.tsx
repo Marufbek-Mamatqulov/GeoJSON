@@ -120,16 +120,20 @@ function WorldLayer({ world, geo }: Props & { geo: WorldGeo }) {
 
     const bind = (id: string, path: L.Path) => {
       const c = byId.get(id);
+      // The hover label is bound once and only closed when it must not show.
+      // (Binding / unbinding it on every hover crashed Leaflet — "_source of
+      // null" — and that is what lost the found countries' names.)
+      if (c) path.bindTooltip(() => nameOf(c, stateRef.current.language), { sticky: true, className: 'geo-tooltip' });
       path.on('mouseover', () => {
         const st = stateRef.current;
+        const hide = !inScope.has(id) || !!st.feedback || !!st.revealedMap[id] || typingRef.current || !st.showLabels;
+        if (hide) path.closeTooltip();
         if (!inScope.has(id) || st.feedback || st.revealedMap[id] || typingRef.current) return;
         path.setStyle({ fillColor: '#cbd5e1', weight: 1.4 });
-        if (st.showLabels && c) path.bindTooltip(nameOf(c, st.language), { sticky: true, className: 'geo-tooltip' }).openTooltip();
       });
       path.on('mouseout', () => {
         if (stateRef.current.revealedMap[id]) return;
         path.setStyle(styleFor(id));
-        if (path.getTooltip() && !(stateRef.current.revealedMap[id])) path.unbindTooltip();
       });
       path.on('click', (e: L.LeafletMouseEvent) => {
         L.DomEvent.stopPropagation(e);
@@ -182,27 +186,34 @@ function WorldLayer({ world, geo }: Props & { geo: WorldGeo }) {
     return () => { map.off('zoomend', syncMarkers); group.remove(); markerGroup.remove(); layers.clear(); };
   }, [map, geo, world]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Restyle + permanent labels on every state change
+  // Restyle on every state change
   useEffect(() => {
-    layersRef.current.forEach((paths, id) => {
-      const c = byId.get(id);
-      paths.forEach((p, i) => {
-        p.setStyle(styleFor(id));
-        const revealed = revealedMap[id];
-        // One label per country, on its shape (index 0), or the marker if it has no shape.
-        const wantLabel = !!revealed && showFoundNames && i === 0;
-        const tip = p.getTooltip();
-        if (wantLabel && c) {
-          if (!tip || !tip.options.permanent) {
-            p.unbindTooltip();
-            p.bindTooltip(nameOf(c, language), { permanent: true, direction: 'center', className: 'geo-tooltip-permanent' }).openTooltip();
-          }
-        } else if (tip?.options.permanent) {
-          p.unbindTooltip();
-        }
-      });
-    });
+    layersRef.current.forEach((paths, id) => paths.forEach(p => {
+      p.setStyle(styleFor(id));
+      if (revealedMap[id]) p.closeTooltip();
+    }));
   }); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Found countries keep their name on the map: one label per country at its
+  // centre, in its own layer (independent of the hover labels).
+  const labelLayer = useRef<L.LayerGroup | null>(null);
+  useEffect(() => {
+    const g = L.layerGroup().addTo(map);
+    labelLayer.current = g;
+    return () => { g.remove(); labelLayer.current = null; };
+  }, [map]);
+  useEffect(() => {
+    const g = labelLayer.current;
+    if (!g) return;
+    g.clearLayers();
+    if (!showFoundNames) return;
+    for (const id of Object.keys(revealedMap)) {
+      const c = byId.get(id);
+      if (!c) continue;
+      L.tooltip({ permanent: true, direction: 'center', className: 'geo-tooltip-permanent', interactive: false })
+        .setLatLng(c.center).setContent(nameOf(c, language)).addTo(g);
+    }
+  }, [revealedMap, showFoundNames, language, byId]);
 
   // Fit to the chosen continent / hand-picked countries
   useEffect(() => {

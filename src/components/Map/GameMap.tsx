@@ -244,9 +244,10 @@ function DistrictLayer({
 
   const styleFeature = useCallback((f?: GeoDistrictFeature): PathOptions => {
     if (!f) return {};
-    // Cities of regional significance (Nukus, Kogon, Xonobod…) are quizzed
-    // and clicked exactly like rural districts — they used to be grey,
-    // unclickable holes that confused players.
+    // Cities of regional significance (Nukus, Kogon, Xonobod…) are not asked
+    // in this game (client): drawn muted and not clickable.
+    if (isCityDistrictFeature(f))
+      return { fillColor: '#cbd5e1', color: DISTRICT_BORDER, weight: 0.8, fillOpacity: 0.45, opacity: 0.8 };
     const { id } = f.properties;
     // Found/missed districts keep the same dark outline as unfound ones, so
     // two neighbouring found districts never melt into one colored blob.
@@ -259,10 +260,6 @@ function DistrictLayer({
     if (highlightWrongId && id === highlightWrongId)
       return { fillColor: '#ef4444', color: REVEALED_DISTRICT_BORDER, weight: 1.5, fillOpacity: 0.65, opacity: 1 };
 
-    // Always white with visible borders; city units get a faint blue tint so
-    // a learner can tell "Kogon shahri" from the surrounding district.
-    if (isCityDistrictFeature(f))
-      return { fillColor: '#e0e7ff', color: DISTRICT_BORDER, weight: 1, fillOpacity: 0.95, opacity: 1 };
     return { fillColor: '#f8fafc', color: DISTRICT_BORDER, weight: 1, fillOpacity: 0.92, opacity: 1 };
   }, [revealedMap, highlightCorrectId, highlightWrongId]);
 
@@ -291,6 +288,7 @@ function DistrictLayer({
 
   const onEach = useCallback((feature: GeoDistrictFeature, layer: Layer) => {
     const path = layer as L.Path;
+    if (isCityDistrictFeature(feature)) { path.options.interactive = false; return; }
     path.on({
       mouseover: () => {
         // See the matching guard in ProvinceLayer: once found/missed, a
@@ -359,18 +357,18 @@ function RevealPan({ target }: { target: { lat: number; lng: number } | null }) 
 
 // ── Cities background layer ──────────────────────────────────────────────────
 
-function CitiesBackgroundLayer({ data, provColors }: { data: GeoDistrictCollection; provColors: Record<string, string> }) {
-  const styleFeature = useCallback((f?: GeoDistrictFeature): PathOptions => {
-    if (!f) return {};
-    const base = provColors[f.properties.provinceId] ?? '#94a3b8';
-    return { fillColor: base, color: '#ffffff', weight: 0.5, fillOpacity: 0.30, opacity: 0.6 };
-  }, [provColors]);
-
+// Client: provinces only (no district borders), in bright province colours,
+// the same for both game styles.
+function CitiesBackgroundLayer({ data, provColors }: { data: GeoProvinceCollection; provColors: Record<string, string> }) {
   return (
     <GeoJSON
       key="cities-bg"
       data={data as GeoJSON.GeoJsonObject}
-      style={f => styleFeature(f as GeoDistrictFeature)}
+      interactive={false}
+      style={f => ({
+        fillColor: provColors[(f?.properties as { provinceId?: string })?.provinceId ?? ''] ?? '#94a3b8',
+        color: '#ffffff', weight: 1.5, fillOpacity: 0.85, opacity: 1,
+      })}
     />
   );
 }
@@ -383,7 +381,7 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities, features 
     highlightCorrectId, highlightWrongId,
     feedback, status, revealedMap, questionAttempts,
   } = useGameStore();
-  const { theme, gameStrategy, showFoundNames, language } = useSettingsStore();
+  const { theme, gameStrategy, showFoundNames, showLabels, language } = useSettingsStore();
   const { handleProvinceClick, handleDistrictClick, handleLocationClick, handleFeatureClick } = useGame(cities, provinces);
 
   const provColors = useMemo(
@@ -424,19 +422,31 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities, features 
       const icon = L.divIcon({
         className: '',
         html: `<div style="width:12px;height:12px;border-radius:50%;background:${fill};border:2px solid ${ring};box-shadow:0 1px 4px rgba(0,0,0,0.45)"></div>`,
-        iconSize: [12, 12], iconAnchor: [6, 6],
+        iconSize: [16, 16], iconAnchor: [8, 8],
       });
+      const [lng, lat] = city.coords;
+      // A click on a dot answers exactly like a click on the map at that spot.
+      const playing = status === 'playing' && !feedback;
       return (
-        <Marker key={city.id} position={[city.coords[1], city.coords[0]]} icon={icon} interactive={false}>
-          {found && showFoundNames && (
-            <Tooltip permanent direction="top" offset={[0, -8]} className="geo-tooltip-permanent">
+        <Marker
+          key={city.id}
+          position={[lat, lng]}
+          icon={icon}
+          eventHandlers={playing ? { click: () => handleLocationClick(lat, lng) } : {}}
+        >
+          {found && showFoundNames ? (
+            <Tooltip key="found" permanent direction="top" offset={[0, -8]} className="geo-tooltip-permanent">
               {city[nameKey]}
             </Tooltip>
-          )}
+          ) : !found && showLabels ? (
+            <Tooltip key="hover" direction="top" offset={[0, -8]} className="geo-tooltip">
+              {city[nameKey]}
+            </Tooltip>
+          ) : null}
         </Marker>
       );
     });
-  }, [mode, cities, revealedMap, showFoundNames, language]);
+  }, [mode, cities, revealedMap, showFoundNames, showLabels, language, status, feedback, handleLocationClick]);
 
   // ── Tiles ───────────────────────────────────────────────────────────────────
   const tileUrl = basemapUrl(theme);
@@ -492,10 +502,10 @@ export function GameMap({ geoData, provinceGeoData, provinces, cities, features 
 
       {/* Cities mode: province-colored background */}
       {mode === 'cities' && (
-        <CitiesBackgroundLayer data={geoData} provColors={provColors} />
+        <CitiesBackgroundLayer data={provinceGeoData} provColors={provColors} />
       )}
 
-      {(mode === 'districts' || mode === 'cities') && (
+      {mode === 'districts' && (
         <ProvinceBorderLayer data={provinceGeoData} />
       )}
 

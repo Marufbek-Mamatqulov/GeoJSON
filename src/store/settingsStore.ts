@@ -9,6 +9,8 @@ interface SettingsState {
   showLabels: boolean;
   showFoundNames: boolean; // keep the found region/city's name visible on the map
   soundEnabled: boolean;
+  /** Metodik o'yinlar (metodik.html) uchun o'zbekcha "yangi lotin" yozuvi */
+  uzNewLatin: boolean;
   basemap: Basemap;
   setLanguage: (lang: Language) => void;
   setTheme: (theme: Theme) => void;
@@ -16,6 +18,7 @@ interface SettingsState {
   setShowLabels: (v: boolean) => void;
   setShowFoundNames: (v: boolean) => void;
   setSoundEnabled: (v: boolean) => void;
+  setUzNewLatin: (v: boolean) => void;
   setBasemap: (b: Basemap) => void;
   toggleTheme: () => void;
 }
@@ -29,6 +32,7 @@ export const useSettingsStore = create<SettingsState>()(
       showLabels: true,
       showFoundNames: true,
       soundEnabled: true,
+      uzNewLatin: false,
       basemap: 'plain',
       setLanguage: (language) => set({ language }),
       setTheme: (theme) => set({ theme }),
@@ -36,6 +40,7 @@ export const useSettingsStore = create<SettingsState>()(
       setShowLabels: (showLabels) => set({ showLabels }),
       setShowFoundNames: (showFoundNames) => set({ showFoundNames }),
       setSoundEnabled: (soundEnabled) => set({ soundEnabled }),
+      setUzNewLatin: (uzNewLatin) => set({ uzNewLatin }),
       setBasemap: (basemap) => set({ basemap }),
       toggleTheme: () => set({ theme: get().theme === 'light' ? 'dark' : 'light' }),
     }),

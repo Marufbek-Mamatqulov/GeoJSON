@@ -4,10 +4,11 @@ import { BookOpen, Search, MapPin, Users, Maximize2, ChevronRight } from 'lucide
 import { useSettingsStore } from '../../store/settingsStore';
 import { ProvinceDetail } from './ProvinceDetail';
 import { t } from '../../i18n';
-import type { Province } from '../../types';
+import type { Province, City } from '../../types';
 
 interface Props {
   provinces: Province[];
+  cities?: City[];
   onPlayProvince: (province: Province) => void;
 }
 
@@ -15,7 +16,7 @@ function fmtNumber(n: number, lang: string): string {
   return n.toLocaleString(lang === 'ru' ? 'ru-RU' : lang === 'en' ? 'en-US' : 'uz-UZ');
 }
 
-export function EncyclopediaView({ provinces, onPlayProvince }: Props) {
+export function EncyclopediaView({ provinces, cities = [], onPlayProvince }: Props) {
   const { language } = useSettingsStore();
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -48,6 +49,7 @@ export function EncyclopediaView({ provinces, onPlayProvince }: Props) {
         {selected ? (
           <ProvinceDetail
             province={selected}
+            cityCount={cities.filter(c => c.province === selected.id).length}
             onBack={() => setSelectedId(null)}
             onPlay={() => onPlayProvince(selected)}
           />

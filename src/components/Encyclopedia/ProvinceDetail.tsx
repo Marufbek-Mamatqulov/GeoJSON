@@ -13,6 +13,8 @@ import { useWikipedia } from '../../hooks/useWikipedia';
 
 interface Props {
   province: Province;
+  /** Number of the province's cities (the "Shaharlarni topish" list) */
+  cityCount?: number;
   onBack: () => void;
   onPlay: () => void;
 }
@@ -68,7 +70,7 @@ function WeatherIcon({ icon, size = 20 }: { icon: string; size?: number }) {
   }
 }
 
-export function ProvinceDetail({ province, onBack, onPlay }: Props) {
+export function ProvinceDetail({ province, cityCount, onBack, onPlay }: Props) {
   const { language } = useSettingsStore();
   const cap = language.charAt(0).toUpperCase() + language.slice(1);
 
@@ -95,6 +97,7 @@ export function ProvinceDetail({ province, onBack, onPlay }: Props) {
     { Icon: MapPin,       label: t(language, 'capital'),        value: capital },
     { Icon: CalendarDays, label: t(language, 'founded'),        value: province.founded ? `${province.founded} ${t(language, 'year')}`.trim() : '—' },
     { Icon: LayoutGrid,   label: t(language, 'districtsCount'), value: province.districts ? String(province.districts) : '—' },
+    { Icon: Building2,    label: t(language, 'citiesCount'),    value: cityCount ? String(cityCount) : '—' },
   ];
 
   return (

@@ -124,7 +124,7 @@ export function Header({ view, onViewChange }: Props) {
 
       {/* Right controls */}
       <div className="flex items-center gap-2">
-        <LanguageSelector />
+        <LanguageSelector withNewLatin={view === 'methodic'} />
         <SoundToggle />
         <ThemeToggle />
       </div>

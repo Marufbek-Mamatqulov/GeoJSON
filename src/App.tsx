@@ -243,7 +243,7 @@ export default function App() {
   }
 
   if (view === 'encyclopedia') {
-    return chrome(<EncyclopediaView provinces={provinces} onPlayProvince={handlePlayProvinceFromEncyclopedia} />);
+    return chrome(<EncyclopediaView provinces={provinces} cities={cities} onPlayProvince={handlePlayProvinceFromEncyclopedia} />);
   }
 
   if (view === 'tour360') return chrome(<Tour360View />);
@@ -325,8 +325,6 @@ export default function App() {
         <MainMenu
           provinces={provinces}
           features={features}
-          districtCount={districts.length}
-          cityCount={cities.length}
           onStart={c => startFromConfig(c)}
           onBackToLanding={() => setView('landing')}
         />

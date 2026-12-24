@@ -90,7 +90,7 @@ export function FeatureLayer({
   mode, features, provinceGeoData, provinces, categoryHex,
   revealedMap, highlightWrongId, targetId, revealTarget, interactive, onFeatureClick,
 }: Props) {
-  const { gameStrategy, showLabels, showFoundNames } = useSettingsStore();
+  const { showLabels, showFoundNames } = useSettingsStore();
   const provColors = useMemo(() => Object.fromEntries(provinces.map(p => [p.id, p.color])), [provinces]);
 
   const target = revealTarget ? features.find(f => f.id === targetId) ?? null : null;
@@ -103,32 +103,34 @@ export function FeatureLayer({
     return { lines, points };
   }, [features]);
 
+  // The keys make React build a new tooltip when the hover one turns into the
+  // permanent "found" one — Leaflet can't switch an existing tooltip to
+  // permanent, which is why found names never appeared.
   const nameTooltip = (f: MapFeature, revealed: boolean) => {
     if (revealed && showFoundNames) {
       return (
-        <Tooltip permanent direction="top" offset={[0, -6]} className="geo-tooltip-permanent">
+        <Tooltip key="found" permanent direction="top" offset={[0, -6]} className="geo-tooltip-permanent">
           {f.shortUz}
         </Tooltip>
       );
     }
     if (!revealed && showLabels) {
-      return <Tooltip sticky className="geo-tooltip">{f.shortUz}</Tooltip>;
+      return <Tooltip key="hover" sticky className="geo-tooltip">{f.shortUz}</Tooltip>;
     }
     return null;
   };
 
   return (
     <>
-      {/* Province background — context only, not clickable */}
+      {/* Province background — context only, not clickable. Client: the
+          bright province colours for both game styles. */}
       <GeoJSON
-        key={`feat-bg-${gameStrategy}`}
+        key="feat-bg"
         data={provinceGeoData as GeoJSON.GeoJsonObject}
         interactive={false}
         style={(f) => {
           const pid = (f?.properties as { provinceId?: string })?.provinceId ?? '';
-          return gameStrategy === 'seterra'
-            ? { fillColor: '#f8fafc', color: '#64748b', weight: 1.5, fillOpacity: 0.9, opacity: 1 }
-            : { fillColor: provColors[pid] ?? '#94a3b8', color: '#ffffff', weight: 1.2, fillOpacity: 0.55, opacity: 1 };
+          return { fillColor: provColors[pid] ?? '#94a3b8', color: '#ffffff', weight: 1.5, fillOpacity: 0.8, opacity: 1 };
         }}
       />
 
